@@ -4,7 +4,7 @@ import { mkdirSync, rmSync, writeFileSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import {
   ROOT, SITE, CATEGORIES, BUILT, SETUP, TAG_LABELS, OSI_LICENSES, DAY_MS,
-  loadListings, loadStats, validateListing, visibility, parseRepo,
+  loadListings, loadStats, validateListing, visibility, parseRepo, loadIssues, validateIssue,
 } from './lib.mjs';
 
 const OUT = join(ROOT, 'dist');
@@ -51,6 +51,14 @@ const items = all
   })
   .sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
 
+const allIssues = loadIssues();
+const issueErrors = allIssues.flatMap((x) => validateIssue(x, x.file));
+if (issueErrors.length) {
+  console.error(issueErrors.map((e) => `✗ issues/${e}`).join('\n'));
+  process.exit(1);
+}
+const issues = allIssues.filter((x) => x.status === 'published' || includeDrafts);
+
 const catBySlug = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
 const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c.slug, items.filter((i) => i.category === c.slug)]));
 const picks = items.filter((i) => i.editors_pick);
@@ -78,43 +86,51 @@ const tagList = (i) => [...(i.tags?.platform || []), ...(i.tags?.built_with || [
 const icons = {
   star: raw('<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>'),
   arrow: raw('<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+  logo: raw('<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'),
+  sun: raw('<svg class="i-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'),
+  moon: raw('<svg class="i-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'),
 };
+
+// Under 10 stars a project is labelled New instead, so young projects don't look weak.
+const starsLabel = (i) => (i.stats.stars != null && i.stats.stars >= 10
+  ? html`<span class="stars" title="Stars">${icons.star} ${fmtNum(i.stats.stars)}</span>`
+  : html`<span class="new-badge" title="Fewer than 10 stars so far">New</span>`);
+
+// The repo's icon or a screenshot crop when we have one; otherwise the first letter.
+const appIcon = (i, size = 'md') => (i.icon
+  ? html`<img class="app-icon app-icon-${size}" src="/icons/${i.icon}" alt="" width="40" height="40" loading="lazy">`
+  : html`<span class="app-icon app-icon-${size}" aria-hidden="true">${[...i.name][0].toUpperCase()}</span>`);
 
 function card(i) {
   const cat = catBySlug[i.category];
   const search = [i.name, i.tagline, i.vibe, cat.name, ...tagList(i).map((t) => TAG_LABELS[t] || t)].join(' ').toLowerCase();
   return html`
-<article class="card" data-category="${i.category}" data-search="${search}">
+<article class="card" data-category="${i.category}" data-search="${search}" data-added="${i.added}" data-stars="${i.stats.stars ?? 0}" data-updated="${i.stats.last_commit || ''}" data-pick="${i.editors_pick ? '1' : ''}">
   <p class="vibe"><span class="vibe-label">The vibe</span> ${i.vibe}</p>
-  <h3 class="card-title"><a href="/p/${i.slug}/">${i.name}</a></h3>
+  <div class="card-head">${appIcon(i)}<h3 class="card-title"><a href="/p/${i.slug}/">${i.name}</a></h3></div>
   <p class="tagline">${i.tagline}</p>
-  <ul class="meta" aria-label="Project facts">
-    <li title="Stars">${icons.star} ${fmtNum(i.stats.stars)}</li>
-    <li title="Last commit ${i.stats.last_commit ? fmtDate(i.stats.last_commit) : 'unknown'}">Updated ${ago(i.stats.last_commit)}</li>
-    <li>${licenseLabel(i.stats.license)}</li>
-    <li>Setup: ${SETUP[i.setup]}</li>
-  </ul>
+  <p class="meta">${starsLabel(i)} · Updated ${ago(i.stats.last_commit)} · ${licenseLabel(i.stats.license)} · Setup: ${SETUP[i.setup]}</p>
   <div class="chips">
     <a class="chip chip-cat" href="/c/${cat.slug}/">${cat.name}</a>
-    <span class="chip" title="${BUILT[i.built].help}">${BUILT[i.built].label}</span>
     ${i.editors_pick ? html`<span class="chip chip-pick">Editor's pick</span>` : ''}
     ${isUnmaintained(i) ? html`<span class="chip chip-warn">Unmaintained</span>` : ''}
     ${i.status === 'draft' ? html`<span class="chip chip-draft" title="Not public yet: waiting for the author's yes">Draft</span>` : ''}
   </div>
-  <p class="card-links">
-    <a href="${i.repo}" rel="noopener" target="_blank">${hostLabel(i.repo)} ${icons.arrow}</a>
-    ${i.demo ? html`<a href="${i.demo}" rel="noopener" target="_blank">Demo ${icons.arrow}</a>` : ''}
-  </p>
 </article>`;
 }
 
-const grid = (list, empty = 'Nothing here yet.') =>
-  list.length ? html`<div class="grid">${list.map(card)}</div>` : html`<p class="empty">${empty} <a href="/submit/">Submit a project</a>.</p>`;
+// Small card for the front page and issues: icon, name, category, tagline.
+const miniCard = (i) => html`
+<a class="mini" href="/p/${i.slug}/">${appIcon(i, 'sm')}<span><strong>${i.name}</strong> <span class="muted">· ${catBySlug[i.category].name}</span><br><span class="mini-tag">${i.tagline}</span></span></a>`;
 
-function signup(where) {
+const grid = (list, empty = 'Nothing here yet.') =>
+  list.length ? html`<div class="grid">${list.map(card)}</div>` : html`<p class="empty">${empty} <a href="/submit/">Suggest a tool</a>.</p>`;
+
+function signup(where, { title = 'Get each issue on Friday', blurb = '', style = '' } = {}) {
   return html`
-<form class="signup" method="post" action="/api/subscribe">
-  <label for="email-${where}">Get the new tools every week</label>
+<form class="signup ${style}" method="post" action="/api/subscribe"${raw(where === 'side' ? ' id="subscribe"' : '')}>
+  <label for="email-${where}">${title}</label>
+  ${blurb ? html`<p class="signup-blurb">${blurb}</p>` : ''}
   <div class="signup-row">
     <input id="email-${where}" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
     <input type="hidden" name="source" value="${where}">
@@ -126,11 +142,26 @@ function signup(where) {
 </form>`;
 }
 
-function page({ title, description = SITE.promise, path, body, wide = false }) {
+// Plain text with blank-line paragraphs and [text](/path or https://…) links. Everything else is escaped.
+const prose = (text) => String(text || '').trim().split(/\n\s*\n/).map((para) => {
+  const parts = [];
+  let last = 0;
+  for (const m of para.matchAll(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^\s)]*)\)/g)) {
+    parts.push(esc(para.slice(last, m.index)), `<a href="${esc(m[2])}">${esc(m[1])}</a>`);
+    last = m.index + m[0].length;
+  }
+  parts.push(esc(para.slice(last)));
+  return raw(`<p>${parts.join('').replace(/\s*\n\s*/g, ' ')}</p>`);
+});
+
+const timeline = (steps) => html`
+<ol class="timeline">
+  ${steps.map((t) => html`<li class="step step-${t.state}"><span class="dot" aria-hidden="true"></span><span class="when">${t.when}</span><span class="what"><span><strong>${t.title}</strong>${t.state !== 'next' ? html`<span class="state">${t.state === 'done' ? 'Done' : 'Now'}</span>` : ''}</span>${t.text ? html`<span class="muted">${t.text}</span>` : ''}</span></li>`)}
+</ol>`;
+
+function page({ title, description = SITE.promise, path, body, section = '' }) {
   const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: useful open-source tools built with AI`;
-  const nav = [
-    ['/', 'Browse'], ['/new/', 'New'], ['/picks/', "Editor's picks"], ['/rules/', 'The rules'], ['/submit/', 'Submit'],
-  ];
+  const nav = [['/', 'Newsletter', 'newsletter'], ['/apps/', 'Apps', 'apps'], ['/rules/', 'The rules', 'rules'], ['/submit/', 'Submit', 'submit']];
   return html`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,10 +174,12 @@ function page({ title, description = SITE.promise, path, body, wide = false }) {
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${SITE.url}${path}">
 <meta property="og:site_name" content="${SITE.name}">
-<meta name="theme-color" content="#16131f">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131118" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="New on allvibed" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
 ${includeDrafts ? html`<meta name="robots" content="noindex">` : ''}
 ${turnstileKey ? html`<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : ''}
 <script src="/app.js" defer></script>
@@ -156,32 +189,29 @@ ${turnstileKey ? html`<script src="https://challenges.cloudflare.com/turnstile/v
 ${includeDrafts ? html`<div class="preview-bar">Preview build: draft listings are shown and are not public yet.</div>` : ''}
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="logo" href="/" aria-label="allvibed home"><span class="logo-mark" aria-hidden="true">≋</span>allvibed</a>
+    <a class="logo" href="/" aria-label="allvibed home">${icons.logo}allvibed</a>
     <nav aria-label="Main">
-      ${nav.map(([href, label]) => html`<a href="${href}"${raw(path === href ? ' aria-current="page"' : '')}>${label}</a>`)}
+      ${nav.map(([href, label, key]) => html`<a href="${href}"${raw(section === key ? ' aria-current="page"' : '')}>${label}</a>`)}
     </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark mode" title="Light or dark">${icons.moon}${icons.sun}</button>
   </div>
 </header>
-<main id="main" class="wrap${wide ? ' wide' : ''}">
+<main id="main" class="wrap">
 ${body}
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="logo small"><span class="logo-mark" aria-hidden="true">≋</span>allvibed</p>
-      <p>${SITE.promise}</p>
-      <p class="fine">Community-built and checked for the basics only. Read the code before you run it, especially anything that touches your accounts or data.</p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">allvibed</p>
+        <p>Open-source tools built with AI that do one job well.</p>
+        <p>A weekly newsletter and a hand-picked directory.</p>
+      </div>
+      <nav class="footer-col" aria-label="Site"><strong>Site</strong><a href="/about/">About</a><a href="/rules/">The rules</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy policy</a></nav>
+      <nav class="footer-col" aria-label="Support"><strong>Support</strong><a href="/donate/">Donate</a><a href="/sponsors/">Sponsors</a><a href="/submit/">Submit an app</a></nav>
+      <nav class="footer-col" aria-label="Follow"><strong>Follow</strong><a href="/issues/">Newsletter</a><a href="/feed.xml">RSS</a><a href="${SITE.repo}" rel="noopener">GitHub</a></nav>
     </div>
-    <div>${signup('footer')}</div>
-    <div class="footer-links">
-      <a href="/about/">About</a>
-      <a href="/rules/">The rules</a>
-      <a href="/submit/">Submit a project</a>
-      <a href="/feed.xml">RSS</a>
-      <a href="/listings.json">Data (JSON)</a>
-      <a href="${SITE.repo}" rel="noopener">Source on GitHub</a>
-      <a href="/privacy/">Privacy</a>
-    </div>
+    <p class="footer-note">Community-built and checked for the basics only. Read the code before you run it.</p>
   </div>
 </footer>
 </body>
@@ -198,70 +228,126 @@ const out = (path, content) => {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'static'), OUT, { recursive: true });
-if (existsSync(join(ROOT, 'listings', 'screenshots'))) cpSync(join(ROOT, 'listings', 'screenshots'), join(OUT, 'screenshots'), { recursive: true });
+for (const dir of ['screenshots', 'icons']) {
+  if (existsSync(join(ROOT, 'listings', dir))) cpSync(join(ROOT, 'listings', dir), join(OUT, dir), { recursive: true });
+}
 
 const categoryNav = (active) => html`
 <nav class="cat-nav" aria-label="Categories">
-  <a href="/" ${raw(active ? '' : 'aria-current="page"')} data-filter="">All <span>${items.length}</span></a>
+  <a href="/apps/" ${raw(active ? '' : 'aria-current="page"')} data-filter="">All <span>${items.length}</span></a>
   ${CATEGORIES.map((c) => html`<a href="/c/${c.slug}/" data-filter="${c.slug}"${raw(active === c.slug ? ' aria-current="page"' : '')}>${c.name} <span>${byCategory[c.slug].length}</span></a>`)}
 </nav>`;
 
-// Home
+// Newsletter issues
+const issueApps = (issue) => (issue.apps || []).map((slug) => items.find((i) => i.slug === slug)).filter(Boolean);
+const issueDate = (issue) => new Date(`${issue.date}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const latest = issues[0];
+
+// Front page: the latest issue first, then the newest tools.
 out('/', page({
-  path: '/',
+  path: '/', section: 'newsletter',
   body: html`
-<section class="hero">
-  <p class="eyebrow">A hand-picked directory</p>
-  <h1>Useful tools that started with a feeling and were built with AI.</h1>
-  <p class="lede">${SITE.promise} Every listing is open source, does one clear job and meets <a href="/rules/">six public rules</a>, so you can tell a useful vibe-coded project from AI slop.</p>
-  ${signup('hero')}
-</section>
-
-${picks.length ? html`
-<section class="section">
-  <div class="section-head"><h2>Editor's picks</h2><a href="/picks/">All picks</a></div>
-  ${grid(picks.slice(0, 3))}
-</section>` : ''}
-
-<section class="section">
-  <div class="section-head"><h2>Recently added</h2><a href="/new/">Everything new</a></div>
-  ${grid(items.slice(0, 6), 'The first listings are on their way.')}
-</section>
-
-<section class="section">
-  <div class="section-head"><h2>Categories</h2></div>
-  <div class="cat-grid">
-    ${CATEGORIES.map((c) => html`
-    <a class="cat-tile" href="/c/${c.slug}/">
-      <span class="cat-icon" aria-hidden="true">${c.icon}</span>
-      <strong>${c.name}</strong>
-      <span>${c.blurb}</span>
-      <span class="count">${byCategory[c.slug].length} ${byCategory[c.slug].length === 1 ? 'tool' : 'tools'}</span>
-    </a>`)}
+<div class="front">
+  <div class="front-main">
+    ${latest ? html`
+    <article class="issue-card">
+      <p class="kicker">Latest issue · Issue ${latest.number}</p>
+      <h1 class="issue-title"><a href="/issues/${latest.number}/">${latest.title}</a></h1>
+      <p class="lede">${latest.summary}</p>
+      ${latest.timeline?.length ? timeline(latest.timeline) : issueApps(latest).length ? html`<div class="mini-list">${issueApps(latest).slice(0, 3).map(miniCard)}</div>` : ''}
+      <p class="actions"><a class="button" href="/issues/${latest.number}/">Read issue ${latest.number}</a><a class="button ghost" href="/submit/">Suggest a tool</a></p>
+    </article>` : html`<article class="issue-card"><h1 class="issue-title">The first issue is on its way</h1><p class="lede">${SITE.promise}</p></article>`}
   </div>
+  <aside class="front-side">
+    ${signup('side', { blurb: 'New tools that meet the rules, and one story about how someone built theirs.', style: 'signup-dark' })}
+    <div class="side-card">
+      <p><strong>In the directory</strong></p>
+      <p class="muted">Every listed app, in 8 categories, with stars, last update and setup effort.</p>
+      <a href="/apps/">Browse the apps →</a>
+    </div>
+  </aside>
+</div>
+<section class="section">
+  <div class="section-head"><h2>New in the directory</h2><a href="/apps/">All apps →</a></div>
+  ${items.length ? html`<div class="mini-grid">${items.slice(0, 6).map(miniCard)}</div>` : html`<p class="empty">The first tools are being checked now. They appear here once their makers say yes.</p>`}
 </section>
+${issues.length > 1 ? html`
+<section class="section">
+  <div class="section-head"><h2>Past issues</h2><a href="/issues/">All issues →</a></div>
+  <ul class="issue-list">${issues.slice(1, 6).map((x) => html`<li><a href="/issues/${x.number}/"><span class="muted">Issue ${x.number} · ${issueDate(x)}</span><strong>${x.title}</strong></a></li>`)}</ul>
+</section>` : ''}`,
+}));
 
-<section class="section" id="browse">
-  <div class="section-head"><h2>Browse everything</h2></div>
-  <div class="filters">
-    <label class="search"><span class="sr-only">Search</span><input type="search" id="q" placeholder="Search by name, job or tag" autocomplete="off"></label>
-    ${categoryNav('')}
+for (const [n, issue] of issues.entries()) {
+  const apps = issueApps(issue);
+  const newer = issues[n - 1];
+  const older = issues[n + 1];
+  out(`/issues/${issue.number}/`, page({
+    title: issue.title, description: issue.summary, path: `/issues/${issue.number}/`, section: 'newsletter',
+    body: html`
+<article class="issue">
+  <p class="kicker">Issue ${issue.number} · ${issueDate(issue)}</p>
+  <h1 class="issue-title">${issue.title}</h1>
+  <div class="issue-prose">${prose(issue.intro)}</div>
+  ${issue.timeline?.length ? html`<h2>${issue.timeline_heading || 'What happens next'}</h2>${timeline(issue.timeline)}` : ''}
+  ${apps.length ? html`
+  <h2>${issue.apps_heading || 'New this week'}</h2>
+  ${issue.apps_intro ? html`<p class="muted">${issue.apps_intro}</p>` : ''}
+  <div class="issue-apps">${apps.map((i) => html`
+    <div class="issue-app">${appIcon(i)}<div><p><a href="/p/${i.slug}/"><strong>${i.name}</strong></a> <span class="muted">· ${catBySlug[i.category].name}</span></p><p>${i.tagline}</p><p class="issue-vibe">The vibe: ${i.vibe}</p></div></div>`)}
+  </div>` : ''}
+  <p class="issue-cta"><a href="/submit/">Know a tool that fits? Suggest it →</a></p>
+  ${signup(`issue-${issue.number}`, { title: 'Get the next issue on Friday', style: 'signup-card' })}
+  <nav class="issue-nav" aria-label="Issues">
+    ${older ? html`<a href="/issues/${older.number}/">← Issue ${older.number}</a>` : html`<span class="muted">← Previous issue</span>`}
+    <a href="/issues/">All issues</a>
+    ${newer ? html`<a href="/issues/${newer.number}/">Issue ${newer.number} →</a>` : html`<span class="muted">Next issue →</span>`}
+  </nav>
+</article>`,
+  }));
+}
+
+out('/issues/', page({
+  title: 'Newsletter', path: '/issues/', section: 'newsletter',
+  description: 'Every issue of the allvibed newsletter: useful open-source tools built with AI, every Friday.',
+  body: html`
+<section class="page-head"><h1>The newsletter</h1><p class="lede">One email every Friday: new tools that meet the rules, and one story about how someone built theirs.</p></section>
+${signup('archive', { style: 'signup-card' })}
+<ul class="issue-list">${issues.map((x) => html`<li><a href="/issues/${x.number}/"><span class="muted">Issue ${x.number} · ${issueDate(x)}</span><strong>${x.title}</strong><span class="muted">${x.summary}</span></a></li>`)}</ul>`,
+}));
+
+// Apps: the whole directory, with search, categories and sorting.
+out('/apps/', page({
+  title: 'Apps', path: '/apps/', section: 'apps',
+  description: 'Every open-source tool on allvibed: built with AI, does one job well, meets the six rules.',
+  body: html`
+<section class="page-head apps-head">
+  <div><h1>Apps</h1><p class="lede">Open-source tools built with AI that do one job well. Every one meets <a href="/rules/">the six rules</a>.</p></div>
+  <label class="search">Search<input type="search" id="q" placeholder="Name, job or tag" autocomplete="off"></label>
+</section>
+<div id="browse">
+  ${categoryNav('')}
+  <div class="sort-tabs" role="group" aria-label="Sort">
+    <button type="button" data-sort="added" aria-pressed="true">Recently added</button>
+    <button type="button" data-sort="pick" aria-pressed="false">Editor's picks</button>
+    <button type="button" data-sort="stars" aria-pressed="false">Most stars</button>
+    <button type="button" data-sort="updated" aria-pressed="false">Recently updated</button>
   </div>
-  <div data-filterable>${grid(items, 'The first listings are on their way.')}</div>
-  <p class="empty" id="no-results" hidden>No tools match that yet. <a href="/submit/">Know one? Submit it</a>.</p>
-</section>`,
+  <div data-filterable>${grid(items, 'The first tools are being checked now.')}</div>
+  <p class="empty" id="no-results" hidden>No tools match that yet. <a href="/submit/">Know one? Suggest it</a>.</p>
+</div>`,
 }));
 
 // Category pages
 for (const c of CATEGORIES) {
   out(`/c/${c.slug}/`, page({
-    title: c.name,
+    title: c.name, section: 'apps',
     description: `${c.name}: ${c.blurb}. Open-source tools built with AI, hand-picked by allvibed.`,
     path: `/c/${c.slug}/`,
     body: html`
 <section class="page-head">
-  <p class="eyebrow"><a href="/">Browse</a> / Category</p>
-  <h1><span aria-hidden="true">${c.icon}</span> ${c.name}</h1>
+  <p class="crumbs"><a href="/apps/">Apps</a> / Category</p>
+  <h1>${c.name}</h1>
   <p class="lede">${c.blurb}.</p>
 </section>
 ${categoryNav(c.slug)}
@@ -269,17 +355,8 @@ ${grid(byCategory[c.slug], `No ${c.name.toLowerCase()} tools are listed yet.`)}`
   }));
 }
 
-// New and picks
-out('/new/', page({
-  title: 'Recently added', path: '/new/',
-  description: 'The newest open-source vibe-coded tools on allvibed.',
-  body: html`<section class="page-head"><h1>Recently added</h1><p class="lede">The newest listings first. Get them by email every week, or follow the <a href="/feed.xml">RSS feed</a>.</p></section>${grid(items)}`,
-}));
-out('/picks/', page({
-  title: "Editor's picks", path: '/picks/',
-  description: 'Vibe-coded tools we think show the useful way to build with AI.',
-  body: html`<section class="page-head"><h1>Editor's picks</h1><p class="lede">Projects that show what careful vibe coding looks like: a clear job, a README a stranger can follow and a maker who keeps it alive.</p></section>${grid(picks, 'No picks yet.')}`,
-}));
+// Old addresses from the first version of the site.
+writeFileSync(join(OUT, '_redirects'), '/new/ /apps/ 301\n/new /apps/ 301\n/picks/ /apps/ 301\n/picks /apps/ 301\n');
 
 // Listing pages
 for (const i of items) {
@@ -300,13 +377,13 @@ for (const i of items) {
   out(`/p/${i.slug}/`, page({
     title: i.name,
     description: `${i.tagline} ${i.vibe}`.slice(0, 300),
-    path: `/p/${i.slug}/`,
+    path: `/p/${i.slug}/`, section: 'apps',
     body: html`
 <article class="listing">
-  <p class="eyebrow"><a href="/">Browse</a> / <a href="/c/${cat.slug}/">${cat.name}</a></p>
+  <p class="crumbs"><a href="/apps/">Apps</a> / <a href="/c/${cat.slug}/">${cat.name}</a></p>
   ${i.status === 'draft' ? html`<p class="notice">Draft: this listing is not public yet. It waits for the author's yes.</p>` : ''}
   <blockquote class="vibe-big"><span class="vibe-label">The vibe</span><p>${i.vibe}</p></blockquote>
-  <h1>${i.name}</h1>
+  <div class="listing-head">${appIcon(i, 'lg')}<h1>${i.name}</h1></div>
   <p class="lede">${i.tagline}</p>
   <p class="actions">
     <a class="button" href="${i.repo}" rel="noopener" target="_blank">View code on ${hostLabel(i.repo)} ${icons.arrow}</a>
@@ -314,7 +391,7 @@ for (const i of items) {
   </p>
   ${i.screenshots?.length ? html`<div class="shots">${i.screenshots.map((f) => html`<img src="/screenshots/${f}" alt="Screenshot of ${i.name}" loading="lazy">`)}</div>` : ''}
   <dl class="facts">
-    ${fact('Stars', html`${icons.star} ${fmtNum(s.stars)}${s.forks != null ? html` · ${fmtNum(s.forks)} forks` : ''}`)}
+    ${fact('Stars', html`${starsLabel(i)}${s.forks != null ? html` · ${fmtNum(s.forks)} forks` : ''}`)}
     ${fact('Last commit', s.last_commit ? html`${ago(s.last_commit)} <span class="muted">(${fmtDate(s.last_commit)})</span>${isUnmaintained(i) ? html` <span class="chip chip-warn">Unmaintained</span>` : ''}` : 'Unknown')}
     ${fact('License', html`${licenseLabel(s.license)}${unclear ? html` <span class="muted">(check the repo)</span>` : ''}`)}
     ${fact('How it was built', html`${BUILT[i.built].label} <span class="muted">${BUILT[i.built].help}</span>`)}
@@ -341,11 +418,11 @@ for (const i of items) {
 
 // Rules
 out('/rules/', page({
-  title: 'The rules', path: '/rules/',
+  title: 'The rules', path: '/rules/', section: 'rules',
   description: 'Six rules for building useful software with AI. Every allvibed listing meets all six.',
   body: html`
 <section class="page-head">
-  <p class="eyebrow">Build it the useful way</p>
+  <p class="kicker">Build it the useful way</p>
   <h1>The six rules</h1>
   <p class="lede">A project is listed only when it meets all six. They are written for builders to follow before they write any code, not just for us to check.</p>
 </section>
@@ -392,9 +469,44 @@ out('/about/', page({
 </section>`,
 }));
 
+// Contact, sponsors, donate
+out('/contact/', page({
+  title: 'Contact', path: '/contact/',
+  body: html`
+<section class="page-head"><h1>Contact</h1><p class="lede">Questions, corrections or a tool we should see: write to <a href="mailto:${SITE.contact}">${SITE.contact}</a>.</p></section>
+<section class="prose">
+  <h2>The quickest way for some things</h2>
+  <ul>
+    <li><strong>Suggest a tool:</strong> use the <a href="/submit/">submit form</a>.</li>
+    <li><strong>Something wrong on a listing:</strong> use the "Report a problem" link at the bottom of its page.</li>
+    <li><strong>Your project is listed and you want it changed or taken down:</strong> email us from the address on your repo, or open an issue on <a href="${SITE.repo}" rel="noopener">GitHub</a>.</li>
+  </ul>
+</section>`,
+}));
+out('/sponsors/', page({
+  title: 'Sponsors', path: '/sponsors/',
+  description: 'Reach people who build and use open-source tools made with AI.',
+  body: html`
+<section class="page-head"><h1>Sponsor allvibed</h1><p class="lede">Reach people who build and run open-source tools made with AI, in a newsletter they chose to get.</p></section>
+<section class="prose">
+  <p>Each Friday issue has one sponsor slot, clearly marked, near the top. We only take sponsors whose product our readers would find useful, and we never sell or share the mailing list.</p>
+  <p>Interested? Write to <a href="mailto:${SITE.contact}?subject=Sponsoring%20allvibed">${SITE.contact}</a> and we'll send current reader numbers and dates.</p>
+</section>`,
+}));
+out('/donate/', page({
+  title: 'Donate', path: '/donate/',
+  body: html`
+<section class="page-head"><h1>Support allvibed</h1><p class="lede">allvibed is free, has no ads and no tracking. Donations pay for hosting and the time it takes to check every tool by hand.</p></section>
+<section class="prose">
+  ${SITE.donate
+    ? html`<p><a class="button" href="${SITE.donate}" rel="noopener">Donate on GitHub Sponsors ${icons.arrow}</a></p><p class="muted">GitHub passes on 100% of donations from personal accounts.</p>`
+    : html`<p>Donations open soon. Until then, the best way to help is to <a href="/issues/">subscribe</a>, share an issue with a friend, or <a href="/submit/">suggest a tool</a>.</p>`}
+</section>`,
+}));
+
 // Submit
 out('/submit/', page({
-  title: 'Submit a project', path: '/submit/',
+  title: 'Submit a project', path: '/submit/', section: 'submit',
   description: 'Built something useful with AI? Submit your open-source project to allvibed.',
   body: html`
 <section class="page-head">
@@ -454,7 +566,7 @@ out('/thanks/', page({
   <h1 data-for="submitted" hidden>Thanks, it's in the queue</h1>
   <p class="lede" data-for="subscribed">You'll get the new tools once a week.</p>
   <p class="lede" data-for="submitted" hidden>We'll review it against the rules and get back to you within 7 days.</p>
-  <p><a href="/">Back to browsing</a></p>
+  <p><a href="/apps/">Browse the apps</a></p>
 </section>`,
 }));
 out('/oops/', page({
@@ -477,7 +589,7 @@ out('/privacy/', page({
 }));
 out('/404.html', page({
   title: 'Not found', path: '/404.html',
-  body: html`<section class="page-head"><h1>Nothing here</h1><p class="lede">That page doesn't exist, or the listing was taken down. <a href="/">Browse the directory</a>.</p></section>`,
+  body: html`<section class="page-head"><h1>Nothing here</h1><p class="lede">That page doesn't exist, or the listing was taken down. <a href="/apps/">Browse the apps</a>.</p></section>`,
 }));
 
 // Data outputs
@@ -513,7 +625,7 @@ ${items.slice(0, 50).map((i) => `<item>
 `;
 writeFileSync(join(OUT, 'feed.xml'), rss);
 
-const urls = ['/', '/new/', '/picks/', '/rules/', '/about/', '/submit/', ...CATEGORIES.map((c) => `/c/${c.slug}/`), ...items.map((i) => `/p/${i.slug}/`)];
+const urls = ['/', '/apps/', '/issues/', ...issues.map((x) => `/issues/${x.number}/`), '/rules/', '/about/', '/submit/', '/contact/', '/sponsors/', '/donate/', ...CATEGORIES.map((c) => `/c/${c.slug}/`), ...items.map((i) => `/p/${i.slug}/`)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${SITE.url}${u}</loc></url>`).join('\n')}

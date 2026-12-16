@@ -14,6 +14,8 @@ export const SITE = {
   promise: 'Open-source tools built with AI that do one job well. Run them or fork them today.',
   repo: 'https://github.com/allvibed-hq/allvibed',
   contact: 'hello@allvibed.com',
+  // Set to the GitHub Sponsors page once it is switched on, e.g. 'https://github.com/sponsors/allvibed-hq'.
+  donate: '',
 };
 
 export const CATEGORIES = [
@@ -105,6 +107,10 @@ export function validateListing(item, slug) {
       if (typeof s === 'string' && !existsSync(join(LISTINGS_DIR, 'screenshots', s))) errors.push(`screenshot "${s}" is not in listings/screenshots/`);
     }
   }
+  if (item.icon != null) {
+    need(typeof item.icon === 'string' && /^[a-z0-9][a-z0-9._-]*\.(png|jpe?g|webp|svg)$/i.test(item.icon), `icon "${item.icon}" must be a png, jpg, webp or svg file name`);
+    if (typeof item.icon === 'string' && !existsSync(join(LISTINGS_DIR, 'icons', item.icon))) errors.push(`icon "${item.icon}" is not in listings/icons/`);
+  }
   need(item.author && typeof item.author.name === 'string' && item.author.name.trim(), 'author.name is required');
   if (item.author?.url != null) need(isHttps(item.author.url), 'author.url must be a https URL');
   need(CATEGORIES.some((c) => c.slug === item.category), `category must be one of: ${CATEGORIES.map((c) => c.slug).join(', ')}`);
@@ -137,7 +143,7 @@ export function validateListing(item, slug) {
     if (!item.screenshots?.length) warnings.push('no screenshot yet; the plan asks for at least one');
   }
 
-  const known = new Set(['name', 'tagline', 'vibe', 'built', 'repo', 'demo', 'screenshots', 'author', 'category', 'tags',
+  const known = new Set(['name', 'tagline', 'vibe', 'built', 'repo', 'demo', 'screenshots', 'icon', 'author', 'category', 'tags',
     'setup', 'paid_services', 'editors_pick', 'added', 'status', 'consent', 'notes', 'scan_reviewed', 'slug', 'file']);
   for (const k of Object.keys(item)) if (!known.has(k)) errors.push(`unknown field "${k}"`);
   return { errors, warnings };
@@ -180,4 +186,42 @@ export function visibility(item, stats, { includeDrafts = false } = {}) {
   if (stats?.missing) return { show: false, reason: 'repository not found' };
   if (unreviewedFindings(item, stats) > 0) return { show: false, reason: 'secret scan found possible leaked keys' };
   return { show: true };
+}
+
+export const ISSUES_DIR = join(ROOT, 'issues');
+
+/** Check one newsletter issue. */
+export function validateIssue(issue, file) {
+  const errors = [];
+  const need = (ok, msg) => { if (!ok) errors.push(msg); };
+  need(Number.isInteger(issue.number) && issue.number > 0, 'number must be a whole number from 1');
+  need(typeof issue.title === 'string' && issue.title.trim(), 'title is required');
+  if (typeof issue.title === 'string' && issue.title.length > 60) errors.push(`title is ${issue.title.length} characters; keep it under 60`);
+  need(isDate(String(issue.date ?? '')), 'date must be a date like 2027-01-05');
+  need(typeof issue.summary === 'string' && issue.summary.trim(), 'summary is required: one sentence for the front page');
+  need(typeof issue.intro === 'string' && issue.intro.trim(), 'intro is required');
+  if (issue.timeline != null) {
+    need(Array.isArray(issue.timeline), 'timeline must be a list');
+    for (const t of issue.timeline || []) {
+      need(t && t.when && t.title, 'each timeline step needs when and title');
+      need(t && ['done', 'now', 'next'].includes(t.state), 'timeline state must be done, now or next');
+    }
+  }
+  if (issue.apps != null) need(Array.isArray(issue.apps), 'apps must be a list of listing slugs');
+  for (const slug of issue.apps || []) if (!existsSync(join(LISTINGS_DIR, `${slug}.yml`))) errors.push(`apps: no listing called "${slug}"`);
+  need(['draft', 'published'].includes(issue.status), 'status must be draft or published');
+  return errors.map((e) => `${file}: ${e}`);
+}
+
+/** Load every newsletter issue, newest first. */
+export function loadIssues() {
+  if (!existsSync(ISSUES_DIR)) return [];
+  return readdirSync(ISSUES_DIR)
+    .filter((f) => f.endsWith('.yml'))
+    .map((f) => {
+      const data = YAML.parse(readFileSync(join(ISSUES_DIR, f), 'utf8')) ?? {};
+      if (data.date instanceof Date) data.date = data.date.toISOString().slice(0, 10);
+      return { ...data, file: f };
+    })
+    .sort((a, b) => b.number - a.number);
 }

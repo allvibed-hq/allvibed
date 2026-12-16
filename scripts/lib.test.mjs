@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRepo, validateListing, visibility } from './lib.mjs';
+import { parseRepo, validateListing, validateIssue, visibility } from './lib.mjs';
 
 const good = {
   name: 'Receipt Sorter', tagline: 'Turns photos of receipts into a monthly expense sheet.',
@@ -52,4 +52,14 @@ test('curator-checked scan findings do not hide a listing, new ones do', () => {
   assert.deepEqual(validateListing(listed, 'receipt-sorter').errors.filter((e) => e.startsWith('scan_reviewed')), []);
   const bad = validateListing({ ...good, scan_reviewed: { findings: -1 } }, 'receipt-sorter').errors;
   assert.equal(bad.filter((e) => e.startsWith('scan_reviewed')).length, 3);
+});
+
+test('validateIssue checks the title length, timeline states and linked listings', () => {
+  const issue = { number: 1, title: 'Welcome to allvibed', date: '2026-12-16', summary: 'Hello.', intro: 'Hi.', status: 'published',
+    timeline: [{ when: 'March', state: 'next', title: 'Launch' }], apps: ['usbtree'] };
+  assert.deepEqual(validateIssue(issue, 'x.yml'), []);
+  const bad = validateIssue({ ...issue, title: 'x'.repeat(61), timeline: [{ when: 'May', state: 'soon', title: 'Y' }], apps: ['no-such-tool'] }, 'x.yml');
+  assert.ok(bad.some((e) => e.includes('under 60')));
+  assert.ok(bad.some((e) => e.includes('done, now or next')));
+  assert.ok(bad.some((e) => e.includes('no-such-tool')));
 });
