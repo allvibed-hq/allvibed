@@ -19,14 +19,14 @@ export const SITE = {
 };
 
 export const CATEGORIES = [
-  { slug: 'productivity-and-work', name: 'Productivity and work', blurb: 'Tasks, notes, calendars, reports, team bots and internal tools', icon: '✅' },
-  { slug: 'home-and-self-hosted', name: 'Home and self-hosted', blurb: 'Home automation, home dashboards, media servers, network tools', icon: '🏠' },
-  { slug: 'developer-tools', name: 'Developer tools', blurb: 'CLIs, editor extensions, code review and testing helpers', icon: '🛠️' },
-  { slug: 'ai-agents-and-assistants', name: 'AI agents and assistants', blurb: 'MCP servers, chat bots, agent setups, local LLM front ends', icon: '🤖' },
-  { slug: 'automations-and-workflows', name: 'Automations and workflows', blurb: 'n8n and Make workflows, scheduled scripts, extensions that automate chores', icon: '⚙️' },
-  { slug: 'money-and-data', name: 'Money and data', blurb: 'Budgeting, expenses, invoices, data collection and dashboards', icon: '📊' },
-  { slug: 'media-and-creativity', name: 'Media and creativity', blurb: 'Image, audio, video and writing tools', icon: '🎨' },
-  { slug: 'life-learning-and-fun', name: 'Life, learning and fun', blurb: 'Health, habits, recipes, study aids, small games and toys', icon: '🌱' },
+  { slug: 'productivity-and-work', seo_title: 'Open-source productivity apps built with AI', name: 'Productivity and work', blurb: 'Tasks, notes, calendars, reports, team bots and internal tools', icon: '✅' },
+  { slug: 'home-and-self-hosted', seo_title: 'Self-hosted and home automation apps built with AI', name: 'Home and self-hosted', blurb: 'Home automation, home dashboards, media servers, network tools', icon: '🏠' },
+  { slug: 'developer-tools', seo_title: 'Open-source developer tools built with AI', name: 'Developer tools', blurb: 'CLIs, editor extensions, code review and testing helpers', icon: '🛠️' },
+  { slug: 'ai-agents-and-assistants', seo_title: 'Open-source AI agents, MCP servers and assistants', name: 'AI agents and assistants', blurb: 'MCP servers, chat bots, agent setups, local LLM front ends', icon: '🤖' },
+  { slug: 'automations-and-workflows', seo_title: 'Open-source automations and n8n workflows built with AI', name: 'Automations and workflows', blurb: 'n8n and Make workflows, scheduled scripts, extensions that automate chores', icon: '⚙️' },
+  { slug: 'money-and-data', seo_title: 'Open-source budgeting and data tools built with AI', name: 'Money and data', blurb: 'Budgeting, expenses, invoices, data collection and dashboards', icon: '📊' },
+  { slug: 'media-and-creativity', seo_title: 'Open-source image, audio and video tools built with AI', name: 'Media and creativity', blurb: 'Image, audio, video and writing tools', icon: '🎨' },
+  { slug: 'life-learning-and-fun', seo_title: 'Open-source apps for health, learning and fun, built with AI', name: 'Life, learning and fun', blurb: 'Health, habits, recipes, study aids, small games and toys', icon: '🌱' },
 ];
 
 export const BUILT = {
