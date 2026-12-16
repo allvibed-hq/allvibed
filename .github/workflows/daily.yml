@@ -1,7 +1,7 @@
 name: Daily refresh
 
 # Refreshes stars, forks, license and last commit, reruns the secret scan,
-# and commits data/stats.json. Cloudflare Pages rebuilds the site on that push.
+# and commits data/stats.json. Cloudflare rebuilds the site on that push.
 on:
   schedule:
     - cron: '17 5 * * *'

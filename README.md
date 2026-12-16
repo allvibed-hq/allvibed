@@ -11,9 +11,9 @@ Use the [form on the site](https://allvibed.com/submit/) or [open a submission i
 ## How the site works
 
 - Every listing is one YAML file in [`listings/`](listings/). The file name is the listing's URL slug.
-- [`data/stats.json`](data/stats.json) holds stars, forks, license, last commit and the secret-scan result. A GitHub Action refreshes it every day at 05:17 UTC and commits it, and Cloudflare Pages rebuilds the site on that push.
+- [`data/stats.json`](data/stats.json) holds stars, forks, license, last commit and the secret-scan result. A GitHub Action refreshes it every day at 05:17 UTC and commits it, and Cloudflare rebuilds the site on that push.
 - `scripts/build.mjs` turns the listings into a static site in `dist/`. There is no framework and one dependency (`yaml`).
-- `functions/` holds two small Cloudflare Pages Functions: `/api/subscribe` stores email signups in Workers KV, and `/api/submit` turns the web form into a GitHub issue while keeping the submitter's contact details private.
+- The site runs on Cloudflare Workers ([`wrangler.jsonc`](wrangler.jsonc)): static pages come from `dist/`, and [`src/worker.js`](src/worker.js) sends the two forms to `functions/`. `/api/subscribe` stores email signups in Workers KV, and `/api/submit` turns the web form into a GitHub issue while keeping the submitter's contact details private.
 
 ### Listing file
 
@@ -63,11 +63,11 @@ npm run serve           # http://localhost:8080
 
 `npm run refresh` updates `data/stats.json` (set `GITHUB_TOKEN` to avoid GitHub's 60-requests-an-hour limit). `npm run scan` runs the secret scan; it needs `git` and [Gitleaks](https://github.com/gitleaks/gitleaks) (`scripts/install-gitleaks.sh` installs a pinned, checksum-verified copy).
 
-The forms need Cloudflare's runtime: `npx wrangler pages dev dist --kv KV`.
+The forms need Cloudflare's runtime: `npx wrangler dev`.
 
 ## Hosting
 
-See [docs/cloudflare-setup.md](docs/cloudflare-setup.md) and the curator's routine in [docs/curating.md](docs/curating.md).
+Cloudflare Workers, configured in [`wrangler.jsonc`](wrangler.jsonc). The curator's routine is in [docs/curating.md](docs/curating.md).
 
 ## License
 

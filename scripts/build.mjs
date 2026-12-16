@@ -472,7 +472,7 @@ out('/privacy/', page({
   <h2>Submissions</h2>
   <p>A submission becomes a public issue in our GitHub repo. Your contact details are not published: we keep them only to talk to you about the submission.</p>
   <h2>Hosting</h2>
-  <p>The site runs on Cloudflare Pages. Cloudflare processes basic request data, such as IP addresses, to serve and protect the site. ${turnstileKey ? 'Forms use Cloudflare Turnstile to stop spam.' : ''}</p>
+  <p>The site runs on Cloudflare. Cloudflare processes basic request data, such as IP addresses, to serve and protect the site. ${turnstileKey ? 'Forms use Cloudflare Turnstile to stop spam.' : ''}</p>
 </section>`,
 }));
 out('/404.html', page({
