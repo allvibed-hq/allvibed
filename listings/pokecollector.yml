@@ -12,4 +12,5 @@ paid_services: "None. Optional AI card recognition needs an API key."
 editors_pick: false
 added: 2026-12-15
 status: draft
+scan_reviewed: { findings: 172, date: 2026-12-16, note: "False alarms: translation keys in the backend, card data in docs/ and test fixtures, no real keys." }
 notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

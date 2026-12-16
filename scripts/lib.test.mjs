@@ -44,3 +44,12 @@ test('drafts, leaks and missing repos are hidden', () => {
   assert.equal(visibility(listed, { scan: { status: 'leaks' } }).show, false);
   assert.equal(visibility(listed, { missing: true }).show, false);
 });
+
+test('curator-checked scan findings do not hide a listing, new ones do', () => {
+  const listed = { ...good, status: 'listed', scan_reviewed: { findings: 3, date: '2027-01-02', note: 'Test fixtures only.' } };
+  assert.equal(visibility(listed, { scan: { status: 'leaks', findings: 3 } }).show, true);
+  assert.equal(visibility(listed, { scan: { status: 'leaks', findings: 4 } }).show, false);
+  assert.deepEqual(validateListing(listed, 'receipt-sorter').errors.filter((e) => e.startsWith('scan_reviewed')), []);
+  const bad = validateListing({ ...good, scan_reviewed: { findings: -1 } }, 'receipt-sorter').errors;
+  assert.equal(bad.filter((e) => e.startsWith('scan_reviewed')).length, 3);
+});

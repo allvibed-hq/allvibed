@@ -19,4 +19,4 @@ curl -fsSL -o "$TMP/checksums.txt" "$BASE/gitleaks_${VERSION}_checksums.txt"
 tar -xzf "$TMP/$FILE" -C "$TMP" gitleaks
 DEST="${GITLEAKS_DEST:-/usr/local/bin}"
 if [ -w "$DEST" ]; then install -m 0755 "$TMP/gitleaks" "$DEST/gitleaks"; else sudo install -m 0755 "$TMP/gitleaks" "$DEST/gitleaks"; fi
-gitleaks version
+"$DEST/gitleaks" version

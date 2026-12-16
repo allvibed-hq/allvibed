@@ -288,6 +288,7 @@ for (const i of items) {
   const scan = s.scan || {};
   const scanText = {
     passed: `Passed${scan.scanned_at ? ` on ${fmtDate(scan.scanned_at)}` : ''}: no leaked keys found by Gitleaks`,
+    leaks: i.scan_reviewed ? `Passed after review${scan.scanned_at ? ` on ${fmtDate(scan.scanned_at)}` : ''}: Gitleaks flagged ${scan.findings}, and a curator checked them: ${i.scan_reviewed.note}` : 'Possible leaked keys found',
     error: 'Could not run the scan last time; it will run again tomorrow',
     'not-run': 'Not run yet',
   }[scan.status] || 'Not run yet';

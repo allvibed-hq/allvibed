@@ -8,7 +8,9 @@
     "description": "gh cli tui extension to read GitHub notifications (and more) in the terminal ",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:09.989Z",
+      "status": "passed",
+      "findings": 0
     }
   },
   "idlerthing": {
@@ -20,7 +22,9 @@
     "description": "Lightweight server inventory and monitoring in a single go binary",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:11.364Z",
+      "status": "leaks",
+      "findings": 1
     }
   },
   "intersect": {
@@ -32,7 +36,9 @@
     "description": "Free, open-source sample slicer plugin (VST3, AU, standalone) with stem separation built in: split any sample into drums, bass, vocals and more on your own CPU or GPU, then slice it with per-slice control.",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:12.860Z",
+      "status": "passed",
+      "findings": 0
     }
   },
   "kairo": {
@@ -44,7 +50,9 @@
     "description": "RSVP Ebook Reader App",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:14.591Z",
+      "status": "passed",
+      "findings": 0
     }
   },
   "libreoffice-mcp": {
@@ -56,7 +64,9 @@
     "description": "LibreOffice .oxt extension + MCPB and a +210 tool MCP server that lets agents drive LibreOffice.",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:16.827Z",
+      "status": "passed",
+      "findings": 0
     }
   },
   "mdplanner": {
@@ -68,7 +78,9 @@
     "description": "A modern task management system that uses markdown files as the database, built with Deno and TypeScript.",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:18.242Z",
+      "status": "leaks",
+      "findings": 1
     }
   },
   "pokecollector": {
@@ -80,7 +92,9 @@
     "description": "A self‑hosted Pokémon TCG collection manager to track cards, prices, binders, and portfolio analytics. Syncs free data from TCGdex, pulls Cardmarket/TCGPlayer prices, supports DE/EN variants, wishlists, sealed products, exports, backups, and optional AI card recognition - Docker‑ready.",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:20.330Z",
+      "status": "leaks",
+      "findings": 172
     }
   },
   "usbtree": {
@@ -92,7 +106,9 @@
     "description": "Live USB device tree in your terminal. Rust TUI, no root, no libusb. Full activity metrics on Linux; device tree on macOS/Windows.",
     "fetched_at": "2026-12-16T10:00:00Z",
     "scan": {
-      "status": "not-run"
+      "scanned_at": "2026-12-16T09:44:23.256Z",
+      "status": "passed",
+      "findings": 0
     }
   }
 }

@@ -123,6 +123,13 @@ export function validateListing(item, slug) {
   need(isDate(String(item.added ?? '')), 'added must be a date like 2027-01-05');
   need(STATUSES.includes(item.status), `status must be one of: ${STATUSES.join(', ')}`);
 
+  if (item.scan_reviewed != null) {
+    const r = item.scan_reviewed;
+    need(r && Number.isInteger(r.findings) && r.findings >= 0, 'scan_reviewed.findings must be the number of findings you checked');
+    need(r && isDate(String(r.date ?? '')), 'scan_reviewed.date must be a date like 2027-01-05');
+    need(r && typeof r.note === 'string' && r.note.trim().length >= 10, 'scan_reviewed.note must say why the findings are not real secrets');
+  }
+
   if (item.status === 'listed') {
     need(item.consent && (isHttps(item.consent) || isDate(String(item.consent))),
       'consent is required before a listing goes live: a link to the author\'s yes, or the date they agreed');
@@ -131,7 +138,7 @@ export function validateListing(item, slug) {
   }
 
   const known = new Set(['name', 'tagline', 'vibe', 'built', 'repo', 'demo', 'screenshots', 'author', 'category', 'tags',
-    'setup', 'paid_services', 'editors_pick', 'added', 'status', 'consent', 'notes', 'slug', 'file']);
+    'setup', 'paid_services', 'editors_pick', 'added', 'status', 'consent', 'notes', 'scan_reviewed', 'slug', 'file']);
   for (const k of Object.keys(item)) if (!known.has(k)) errors.push(`unknown field "${k}"`);
   return { errors, warnings };
 }
@@ -147,6 +154,7 @@ export function loadListings() {
       const data = YAML.parse(readFileSync(file, 'utf8'), { prettyErrors: true }) ?? {};
       // YAML turns bare dates into strings with the default schema, but be defensive.
       if (data.added instanceof Date) data.added = data.added.toISOString().slice(0, 10);
+      if (data.scan_reviewed?.date instanceof Date) data.scan_reviewed.date = data.scan_reviewed.date.toISOString().slice(0, 10);
       if (data.consent instanceof Date) data.consent = data.consent.toISOString().slice(0, 10);
       return { ...data, slug: basename(f).replace(/\.ya?ml$/, ''), file };
     });
@@ -159,11 +167,17 @@ export function loadStats() {
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** Secret-scan findings beyond the number a curator has checked and marked as false alarms. */
+export function unreviewedFindings(item, stats) {
+  if (stats?.scan?.status !== 'leaks') return 0;
+  return Math.max(0, (stats.scan.findings ?? 1) - (item.scan_reviewed?.findings ?? 0));
+}
+
 /** Whether a listing should be shown, given its stats. */
 export function visibility(item, stats, { includeDrafts = false } = {}) {
   if (item.status === 'hidden') return { show: false, reason: 'hidden by curator' };
   if (item.status === 'draft' && !includeDrafts) return { show: false, reason: 'draft' };
   if (stats?.missing) return { show: false, reason: 'repository not found' };
-  if (stats?.scan?.status === 'leaks') return { show: false, reason: 'secret scan found possible leaked keys' };
+  if (unreviewedFindings(item, stats) > 0) return { show: false, reason: 'secret scan found possible leaked keys' };
   return { show: true };
 }

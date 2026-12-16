@@ -10,4 +10,5 @@ setup: easy
 editors_pick: false
 added: 2026-12-08
 status: draft
+scan_reviewed: { findings: 1, date: 2026-12-16, note: "False alarms: a dummy value in main_test.go." }
 notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

@@ -45,7 +45,7 @@ Tags: see `TAGS` in [`scripts/lib.mjs`](scripts/lib.mjs).
 
 - `status: draft` (shown only in preview builds) or `status: hidden`.
 - The repository no longer exists.
-- The daily Gitleaks scan finds possible secrets. Only the count is stored; run Gitleaks on the repo yourself to see the details, and tell the author privately.
+- The daily Gitleaks scan finds possible secrets that no curator has checked. Only counts are stored. False alarms are recorded with `scan_reviewed` (see [docs/curating.md](docs/curating.md)).
 
 A listing with no commit for 12 months, or an archived repo, shows an "Unmaintained" label.
 

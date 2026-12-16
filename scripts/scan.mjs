@@ -11,7 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadListings, loadStats, parseRepo, ROOT, STATS_FILE } from './lib.mjs';
+import { loadListings, loadStats, parseRepo, unreviewedFindings, ROOT, STATS_FILE } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const failOnLeaks = args.includes('--fail-on-leaks');
@@ -29,6 +29,7 @@ if (only.size && listings.length !== only.size) {
 rmSync(TMP, { recursive: true, force: true });
 mkdirSync(TMP, { recursive: true });
 let leaky = 0;
+let drafts = 0;
 
 for (const item of listings) {
   const repo = parseRepo(item.repo);
@@ -46,8 +47,14 @@ for (const item of listings) {
     const findings = existsSync(report) ? JSON.parse(readFileSync(report, 'utf8')) : [];
     result.status = findings.length ? 'leaks' : 'passed';
     result.findings = findings.length;
-    if (findings.length) leaky++;
-    console.log(`${findings.length ? '✗' : '✓'} ${item.slug}: ${findings.length} possible secret(s)`);
+    const rules = Object.entries(findings.reduce((m, f) => ({ ...m, [f.RuleID]: (m[f.RuleID] || 0) + 1 }), {}))
+      .map(([rule, n]) => `${rule} ×${n}`).join(', ');
+    const unchecked = unreviewedFindings(item, { scan: result });
+    const reviewedNote = item.scan_reviewed ? `, ${item.scan_reviewed.findings} checked by a curator` : '';
+    console.log(`${unchecked ? '✗' : '✓'} ${item.slug}: ${findings.length} possible secret(s)${rules ? ` (${rules})` : ''}${reviewedNote}`);
+    if (unchecked) {
+      if (item.status === 'draft') { drafts++; console.log('    draft: check these before asking the author to be listed'); } else leaky++;
+    }
   } catch (err) {
     result.status = 'error';
     console.warn(`! ${item.slug}: scan failed (${String(err.stderr || err.message).trim().split('\n')[0]})`);
@@ -63,6 +70,9 @@ for (const item of listings) {
 rmSync(TMP, { recursive: true, force: true });
 const sorted = Object.fromEntries(Object.keys(stats).sort().map((k) => [k, stats[k]]));
 writeFileSync(STATS_FILE, `${JSON.stringify(sorted, null, 2)}\n`);
-console.log(`\nScanned ${listings.length} repo(s); ${leaky} with possible leaked secrets.`);
-if (leaky) console.log('Listings with findings are hidden until fixed. Run gitleaks on the repo yourself to see the details, and tell the author privately.');
+console.log(`\nScanned ${listings.length} repo(s); ${leaky} listing(s) and ${drafts} draft(s) with unchecked findings.`);
+if (leaky || drafts) {
+  console.log('Listings with unchecked findings are hidden. Run gitleaks on the repo yourself to see the details.');
+  console.log('Real secret: tell the author privately. False alarm: add scan_reviewed to the listing (see docs/curating.md).');
+}
 if (failOnLeaks && leaky) process.exit(1);
