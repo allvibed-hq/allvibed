@@ -8,23 +8,32 @@ The submission issue form, "Edit this listing" links and the daily Action's free
 
 ## 2. Create the Pages project
 
-1. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**.
-2. Authorize Cloudflare's GitHub app for the **allvibed-hq** organization and pick the **allvibed** repo.
-3. Build settings:
+Cloudflare now puts Workers first, so the Pages option is a small link at the bottom of the page. allvibed uses Pages, because its forms run as Pages Functions.
+
+1. In the Cloudflare dashboard, open **Workers & Pages** in the left sidebar (under **Compute**) and select **Create application**.
+2. The page that opens is for Workers. At the **bottom** of it, select the link to Pages (**Looking to deploy Pages? Get started**, or **Continue to Pages**).
+3. Select **Import an existing Git repository**, choose **GitHub**, and install Cloudflare's GitHub app for the **allvibed-hq** organization when asked. Pick the **allvibed** repo and select **Begin setup**.
+4. On **Set up builds and deployments**:
+   - Project name: `allvibed` (this becomes `allvibed.pages.dev`)
+   - Production branch: `main`
    - Framework preset: **None**
    - Build command: `npm run build`
    - Build output directory: `dist`
-   - Root directory: leave empty
-4. **Environment variables → Production**: nothing needed yet.
-5. **Environment variables → Preview**: add `INCLUDE_DRAFTS` = `1`, so branch previews show draft listings (they also get `noindex`).
-6. Save and deploy. The site appears at `<project>.pages.dev`.
+   - Root directory (advanced): leave as is
+   - Environment variables: none needed yet
+5. Select **Save and Deploy**. The site appears at `allvibed.pages.dev` after the first build.
+6. Preview settings come after the first deploy. Open the project, go to **Settings**, and switch the environment selector at the top from **Production** to **Preview**. Under **Variables and Secrets** add `INCLUDE_DRAFTS` = `1` (type Text), so branch previews show draft listings (they also get `noindex`).
 
 The build image reads `.nvmrc` and uses Node 22. If it ever picks an older Node, add `NODE_VERSION` = `22` to both environments.
 
 ## 3. Storage for signups and submitter contacts
 
-1. **Workers & Pages → KV → Create a namespace** called `allvibed`. Create a second one, `allvibed-preview`, for previews.
-2. In the Pages project: **Settings → Bindings → Add → KV namespace**. Variable name `KV`. Production → `allvibed`, Preview → `allvibed-preview`.
+1. In the left sidebar, open **Storage & databases → Workers KV** and select **Create instance**. Name it `allvibed`. Create a second one called `allvibed-preview`, for previews.
+2. Back in **Workers & Pages**, open the **allvibed** project → **Settings → Bindings → Add → KV namespace**. Variable name `KV`, namespace `allvibed`. Save.
+3. Switch the environment selector at the top of Settings to **Preview** and add the same binding: variable name `KV`, namespace `allvibed-preview`.
+4. Bindings apply from the next deploy. Go to **Deployments** and retry the latest one, or push any commit.
+
+If a label in the dashboard doesn't match, look for the same words nearby. Cloudflare renames menus often, but "Bindings", "Variables and Secrets" and "Workers KV" have stayed the same.
 
 ## 4. The submission form
 
