@@ -1,0 +1,14 @@
+name: INTERSECT
+tagline: A free sample slicer plugin with stem separation built in.
+vibe: Splitting a sample into drums, bass and vocals usually means a paid plugin or an upload to someone's server. This does it on your own CPU or GPU, then lets you slice each part.
+built: ai-built-reviewed
+repo: https://github.com/tucktuckg00se/INTERSECT
+demo: https://tucktuckg00se.github.io/INTERSECT/
+author: { name: tucktuckg00se, url: https://github.com/tucktuckg00se }
+category: media-and-creativity
+tags: { platform: [desktop, plugin], built_with: [], needs: [nothing-extra] }
+setup: easy
+editors_pick: true
+added: 2026-12-16
+status: draft
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

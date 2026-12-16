@@ -1,0 +1,13 @@
+name: gh-news
+tagline: Read and triage your GitHub notifications in the terminal.
+vibe: The GitHub notifications page is slow to wade through when you live in the terminal anyway. This gh extension brings the inbox to where you already work.
+built: ai-built-reviewed
+repo: https://github.com/chmouel/gh-news
+author: { name: chmouel, url: https://github.com/chmouel }
+category: developer-tools
+tags: { platform: [cli], built_with: [], needs: [nothing-extra] }
+setup: easy
+editors_pick: false
+added: 2026-12-14
+status: draft
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

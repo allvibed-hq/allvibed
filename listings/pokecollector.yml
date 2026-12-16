@@ -1,0 +1,16 @@
+name: PokeCollector
+tagline: A self-hosted manager for your Pokémon card collection, with live prices.
+vibe: Tracking a card collection in a spreadsheet stops working once you care about prices, binders and sealed boxes. This keeps it all in one place you host yourself.
+built: vibe-coded
+repo: https://github.com/Git-Romer/pokecollector
+demo: https://pokecollector.romerg.de/
+author: { name: Git-Romer, url: https://github.com/Git-Romer }
+category: money-and-data
+tags: { platform: [web, self-hosted], built_with: [], needs: [docker] }
+setup: some-setup
+paid_services: "None. Optional AI card recognition needs an API key."
+editors_pick: false
+added: 2026-12-15
+status: draft
+scan_reviewed: { findings: 172, date: 2026-12-16, note: "False alarms: translation keys in the backend, card data in docs/ and test fixtures, no real keys." }
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
