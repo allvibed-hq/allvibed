@@ -30,8 +30,12 @@ jobs:
         run: npm test
       - name: Build the public site
         run: npm run build
+      - name: Check search basics on the public site
+        run: npm run check:seo
       - name: Build the preview site (with drafts)
         run: npm run build:preview
+      - name: Check the preview site is hidden from search
+        run: npm run check:seo
 
       - name: Find listings changed in this pull request
         id: changed

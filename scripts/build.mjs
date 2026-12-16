@@ -1,6 +1,6 @@
 // Builds the static site into dist/.
 // INCLUDE_DRAFTS=1 also shows draft listings (for previews and local work).
-import { mkdirSync, rmSync, writeFileSync, cpSync, existsSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import {
   ROOT, SITE, CATEGORIES, BUILT, SETUP, TAG_LABELS, OSI_LICENSES, DAY_MS,
@@ -80,6 +80,8 @@ function ago(d) {
 const isUnmaintained = (i) => i.stats.archived || (i.stats.last_commit && now - new Date(i.stats.last_commit) > 365 * DAY_MS);
 const hostLabel = (url) => ({ 'github.com': 'GitHub', 'gitlab.com': 'GitLab', 'codeberg.org': 'Codeberg' }[parseRepo(url)?.host] || 'Repo');
 const licenseLabel = (l) => (!l || l === 'NOASSERTION' ? 'License unclear' : l);
+// Shortens text at a word boundary, for meta descriptions.
+const clip = (text, max) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[,.;:]$/, '')}…`);
 const tagList = (i) => [...(i.tags?.platform || []), ...(i.tags?.built_with || []), ...(i.tags?.needs || [])];
 
 // ---------- components ----------
@@ -159,8 +161,28 @@ const timeline = (steps) => html`
   ${steps.map((t) => html`<li class="step step-${t.state}"><span class="dot" aria-hidden="true"></span><span class="when">${t.when}</span><span class="what"><span><strong>${t.title}</strong>${t.state !== 'next' ? html`<span class="state">${t.state === 'done' ? 'Done' : 'Now'}</span>` : ''}</span>${t.text ? html`<span class="muted">${t.text}</span>` : ''}</span></li>`)}
 </ol>`;
 
-function page({ title, description = SITE.promise, path, body, section = '' }) {
-  const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: useful open-source tools built with AI`;
+// ---------- search engines: structured data and page metadata ----------
+const abs = (path) => `${SITE.url}${path}`;
+// JSON-LD goes inside a <script>, so "<" is escaped to keep text like "</script>" from closing it.
+const jsonLd = (data) => raw(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
+const ORG = { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: abs('/favicon.svg'), email: SITE.contact, sameAs: [SITE.repo] };
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: SITE.promise, inLanguage: 'en', publisher: { '@id': ORG['@id'] } };
+const crumbs = (trail) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, path], n) => ({ '@type': 'ListItem', position: n + 1, name, item: abs(path) })),
+});
+const itemList = (list) => ({
+  '@type': 'ItemList', numberOfItems: list.length,
+  itemListElement: list.map((i, n) => ({ '@type': 'ListItem', position: n + 1, url: abs(`/p/${i.slug}/`), name: i.name })),
+});
+// Pages left out of the sitemap and marked noindex, such as empty categories and form results.
+const noindexPaths = new Set();
+
+// fullTitle: the whole <title> when the short title plus " · allvibed" would not say enough.
+function page({ title, fullTitle: givenTitle, description = SITE.promise, path, body, section = '', type = 'website', schema = [], noindex = false, published, modified }) {
+  const fullTitle = givenTitle || (title ? `${title} · ${SITE.name}` : `${SITE.name}: open-source vibe-coded apps that do one job well`);
+  if (noindex) noindexPaths.add(path);
+  const graph = [WEBSITE, ORG, ...schema].map((x) => ({ ...x }));
   const nav = [['/', 'Newsletter', 'newsletter'], ['/apps/', 'Apps', 'apps'], ['/rules/', 'The rules', 'rules'], ['/submit/', 'Submit', 'submit']];
   return html`<!DOCTYPE html>
 <html lang="en">
@@ -169,18 +191,26 @@ function page({ title, description = SITE.promise, path, body, section = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fullTitle}</title>
 <meta name="description" content="${description}">
+${noindex || includeDrafts ? html`<meta name="robots" content="noindex">` : ''}
 <link rel="canonical" href="${SITE.url}${path}">
+<meta property="og:type" content="${type}">
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${SITE.url}${path}">
 <meta property="og:site_name" content="${SITE.name}">
+<meta property="og:locale" content="en_GB">
+${published ? html`<meta property="article:published_time" content="${published}">` : ''}
+${modified ? html`<meta property="article:modified_time" content="${modified}">` : ''}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${fullTitle}">
+<meta name="twitter:description" content="${description}">
+${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131118" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="New on allvibed" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="allvibed" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css">
 <script src="/theme.js"></script>
-${includeDrafts ? html`<meta name="robots" content="noindex">` : ''}
 ${turnstileKey ? html`<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : ''}
 <script src="/app.js" defer></script>
 </head>
@@ -246,6 +276,8 @@ const latest = issues[0];
 // Front page: the latest issue first, then the newest tools.
 out('/', page({
   path: '/', section: 'newsletter',
+  description: 'A weekly newsletter and a hand-picked directory of open-source vibe-coded apps: useful tools built with AI that you can run or fork today.',
+  schema: [{ '@type': 'CollectionPage', '@id': `${SITE.url}/#page`, url: `${SITE.url}/`, name: 'allvibed', isPartOf: { '@id': WEBSITE['@id'] }, about: 'Open-source software built with AI (vibe coding)' }],
   body: html`
 <div class="front">
   <div class="front-main">
@@ -282,8 +314,20 @@ for (const [n, issue] of issues.entries()) {
   const apps = issueApps(issue);
   const newer = issues[n - 1];
   const older = issues[n + 1];
-  out(`/issues/${issue.number}/`, page({
-    title: issue.title, description: issue.summary, path: `/issues/${issue.number}/`, section: 'newsletter',
+  const issuePath = `/issues/${issue.number}/`;
+  out(issuePath, page({
+    fullTitle: `${issue.title} · allvibed newsletter, issue ${issue.number}`,
+    description: issue.summary, path: issuePath, section: 'newsletter',
+    type: 'article', published: `${issue.date}T09:00:00Z`,
+    schema: [
+      {
+        '@type': 'BlogPosting', headline: issue.title, description: issue.summary, url: abs(issuePath), mainEntityOfPage: abs(issuePath),
+        datePublished: `${issue.date}T09:00:00Z`, author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] }, inLanguage: 'en',
+        isPartOf: { '@type': 'Periodical', name: 'The allvibed newsletter', url: abs('/issues/') },
+        ...(apps.length ? { mentions: apps.map((i) => ({ '@type': 'SoftwareApplication', name: i.name, url: abs(`/p/${i.slug}/`) })) } : {}),
+      },
+      crumbs([['Newsletter', '/issues/'], [`Issue ${issue.number}`, issuePath]]),
+    ],
     body: html`
 <article class="issue">
   <p class="kicker">Issue ${issue.number} · ${issueDate(issue)}</p>
@@ -308,8 +352,13 @@ for (const [n, issue] of issues.entries()) {
 }
 
 out('/issues/', page({
-  title: 'Newsletter', path: '/issues/', section: 'newsletter',
+  fullTitle: 'The allvibed newsletter: open-source vibe-coded apps every Friday',
+  path: '/issues/', section: 'newsletter',
   description: 'Every issue of the allvibed newsletter: useful open-source tools built with AI, every Friday.',
+  schema: [{
+    '@type': 'CollectionPage', name: 'The allvibed newsletter', url: abs('/issues/'),
+    hasPart: issues.map((x) => ({ '@type': 'BlogPosting', headline: x.title, url: abs(`/issues/${x.number}/`), datePublished: `${x.date}T09:00:00Z` })),
+  }],
   body: html`
 <section class="page-head"><h1>The newsletter</h1><p class="lede">One email every Friday: new tools that meet the rules, and one story about how someone built theirs.</p></section>
 ${signup('archive', { style: 'signup-card' })}
@@ -318,8 +367,10 @@ ${signup('archive', { style: 'signup-card' })}
 
 // Apps: the whole directory, with search, categories and sorting.
 out('/apps/', page({
-  title: 'Apps', path: '/apps/', section: 'apps',
-  description: 'Every open-source tool on allvibed: built with AI, does one job well, meets the six rules.',
+  fullTitle: 'Open-source vibe-coded apps and tools, hand-picked · allvibed',
+  path: '/apps/', section: 'apps',
+  description: 'Browse open-source vibe-coded apps: tools built with AI that do one job well, each checked against six rules. See stars, license, last update and setup effort.',
+  schema: [{ '@type': 'CollectionPage', name: 'Apps', url: abs('/apps/'), mainEntity: itemList(items) }],
   body: html`
 <section class="page-head apps-head">
   <div><h1>Apps</h1><p class="lede">Open-source tools built with AI that do one job well. Every one meets <a href="/rules/">the six rules</a>.</p></div>
@@ -340,10 +391,17 @@ out('/apps/', page({
 
 // Category pages
 for (const c of CATEGORIES) {
+  const list = byCategory[c.slug];
   out(`/c/${c.slug}/`, page({
-    title: c.name, section: 'apps',
-    description: `${c.name}: ${c.blurb}. Open-source tools built with AI, hand-picked by allvibed.`,
+    fullTitle: `${c.seo_title} · allvibed`, section: 'apps',
+    description: `${c.seo_title}: ${c.blurb}. Hand-picked, open source and checked against six rules.`,
     path: `/c/${c.slug}/`,
+    // An empty category is a thin page: keep it out of search until something is listed in it.
+    noindex: list.length === 0,
+    schema: [
+      { '@type': 'CollectionPage', name: c.seo_title, url: abs(`/c/${c.slug}/`), mainEntity: itemList(list) },
+      crumbs([['Apps', '/apps/'], [c.name, `/c/${c.slug}/`]]),
+    ],
     body: html`
 <section class="page-head">
   <p class="crumbs"><a href="/apps/">Apps</a> / Category</p>
@@ -374,10 +432,27 @@ for (const i of items) {
   const tagRow = (group) => (i.tags?.[group]?.length ? i.tags[group].map((t) => TAG_LABELS[t] || t).join(', ') : '');
   const unclear = s.license && !OSI_LICENSES.has(s.license);
 
-  out(`/p/${i.slug}/`, page({
-    title: i.name,
-    description: `${i.tagline} ${i.vibe}`.slice(0, 300),
-    path: `/p/${i.slug}/`, section: 'apps',
+  const path = `/p/${i.slug}/`;
+  const os = (i.tags?.platform || []).map((t) => TAG_LABELS[t] || t).join(', ');
+  out(path, page({
+    fullTitle: `${i.name}: ${i.tagline.replace(/\.$/, '')} · allvibed`,
+    description: clip(`${i.tagline} Open source (${licenseLabel(s.license)}). The vibe: ${i.vibe}`, 300),
+    path, section: 'apps', type: 'article', published: `${i.added}T09:00:00Z`, modified: s.last_commit || undefined,
+    schema: [
+      {
+        '@type': 'SoftwareApplication', name: i.name, description: i.tagline, url: abs(path),
+        applicationCategory: cat.name, ...(os ? { operatingSystem: os } : {}),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isAccessibleForFree: true,
+        ...(s.license && s.license !== 'NOASSERTION' ? { license: `https://spdx.org/licenses/${s.license}.html` } : {}),
+        author: { '@type': 'Person', name: i.author.name, ...(i.author.url ? { url: i.author.url } : {}) },
+        sameAs: [i.repo, ...(i.demo ? [i.demo] : [])],
+        ...(i.screenshots?.length ? { screenshot: i.screenshots.map((f) => abs(`/screenshots/${f}`)) } : {}),
+        ...(s.last_commit ? { dateModified: s.last_commit } : {}),
+        datePublished: i.added,
+      },
+      { '@type': 'SoftwareSourceCode', name: i.name, codeRepository: i.repo, url: i.repo, ...(s.license && s.license !== 'NOASSERTION' ? { license: `https://spdx.org/licenses/${s.license}.html` } : {}) },
+      crumbs([['Apps', '/apps/'], [cat.name, `/c/${cat.slug}/`], [i.name, path]]),
+    ],
     body: html`
 <article class="listing">
   <p class="crumbs"><a href="/apps/">Apps</a> / <a href="/c/${cat.slug}/">${cat.name}</a></p>
@@ -418,8 +493,10 @@ for (const i of items) {
 
 // Rules
 out('/rules/', page({
-  title: 'The rules', path: '/rules/', section: 'rules',
-  description: 'Six rules for building useful software with AI. Every allvibed listing meets all six.',
+  fullTitle: 'How to vibe code useful software: the six rules · allvibed',
+  path: '/rules/', section: 'rules', type: 'article',
+  description: 'What counts as vibe-coded, and six rules for building useful software with AI instead of slop: open source, one clear job, a README a stranger can follow, maintained and clean.',
+  schema: [{ '@type': 'Article', headline: 'The six rules for vibe coding useful software', url: abs('/rules/'), author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] } }],
   body: html`
 <section class="page-head">
   <p class="kicker">Build it the useful way</p>
@@ -457,7 +534,9 @@ out('/rules/', page({
 
 // About
 out('/about/', page({
-  title: 'About', path: '/about/',
+  title: 'About', path: '/about/', fullTitle: 'About allvibed: a directory against AI slop',
+  description: 'Why allvibed exists: to show the useful side of software built with AI, open source and checked against six public rules.',
+  schema: [{ '@type': 'AboutPage', url: abs('/about/'), about: { '@id': ORG['@id'] } }],
   body: html`
 <section class="page-head"><h1>About allvibed</h1></section>
 <section class="prose">
@@ -471,7 +550,8 @@ out('/about/', page({
 
 // Contact, sponsors, donate
 out('/contact/', page({
-  title: 'Contact', path: '/contact/',
+  title: 'Contact', path: '/contact/', description: `Contact allvibed: questions, corrections, takedowns or a tool we should see. Write to ${SITE.contact}.`,
+  schema: [{ '@type': 'ContactPage', url: abs('/contact/') }],
   body: html`
 <section class="page-head"><h1>Contact</h1><p class="lede">Questions, corrections or a tool we should see: write to <a href="mailto:${SITE.contact}">${SITE.contact}</a>.</p></section>
 <section class="prose">
@@ -494,7 +574,7 @@ out('/sponsors/', page({
 </section>`,
 }));
 out('/donate/', page({
-  title: 'Donate', path: '/donate/',
+  title: 'Donate', path: '/donate/', description: 'Support allvibed: donations pay for hosting and the time it takes to check every tool by hand.',
   body: html`
 <section class="page-head"><h1>Support allvibed</h1><p class="lede">allvibed is free, has no ads and no tracking. Donations pay for hosting and the time it takes to check every tool by hand.</p></section>
 <section class="prose">
@@ -559,7 +639,7 @@ out('/submit/', page({
 
 // Thanks + privacy + 404
 out('/thanks/', page({
-  title: 'Thanks', path: '/thanks/',
+  title: 'Thanks', path: '/thanks/', noindex: true,
   body: html`
 <section class="page-head" data-thanks>
   <h1 data-for="subscribed">You're on the list</h1>
@@ -570,11 +650,11 @@ out('/thanks/', page({
 </section>`,
 }));
 out('/oops/', page({
-  title: 'Something went wrong', path: '/oops/',
+  title: 'Something went wrong', path: '/oops/', noindex: true,
   body: html`<section class="page-head"><h1>That didn't go through</h1><p class="lede" id="oops-reason">Please check the form and try again.</p><p><a href="/submit/">Back to the form</a> or <a href="${SITE.repo}/issues/new?template=submit-listing.yml" rel="noopener">submit on GitHub</a>.</p></section>`,
 }));
 out('/privacy/', page({
-  title: 'Privacy', path: '/privacy/',
+  title: 'Privacy policy', path: '/privacy/', description: 'allvibed has no ads, no tracking scripts and no cookies of its own. What we store for the newsletter and submissions.',
   body: html`
 <section class="page-head"><h1>Privacy</h1></section>
 <section class="prose">
@@ -588,7 +668,7 @@ out('/privacy/', page({
 </section>`,
 }));
 out('/404.html', page({
-  title: 'Not found', path: '/404.html',
+  title: 'Not found', path: '/404.html', noindex: true,
   body: html`<section class="page-head"><h1>Nothing here</h1><p class="lede">That page doesn't exist, or the listing was taken down. <a href="/apps/">Browse the apps</a>.</p></section>`,
 }));
 
@@ -604,33 +684,84 @@ writeFileSync(join(OUT, 'listings.json'), JSON.stringify({
   generated: now.toISOString(), categories: CATEGORIES.map(({ slug, name }) => ({ slug, name })), listings: items.map(publicItem),
 }, null, 2));
 
+// RSS: newsletter issues and new listings, newest first.
+const feedItems = [
+  ...issues.map((x) => ({
+    title: `Issue ${x.number}: ${x.title}`, path: `/issues/${x.number}/`, date: `${x.date}T09:00:00Z`, category: 'Newsletter', text: x.summary,
+  })),
+  ...items.map((i) => ({
+    title: `${i.name}: ${i.tagline}`, path: `/p/${i.slug}/`, date: `${i.added}T09:00:00Z`, category: catBySlug[i.category].name, text: `The vibe: ${i.vibe}`,
+  })),
+].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>New on allvibed</title>
+<title>allvibed</title>
 <link>${SITE.url}/</link>
 <atom:link href="${SITE.url}/feed.xml" rel="self" type="application/rss+xml"/>
 <description>${esc(SITE.promise)}</description>
 <language>en</language>
-${items.slice(0, 50).map((i) => `<item>
-  <title>${esc(i.name)}: ${esc(i.tagline)}</title>
-  <link>${SITE.url}/p/${i.slug}/</link>
-  <guid isPermaLink="true">${SITE.url}/p/${i.slug}/</guid>
-  <pubDate>${new Date(`${i.added}T09:00:00Z`).toUTCString()}</pubDate>
-  <category>${esc(catBySlug[i.category].name)}</category>
-  <description>${esc(`The vibe: ${i.vibe}`)}</description>
+${feedItems.map((f) => `<item>
+  <title>${esc(f.title)}</title>
+  <link>${abs(f.path)}</link>
+  <guid isPermaLink="true">${abs(f.path)}</guid>
+  <pubDate>${new Date(f.date).toUTCString()}</pubDate>
+  <category>${esc(f.category)}</category>
+  <description>${esc(f.text)}</description>
 </item>`).join('\n')}
 </channel>
 </rss>
 `;
 writeFileSync(join(OUT, 'feed.xml'), rss);
 
-const urls = ['/', '/apps/', '/issues/', ...issues.map((x) => `/issues/${x.number}/`), '/rules/', '/about/', '/submit/', '/contact/', '/sponsors/', '/donate/', ...CATEGORIES.map((c) => `/c/${c.slug}/`), ...items.map((i) => `/p/${i.slug}/`)];
+// Sitemap: every indexable page, with the date its content last changed where we know it.
+const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
+const latestDate = (...ds) => ds.filter(Boolean).sort().at(-1) || null;
+const newestListing = latestDate(...items.map((i) => i.added));
+const newestIssue = issues[0]?.date || null;
+const sitemap = [
+  ['/', latestDate(newestIssue, newestListing)],
+  ['/apps/', newestListing],
+  ['/issues/', newestIssue],
+  ...issues.map((x) => [`/issues/${x.number}/`, x.date]),
+  ...CATEGORIES.map((c) => [`/c/${c.slug}/`, latestDate(...byCategory[c.slug].map((i) => i.added))]),
+  ...items.map((i) => [`/p/${i.slug}/`, latestDate(i.added, day(i.stats.fetched_at))]),
+  ['/rules/'], ['/about/'], ['/submit/'], ['/contact/'], ['/sponsors/'], ['/donate/'], ['/privacy/'],
+].filter(([u]) => !noindexPaths.has(u));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `<url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
+${sitemap.map(([u, d]) => `<url><loc>${abs(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
-writeFileSync(join(OUT, 'robots.txt'), includeDrafts ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
+
+// Preview builds must never be indexed. Crawling stays allowed so search engines can see the noindex.
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n${includeDrafts ? '' : `\nSitemap: ${SITE.url}/sitemap.xml\n`}`);
+if (includeDrafts) {
+  writeFileSync(join(OUT, '_headers'), `${readFileSync(join(OUT, '_headers'), 'utf8').trimEnd()}\n\n/*\n  X-Robots-Tag: noindex\n`);
+}
+
+// llms.txt: a plain summary for AI assistants and AI search (https://llmstxt.org).
+writeFileSync(join(OUT, 'llms.txt'), `# ${SITE.name}
+
+> ${SITE.promise} A weekly newsletter and a hand-picked directory of open-source vibe-coded apps: software built with AI, steered in plain language, that meets six public rules.
+
+Every listing is open source (OSI license), does one clear job, can be set up from its README, has had a commit in the last 12 months, and passed a secret scan. Each one opens with "The vibe": the feeling that made its maker build it.
+
+## Main pages
+- [Apps](${abs('/apps/')}): the whole directory, by category
+- [The six rules](${abs('/rules/')}): what counts as vibe-coded and what every listing must meet
+- [Newsletter](${abs('/issues/')}): weekly issues
+- [Submit a project](${abs('/submit/')})
+
+## Categories
+${CATEGORIES.map((c) => `- [${c.name}](${abs(`/c/${c.slug}/`)}): ${c.blurb}`).join('\n')}
+
+## Listings
+${items.length ? items.map((i) => `- [${i.name}](${abs(`/p/${i.slug}/`)}): ${i.tagline}`).join('\n') : '- None yet. The first tools are listed once their makers agree.'}
+
+## Data
+- [listings.json](${abs('/listings.json')}): every listing as JSON
+- [RSS](${abs('/feed.xml')})
+`);
 
 console.log(`Built ${items.length} listing(s)${includeDrafts ? ' (drafts included)' : ''} into dist/.`);
