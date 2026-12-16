@@ -15,7 +15,7 @@ export const SITE = {
   repo: 'https://github.com/allvibed-hq/allvibed',
   contact: 'hello@allvibed.com',
   // Set to the GitHub Sponsors page once it is switched on, e.g. 'https://github.com/sponsors/allvibed-hq'.
-  donate: '',
+  donate: 'https://github.com/sponsors/allvibed-hq',
 };
 
 export const CATEGORIES = [
