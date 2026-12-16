@@ -1,0 +1,87 @@
+name: Submit a project
+description: Suggest an open-source tool built with AI for allvibed.com
+title: "Submission: "
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting! Every listing meets [the six rules](https://allvibed.com/rules/). We aim to reply within 7 days.
+        This issue is public. Don't put private contact details here; we'll reply in this issue.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository link
+      description: GitHub, GitLab or Codeberg
+      placeholder: https://github.com/you/project
+    validations:
+      required: true
+  - type: input
+    id: demo
+    attributes:
+      label: Demo link (optional)
+      placeholder: https://
+  - type: input
+    id: tagline
+    attributes:
+      label: Tagline
+      description: One line on the job it does, under 100 characters
+    validations:
+      required: true
+  - type: textarea
+    id: vibe
+    attributes:
+      label: The vibe
+      description: One or two sentences on the feeling that made you build it, and who else it helps
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Productivity and work
+        - Home and self-hosted
+        - Developer tools
+        - AI agents and assistants
+        - Automations and workflows
+        - Money and data
+        - Media and creativity
+        - Life, learning and fun
+    validations:
+      required: true
+  - type: dropdown
+    id: built
+    attributes:
+      label: How it was built
+      options:
+        - "Vibe-coded: AI wrote it, I tested it but didn't review the code"
+        - "AI-built, reviewed: AI wrote it, and I read and understood the code"
+        - "AI-assisted: I wrote parts by hand, with AI help on the rest"
+    validations:
+      required: true
+  - type: input
+    id: built_with
+    attributes:
+      label: Which AI tools did you use? (optional)
+      placeholder: Claude Code, Cursor, Lovable…
+  - type: input
+    id: paid
+    attributes:
+      label: Paid services needed (optional)
+      description: API keys or paid plans, with a rough monthly cost. Leave empty if none.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: I made this project or help maintain it.
+          required: true
+        - label: It meets the six rules, including no secrets in the repo.
+          required: true

@@ -1,0 +1,169 @@
+// Shared helpers: categories, listing loading and validation.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, basename, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const LISTINGS_DIR = join(ROOT, 'listings');
+export const STATS_FILE = join(ROOT, 'data', 'stats.json');
+
+export const SITE = {
+  name: 'allvibed',
+  url: 'https://allvibed.com',
+  promise: 'Open-source tools built with AI that do one job well. Run them or fork them today.',
+  repo: 'https://github.com/allvibed-hq/allvibed',
+  contact: 'hello@allvibed.com',
+};
+
+export const CATEGORIES = [
+  { slug: 'productivity-and-work', name: 'Productivity and work', blurb: 'Tasks, notes, calendars, reports, team bots and internal tools', icon: '✅' },
+  { slug: 'home-and-self-hosted', name: 'Home and self-hosted', blurb: 'Home automation, home dashboards, media servers, network tools', icon: '🏠' },
+  { slug: 'developer-tools', name: 'Developer tools', blurb: 'CLIs, editor extensions, code review and testing helpers', icon: '🛠️' },
+  { slug: 'ai-agents-and-assistants', name: 'AI agents and assistants', blurb: 'MCP servers, chat bots, agent setups, local LLM front ends', icon: '🤖' },
+  { slug: 'automations-and-workflows', name: 'Automations and workflows', blurb: 'n8n and Make workflows, scheduled scripts, extensions that automate chores', icon: '⚙️' },
+  { slug: 'money-and-data', name: 'Money and data', blurb: 'Budgeting, expenses, invoices, data collection and dashboards', icon: '📊' },
+  { slug: 'media-and-creativity', name: 'Media and creativity', blurb: 'Image, audio, video and writing tools', icon: '🎨' },
+  { slug: 'life-learning-and-fun', name: 'Life, learning and fun', blurb: 'Health, habits, recipes, study aids, small games and toys', icon: '🌱' },
+];
+
+export const BUILT = {
+  'vibe-coded': { label: 'Vibe-coded', help: 'AI wrote it. The author tested it but did not review the code.' },
+  'ai-built-reviewed': { label: 'AI-built, reviewed', help: 'AI wrote it, and the author read and understood the code.' },
+  'ai-assisted': { label: 'AI-assisted', help: 'The author wrote parts by hand, with AI help on the rest.' },
+};
+
+export const SETUP = {
+  'one-click': 'One click',
+  easy: 'Easy',
+  'some-setup': 'Some setup',
+  technical: 'Technical',
+};
+
+export const TAGS = {
+  platform: ['web', 'desktop', 'mobile', 'cli', 'browser-extension', 'self-hosted', 'plugin'],
+  built_with: ['claude-code', 'cursor', 'copilot', 'lovable', 'bolt', 'replit', 'v0', 'codex', 'windsurf', 'other'],
+  needs: ['paid-api-key', 'free-api-key', 'docker', 'nothing-extra'],
+};
+
+export const TAG_LABELS = {
+  web: 'Web', desktop: 'Desktop', mobile: 'Mobile', cli: 'CLI', 'browser-extension': 'Browser extension',
+  'self-hosted': 'Self-hosted', plugin: 'Plugin',
+  'claude-code': 'Claude Code', cursor: 'Cursor', copilot: 'Copilot', lovable: 'Lovable', bolt: 'Bolt',
+  replit: 'Replit', v0: 'v0', codex: 'Codex', windsurf: 'Windsurf', other: 'Other',
+  'paid-api-key': 'Paid API key', 'free-api-key': 'Free API key', docker: 'Docker', 'nothing-extra': 'Nothing extra',
+};
+
+export const STATUSES = ['draft', 'listed', 'hidden'];
+
+// OSI-approved licenses we expect to see most. Anything else gets a warning for the curator, not a failure.
+export const OSI_LICENSES = new Set([
+  'MIT', 'Apache-2.0', 'GPL-2.0', 'GPL-2.0-only', 'GPL-2.0-or-later', 'GPL-3.0', 'GPL-3.0-only', 'GPL-3.0-or-later',
+  'AGPL-3.0', 'AGPL-3.0-only', 'AGPL-3.0-or-later', 'LGPL-2.1', 'LGPL-2.1-only', 'LGPL-2.1-or-later', 'LGPL-3.0',
+  'LGPL-3.0-only', 'LGPL-3.0-or-later', 'BSD-2-Clause', 'BSD-3-Clause', 'MPL-2.0', 'ISC', 'Unlicense', '0BSD',
+  'EPL-2.0', 'Zlib', 'BSL-1.0', 'EUPL-1.2', 'Artistic-2.0', 'OSL-3.0', 'CDDL-1.0', 'MS-PL',
+]);
+
+const REPO_RE = /^https:\/\/(github\.com|gitlab\.com|codeberg\.org)\/([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+?)\/?$/;
+
+/** Parse a repository URL into { host, path, owner, name }. Returns null when unsupported. */
+export function parseRepo(url) {
+  const m = REPO_RE.exec(String(url || '').trim());
+  if (!m) return null;
+  const host = m[1];
+  const path = m[2].replace(/\.git$/, '');
+  const parts = path.split('/');
+  if (host !== 'gitlab.com' && parts.length !== 2) return null;
+  return { host, path, owner: parts[0], name: parts[parts.length - 1] };
+}
+
+const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+const isHttps = (v) => typeof v === 'string' && /^https:\/\/[^\s"'<>]+$/.test(v);
+
+/**
+ * Validate one listing object. Returns { errors, warnings }.
+ * Errors block a merge; warnings are for the curator to look at.
+ */
+export function validateListing(item, slug) {
+  const errors = [];
+  const warnings = [];
+  const need = (cond, msg) => { if (!cond) errors.push(msg); };
+
+  need(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug), `file name "${slug}" must be lowercase words joined by dashes`);
+  need(typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 60, 'name is required (max 60 characters)');
+  need(typeof item.tagline === 'string' && item.tagline.trim().length > 0, 'tagline is required');
+  if (typeof item.tagline === 'string' && item.tagline.length > 100) errors.push(`tagline is ${item.tagline.length} characters; keep it under 100`);
+  need(typeof item.vibe === 'string' && item.vibe.trim().length >= 20, 'vibe is required: one or two sentences on the feeling that started it');
+  if (typeof item.vibe === 'string' && item.vibe.length > 320) errors.push('vibe is too long; keep it to one or two sentences (max 320 characters)');
+  need(Object.hasOwn(BUILT, item.built), `built must be one of: ${Object.keys(BUILT).join(', ')}`);
+  need(parseRepo(item.repo), 'repo must be a https URL to a GitHub, GitLab or Codeberg repository');
+  if (item.demo != null) need(isHttps(item.demo), 'demo must be a https URL');
+  if (item.screenshots != null) {
+    need(Array.isArray(item.screenshots), 'screenshots must be a list of file names');
+    for (const s of item.screenshots || []) {
+      need(typeof s === 'string' && /^[a-z0-9][a-z0-9._-]*\.(png|jpe?g|webp)$/i.test(s), `screenshot "${s}" must be a png, jpg or webp file name`);
+      if (typeof s === 'string' && !existsSync(join(LISTINGS_DIR, 'screenshots', s))) errors.push(`screenshot "${s}" is not in listings/screenshots/`);
+    }
+  }
+  need(item.author && typeof item.author.name === 'string' && item.author.name.trim(), 'author.name is required');
+  if (item.author?.url != null) need(isHttps(item.author.url), 'author.url must be a https URL');
+  need(CATEGORIES.some((c) => c.slug === item.category), `category must be one of: ${CATEGORIES.map((c) => c.slug).join(', ')}`);
+
+  const tags = item.tags || {};
+  for (const [group, allowed] of Object.entries(TAGS)) {
+    const vals = tags[group] ?? [];
+    if (!Array.isArray(vals)) { errors.push(`tags.${group} must be a list`); continue; }
+    for (const v of vals) if (!allowed.includes(v)) errors.push(`tags.${group} has "${v}"; allowed: ${allowed.join(', ')}`);
+  }
+  for (const k of Object.keys(tags)) if (!Object.hasOwn(TAGS, k)) errors.push(`unknown tag group "${k}"`);
+
+  need(Object.hasOwn(SETUP, item.setup), `setup must be one of: ${Object.keys(SETUP).join(', ')}`);
+  if (item.paid_services != null) need(typeof item.paid_services === 'string', 'paid_services must be text');
+  need(typeof item.editors_pick === 'boolean', 'editors_pick must be true or false');
+  need(isDate(String(item.added ?? '')), 'added must be a date like 2027-01-05');
+  need(STATUSES.includes(item.status), `status must be one of: ${STATUSES.join(', ')}`);
+
+  if (item.status === 'listed') {
+    need(item.consent && (isHttps(item.consent) || isDate(String(item.consent))),
+      'consent is required before a listing goes live: a link to the author\'s yes, or the date they agreed');
+    if (!item.screenshots?.length && !item.demo) errors.push('a listed project needs a screenshot or a demo link');
+    if (!item.screenshots?.length) warnings.push('no screenshot yet; the plan asks for at least one');
+  }
+
+  const known = new Set(['name', 'tagline', 'vibe', 'built', 'repo', 'demo', 'screenshots', 'author', 'category', 'tags',
+    'setup', 'paid_services', 'editors_pick', 'added', 'status', 'consent', 'notes', 'slug', 'file']);
+  for (const k of Object.keys(item)) if (!known.has(k)) errors.push(`unknown field "${k}"`);
+  return { errors, warnings };
+}
+
+/** Load every listing file. Each item gets slug and file. */
+export function loadListings() {
+  if (!existsSync(LISTINGS_DIR)) return [];
+  return readdirSync(LISTINGS_DIR)
+    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
+    .sort()
+    .map((f) => {
+      const file = join(LISTINGS_DIR, f);
+      const data = YAML.parse(readFileSync(file, 'utf8'), { prettyErrors: true }) ?? {};
+      // YAML turns bare dates into strings with the default schema, but be defensive.
+      if (data.added instanceof Date) data.added = data.added.toISOString().slice(0, 10);
+      if (data.consent instanceof Date) data.consent = data.consent.toISOString().slice(0, 10);
+      return { ...data, slug: basename(f).replace(/\.ya?ml$/, ''), file };
+    });
+}
+
+export function loadStats() {
+  if (!existsSync(STATS_FILE)) return {};
+  return JSON.parse(readFileSync(STATS_FILE, 'utf8'));
+}
+
+export const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Whether a listing should be shown, given its stats. */
+export function visibility(item, stats, { includeDrafts = false } = {}) {
+  if (item.status === 'hidden') return { show: false, reason: 'hidden by curator' };
+  if (item.status === 'draft' && !includeDrafts) return { show: false, reason: 'draft' };
+  if (stats?.missing) return { show: false, reason: 'repository not found' };
+  if (stats?.scan?.status === 'leaks') return { show: false, reason: 'secret scan found possible leaked keys' };
+  return { show: true };
+}

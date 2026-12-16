@@ -1,0 +1,49 @@
+name: Check listings
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Validate listing files
+        run: npm run validate
+      - name: Unit tests
+        run: npm test
+      - name: Build the public site
+        run: npm run build
+      - name: Build the preview site (with drafts)
+        run: npm run build:preview
+
+      - name: Find listings changed in this pull request
+        id: changed
+        if: github.event_name == 'pull_request'
+        run: |
+          slugs=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'listings/*.yml' \
+            | sed -E 's#^listings/##; s#\.yml$##' | tr '\n' ' ')
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "Changed listings: ${slugs:-none}"
+      - name: Install Gitleaks
+        if: steps.changed.outputs.slugs != ''
+        run: scripts/install-gitleaks.sh
+      - name: Secret scan of new or changed listings
+        if: steps.changed.outputs.slugs != ''
+        run: node scripts/scan.mjs --fail-on-leaks ${{ steps.changed.outputs.slugs }}

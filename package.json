@@ -1,0 +1,21 @@
+{
+  "name": "allvibed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "allvibed.com: a curated directory of useful open-source vibe-coded tools",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:preview": "INCLUDE_DRAFTS=1 node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "refresh": "node scripts/refresh.mjs",
+    "scan": "node scripts/scan.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

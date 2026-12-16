@@ -1,0 +1,14 @@
+name: usbtree
+tagline: A live tree of every USB device on your machine, right in the terminal.
+vibe: Plugging in a device and squinting at lsusb output to work out what is connected where felt like it should be easier. Now the whole USB tree updates live as you plug things in.
+built: ai-built-reviewed
+repo: https://github.com/gnomeria/usbtree
+demo: https://gnomeria.github.io/usbtree/
+author: { name: gnomeria, url: https://github.com/gnomeria }
+category: developer-tools
+tags: { platform: [cli], built_with: [], needs: [nothing-extra] }
+setup: easy
+editors_pick: true
+added: 2026-12-16
+status: draft
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

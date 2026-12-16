@@ -1,3 +1,74 @@
 # allvibed
 
-A hand-picked directory of useful open-source tools built with AI. Site coming soon at https://allvibed.com.
+**Open-source tools built with AI that do one job well. Run them or fork them today.**
+
+[allvibed.com](https://allvibed.com) is a hand-picked directory of useful vibe-coded software: projects that started with a feeling and were built by describing it to an AI. It exists to curb AI slop by showing what careful vibe coding looks like. Every listing meets [six public rules](https://allvibed.com/rules/).
+
+## Submit a project
+
+Use the [form on the site](https://allvibed.com/submit/) or [open a submission issue](../../issues/new?template=submit-listing.yml). We ask every maker before listing their project.
+
+## How the site works
+
+- Every listing is one YAML file in [`listings/`](listings/). The file name is the listing's URL slug.
+- [`data/stats.json`](data/stats.json) holds stars, forks, license, last commit and the secret-scan result. A GitHub Action refreshes it every day at 05:17 UTC and commits it, and Cloudflare Pages rebuilds the site on that push.
+- `scripts/build.mjs` turns the listings into a static site in `dist/`. There is no framework and one dependency (`yaml`).
+- `functions/` holds two small Cloudflare Pages Functions: `/api/subscribe` stores email signups in Workers KV, and `/api/submit` turns the web form into a GitHub issue while keeping the submitter's contact details private.
+
+### Listing file
+
+```yaml
+name: Receipt Sorter
+tagline: Turns photos of receipts into a monthly expense sheet.   # under 100 characters
+vibe: I kept losing receipts at tax time. Snap a photo and it files the amount, shop and date into a spreadsheet.
+built: vibe-coded            # vibe-coded | ai-built-reviewed | ai-assisted
+repo: https://github.com/example/receipt-sorter   # GitHub, GitLab or Codeberg
+demo: https://receipt-sorter.example.com           # optional
+screenshots: [receipt-sorter-1.png]                # files in listings/screenshots/
+author: { name: Example Dev, url: https://github.com/example }
+category: money-and-data
+tags: { platform: [web, self-hosted], built_with: [claude-code], needs: [paid-api-key] }
+setup: easy                  # one-click | easy | some-setup | technical
+paid_services: "Claude API, about $1 a month for 100 receipts"
+editors_pick: false
+added: 2027-01-05
+status: listed               # draft | listed | hidden
+consent: https://github.com/example/receipt-sorter/issues/3   # the author's yes (link or date); required for listed
+notes: Anything for curators. Never shown on the site.
+```
+
+Categories: `productivity-and-work`, `home-and-self-hosted`, `developer-tools`, `ai-agents-and-assistants`, `automations-and-workflows`, `money-and-data`, `media-and-creativity`, `life-learning-and-fun`.
+
+Tags: see `TAGS` in [`scripts/lib.mjs`](scripts/lib.mjs).
+
+### What hides a listing
+
+- `status: draft` (shown only in preview builds) or `status: hidden`.
+- The repository no longer exists.
+- The daily Gitleaks scan finds possible secrets. Only the count is stored; run Gitleaks on the repo yourself to see the details, and tell the author privately.
+
+A listing with no commit for 12 months, or an archived repo, shows an "Unmaintained" label.
+
+## Run it locally
+
+Needs Node 22.
+
+```sh
+npm install
+npm run validate        # check every listing file
+npm test                # unit tests
+npm run build:preview   # build with drafts into dist/
+npm run serve           # http://localhost:8080
+```
+
+`npm run refresh` updates `data/stats.json` (set `GITHUB_TOKEN` to avoid GitHub's 60-requests-an-hour limit). `npm run scan` runs the secret scan; it needs `git` and [Gitleaks](https://github.com/gitleaks/gitleaks) (`scripts/install-gitleaks.sh` installs a pinned, checksum-verified copy).
+
+The forms need Cloudflare's runtime: `npx wrangler pages dev dist --kv KV`.
+
+## Hosting
+
+See [docs/cloudflare-setup.md](docs/cloudflare-setup.md) and the curator's routine in [docs/curating.md](docs/curating.md).
+
+## License
+
+Code is MIT. Listing text is CC BY 4.0. Each listed project keeps its own license.

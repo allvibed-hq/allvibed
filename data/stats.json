@@ -1,0 +1,98 @@
+{
+  "gh-news": {
+    "stars": 47,
+    "forks": 9,
+    "license": "Apache-2.0",
+    "last_commit": "2026-12-14T15:36:42Z",
+    "archived": false,
+    "description": "gh cli tui extension to read GitHub notifications (and more) in the terminal ",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "idlerthing": {
+    "stars": 12,
+    "forks": 4,
+    "license": "AGPL-3.0",
+    "last_commit": "2026-12-14T09:38:21Z",
+    "archived": false,
+    "description": "Lightweight server inventory and monitoring in a single go binary",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "intersect": {
+    "stars": 362,
+    "forks": 18,
+    "license": "GPL-3.0",
+    "last_commit": "2026-12-15T19:53:55Z",
+    "archived": false,
+    "description": "Free, open-source sample slicer plugin (VST3, AU, standalone) with stem separation built in: split any sample into drums, bass, vocals and more on your own CPU or GPU, then slice it with per-slice control.",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "kairo": {
+    "stars": 12,
+    "forks": 0,
+    "license": "MIT",
+    "last_commit": "2026-12-13T15:52:23Z",
+    "archived": false,
+    "description": "RSVP Ebook Reader App",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "libreoffice-mcp": {
+    "stars": 14,
+    "forks": 1,
+    "license": "MIT",
+    "last_commit": "2026-12-11T23:14:58Z",
+    "archived": false,
+    "description": "LibreOffice .oxt extension + MCPB and a +210 tool MCP server that lets agents drive LibreOffice.",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "mdplanner": {
+    "stars": 13,
+    "forks": 3,
+    "license": "GPL-3.0",
+    "last_commit": "2026-07-06T02:39:26Z",
+    "archived": false,
+    "description": "A modern task management system that uses markdown files as the database, built with Deno and TypeScript.",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "pokecollector": {
+    "stars": 85,
+    "forks": 46,
+    "license": "AGPL-3.0",
+    "last_commit": "2026-12-16T02:08:09Z",
+    "archived": false,
+    "description": "A self‑hosted Pokémon TCG collection manager to track cards, prices, binders, and portfolio analytics. Syncs free data from TCGdex, pulls Cardmarket/TCGPlayer prices, supports DE/EN variants, wishlists, sealed products, exports, backups, and optional AI card recognition - Docker‑ready.",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  },
+  "usbtree": {
+    "stars": 720,
+    "forks": 14,
+    "license": "MIT",
+    "last_commit": "2026-12-15T01:23:13Z",
+    "archived": false,
+    "description": "Live USB device tree in your terminal. Rust TUI, no root, no libusb. Full activity metrics on Linux; device tree on macOS/Windows.",
+    "fetched_at": "2026-12-16T10:00:00Z",
+    "scan": {
+      "status": "not-run"
+    }
+  }
+}

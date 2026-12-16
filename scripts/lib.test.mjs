@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseRepo, validateListing, visibility } from './lib.mjs';
+
+const good = {
+  name: 'Receipt Sorter', tagline: 'Turns photos of receipts into a monthly expense sheet.',
+  vibe: 'I kept losing receipts at tax time, so I built this.', built: 'vibe-coded',
+  repo: 'https://github.com/example/receipt-sorter', author: { name: 'Example Dev', url: 'https://github.com/example' },
+  category: 'money-and-data', tags: { platform: ['web'], built_with: ['claude-code'], needs: ['paid-api-key'] },
+  setup: 'easy', editors_pick: false, added: '2027-01-05', status: 'draft',
+};
+
+test('parseRepo accepts GitHub, GitLab subgroups and Codeberg', () => {
+  assert.deepEqual(parseRepo('https://github.com/a/b'), { host: 'github.com', path: 'a/b', owner: 'a', name: 'b' });
+  assert.equal(parseRepo('https://gitlab.com/group/sub/proj').path, 'group/sub/proj');
+  assert.equal(parseRepo('https://codeberg.org/a/b/').path, 'a/b');
+  assert.equal(parseRepo('https://github.com/a/b/c'), null);
+  assert.equal(parseRepo('http://github.com/a/b'), null);
+  assert.equal(parseRepo('https://example.com/a/b'), null);
+});
+
+test('a complete draft passes', () => {
+  assert.deepEqual(validateListing(good, 'receipt-sorter').errors, []);
+});
+
+test('a listed project needs consent and a screenshot or demo', () => {
+  const { errors } = validateListing({ ...good, status: 'listed' }, 'receipt-sorter');
+  assert.ok(errors.some((e) => e.startsWith('consent')));
+  assert.ok(errors.some((e) => e.includes('screenshot or a demo')));
+  const ok = validateListing({ ...good, status: 'listed', consent: '2027-01-02', demo: 'https://x.example' }, 'receipt-sorter');
+  assert.deepEqual(ok.errors, []);
+});
+
+test('bad values are caught', () => {
+  const { errors } = validateListing({ ...good, tagline: 'x'.repeat(101), category: 'misc', tags: { platform: ['toaster'] }, extra: 1 }, 'Bad Name');
+  assert.equal(errors.length, 5);
+});
+
+test('drafts, leaks and missing repos are hidden', () => {
+  assert.equal(visibility(good, {}).show, false);
+  assert.equal(visibility(good, {}, { includeDrafts: true }).show, true);
+  const listed = { ...good, status: 'listed' };
+  assert.equal(visibility(listed, {}).show, true);
+  assert.equal(visibility(listed, { scan: { status: 'leaks' } }).show, false);
+  assert.equal(visibility(listed, { missing: true }).show, false);
+});
