@@ -1,0 +1,13 @@
+name: LibreOffice MCP
+tagline: Lets AI agents open, edit and build documents in LibreOffice.
+vibe: Agents are good at writing documents but clumsy at producing real office files. This gives them over 200 tools to drive LibreOffice directly.
+built: vibe-coded
+repo: https://github.com/swe-sanad/LibreOffice-MCP
+author: { name: swe-sanad, url: https://github.com/swe-sanad }
+category: ai-agents-and-assistants
+tags: { platform: [desktop, plugin], built_with: [], needs: [nothing-extra] }
+setup: some-setup
+editors_pick: false
+added: 2026-12-12
+status: draft
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

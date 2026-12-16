@@ -1,0 +1,15 @@
+name: MDPlanner
+tagline: A task manager whose database is a folder of plain Markdown files.
+vibe: Task apps lock your plans inside their own database. Here every task is a Markdown file you can read, grep and keep in git, with boards and timelines on top.
+built: ai-built-reviewed
+repo: https://github.com/studiowebux/mdplanner
+demo: https://mdplanner.dev
+author: { name: studiowebux, url: https://github.com/studiowebux }
+category: productivity-and-work
+tags: { platform: [web, self-hosted], built_with: [claude-code], needs: [nothing-extra] }
+setup: easy
+editors_pick: false
+added: 2026-12-10
+status: draft
+scan_reviewed: { findings: 1, date: 2026-12-16, note: "False alarms: a placeholder token in a curl example in the docs." }
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.

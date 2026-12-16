@@ -1,0 +1,14 @@
+name: Kairo
+tagline: An Android ebook reader that flashes one word at a time so you read faster.
+vibe: Speed-reading apps were either paywalled or ugly. This one shows your own ebooks word by word at the pace you pick.
+built: vibe-coded
+repo: https://github.com/Steadyx/Kairo
+demo: https://kairoreader.com
+author: { name: Steadyx, url: https://github.com/Steadyx }
+category: life-learning-and-fun
+tags: { platform: [mobile], built_with: [], needs: [nothing-extra] }
+setup: easy
+editors_pick: false
+added: 2026-12-05
+status: draft
+notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
