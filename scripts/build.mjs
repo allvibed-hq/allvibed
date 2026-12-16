@@ -6,6 +6,7 @@ import {
   ROOT, SITE, CATEGORIES, BUILT, SETUP, TAG_LABELS, OSI_LICENSES, DAY_MS,
   loadListings, loadStats, validateListing, visibility, parseRepo, loadIssues, validateIssue,
 } from './lib.mjs';
+import { renderOg, OG_WIDTH, OG_HEIGHT } from './og.mjs';
 
 const OUT = join(ROOT, 'dist');
 const includeDrafts = process.env.INCLUDE_DRAFTS === '1';
@@ -177,11 +178,21 @@ const itemList = (list) => ({
 });
 // Pages left out of the sitemap and marked noindex, such as empty categories and form results.
 const noindexPaths = new Set();
+// Share images to draw after the pages are written: file name → layout. See scripts/og.mjs.
+const ogJobs = new Map([['default', { kind: 'plain', heading: 'Open-source vibe-coded apps that do one job well', sub: 'A weekly newsletter and a hand-picked directory. Every tool meets the six rules.' }]]);
+const ogName = (path) => (path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/[^a-z0-9-]+/gi, '-'));
 
 // fullTitle: the whole <title> when the short title plus " · allvibed" would not say enough.
-function page({ title, fullTitle: givenTitle, description = SITE.promise, path, body, section = '', type = 'website', schema = [], noindex = false, published, modified }) {
+// og: the share image's layout for this page (scripts/og.mjs); without one it gets a plain card of its title.
+function page({ title, fullTitle: givenTitle, description = SITE.promise, path, body, section = '', type = 'website', schema = [], noindex = false, published, modified, og }) {
   const fullTitle = givenTitle || (title ? `${title} · ${SITE.name}` : `${SITE.name}: open-source vibe-coded apps that do one job well`);
   if (noindex) noindexPaths.add(path);
+  let ogFile = 'default';
+  if (!noindex && path !== '/') {
+    ogFile = ogName(path);
+    ogJobs.set(ogFile, og || { kind: 'plain', heading: title || fullTitle, sub: description });
+  }
+  const ogImage = `${SITE.url}/og/${ogFile}.png`;
   const graph = [WEBSITE, ORG, ...schema].map((x) => ({ ...x }));
   const nav = [['/', 'Newsletter', 'newsletter'], ['/apps/', 'Apps', 'apps'], ['/rules/', 'The rules', 'rules'], ['/submit/', 'Submit', 'submit']];
   return html`<!DOCTYPE html>
@@ -201,9 +212,14 @@ ${noindex || includeDrafts ? html`<meta name="robots" content="noindex">` : ''}
 <meta property="og:locale" content="en_GB">
 ${published ? html`<meta property="article:published_time" content="${published}">` : ''}
 ${modified ? html`<meta property="article:modified_time" content="${modified}">` : ''}
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:width" content="${OG_WIDTH}">
+<meta property="og:image:height" content="${OG_HEIGHT}">
+<meta property="og:image:alt" content="${fullTitle}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${fullTitle}">
 <meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${ogImage}">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131118" media="(prefers-color-scheme: dark)">
@@ -319,6 +335,7 @@ for (const [n, issue] of issues.entries()) {
     fullTitle: `${issue.title} · allvibed newsletter, issue ${issue.number}`,
     description: issue.summary, path: issuePath, section: 'newsletter',
     type: 'article', published: `${issue.date}T09:00:00Z`,
+    og: { kind: 'issue', number: issue.number, title: issue.title, summary: issue.summary, when: issueDate(issue) },
     schema: [
       {
         '@type': 'BlogPosting', headline: issue.title, description: issue.summary, url: abs(issuePath), mainEntityOfPage: abs(issuePath),
@@ -353,6 +370,7 @@ for (const [n, issue] of issues.entries()) {
 
 out('/issues/', page({
   fullTitle: 'The allvibed newsletter: open-source vibe-coded apps every Friday',
+  og: { kind: 'plain', heading: 'The allvibed newsletter', sub: 'New open-source tools built with AI, and one story about how someone built theirs. Every Friday.' },
   path: '/issues/', section: 'newsletter',
   description: 'Every issue of the allvibed newsletter: useful open-source tools built with AI, every Friday.',
   schema: [{
@@ -368,6 +386,7 @@ ${signup('archive', { style: 'signup-card' })}
 // Apps: the whole directory, with search, categories and sorting.
 out('/apps/', page({
   fullTitle: 'Open-source vibe-coded apps and tools, hand-picked · allvibed',
+  og: { kind: 'plain', heading: 'Open-source vibe-coded apps and tools, hand-picked', sub: 'Every one does one job well and meets the six rules.' },
   path: '/apps/', section: 'apps',
   description: 'Browse open-source vibe-coded apps: tools built with AI that do one job well, each checked against six rules. See stars, license, last update and setup effort.',
   schema: [{ '@type': 'CollectionPage', name: 'Apps', url: abs('/apps/'), mainEntity: itemList(items) }],
@@ -398,6 +417,7 @@ for (const c of CATEGORIES) {
     path: `/c/${c.slug}/`,
     // An empty category is a thin page: keep it out of search until something is listed in it.
     noindex: list.length === 0,
+    og: { kind: 'plain', heading: c.seo_title, sub: `${c.blurb}.` },
     schema: [
       { '@type': 'CollectionPage', name: c.seo_title, url: abs(`/c/${c.slug}/`), mainEntity: itemList(list) },
       crumbs([['Apps', '/apps/'], [c.name, `/c/${c.slug}/`]]),
@@ -438,6 +458,7 @@ for (const i of items) {
     fullTitle: `${i.name}: ${i.tagline.replace(/\.$/, '')} · allvibed`,
     description: clip(`${i.tagline} Open source (${licenseLabel(s.license)}). The vibe: ${i.vibe}`, 300),
     path, section: 'apps', type: 'article', published: `${i.added}T09:00:00Z`, modified: s.last_commit || undefined,
+    og: { kind: 'listing', name: i.name, tagline: i.tagline, vibe: i.vibe, stars: s.stars, license: s.license && s.license !== 'NOASSERTION' ? s.license : null, pick: i.editors_pick },
     schema: [
       {
         '@type': 'SoftwareApplication', name: i.name, description: i.tagline, url: abs(path),
@@ -494,6 +515,7 @@ for (const i of items) {
 // Rules
 out('/rules/', page({
   fullTitle: 'How to vibe code useful software: the six rules · allvibed',
+  og: { kind: 'plain', heading: 'How to vibe code useful software: the six rules', sub: 'Open source, one clear job, a README a stranger can follow, maintained and clean.' },
   path: '/rules/', section: 'rules', type: 'article',
   description: 'What counts as vibe-coded, and six rules for building useful software with AI instead of slop: open source, one clear job, a README a stranger can follow, maintained and clean.',
   schema: [{ '@type': 'Article', headline: 'The six rules for vibe coding useful software', url: abs('/rules/'), author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] } }],
@@ -763,5 +785,9 @@ ${items.length ? items.map((i) => `- [${i.name}](${abs(`/p/${i.slug}/`)}): ${i.t
 - [listings.json](${abs('/listings.json')}): every listing as JSON
 - [RSS](${abs('/feed.xml')})
 `);
+
+// Share images: one PNG per indexable page, plus the default.
+mkdirSync(join(OUT, 'og'), { recursive: true });
+for (const [file, spec] of ogJobs) writeFileSync(join(OUT, 'og', `${file}.png`), await renderOg(spec));
 
 console.log(`Built ${items.length} listing(s)${includeDrafts ? ' (drafts included)' : ''} into dist/.`);

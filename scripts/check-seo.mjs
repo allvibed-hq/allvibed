@@ -1,5 +1,5 @@
 // Checks the built site in dist/ for search basics. Run after "npm run build".
-// Every page needs a unique title, a description and a canonical URL; JSON-LD must parse;
+// Every page needs a unique title, a description, a canonical URL and a share image; JSON-LD must parse;
 // the sitemap must list only pages that exist and are not marked noindex.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -37,6 +37,9 @@ for (const file of walk(DIST)) {
   else if (canonicals[0] !== `${SITE.url}${path}`) fail(path, `canonical is ${canonicals[0]}`);
   if ((doc.match(/<h1[\s>]/g) || []).length !== 1 && !doc.includes('data-thanks')) fail(path, 'should have exactly one <h1>');
   if (preview && !isNoindex) fail(path, 'preview pages must be noindex');
+  const ogImage = doc.match(/<meta property="og:image" content="([^"]*)">/)?.[1];
+  if (!ogImage) fail(path, 'no og:image');
+  else if (!ogImage.startsWith(`${SITE.url}/og/`) || !existsSync(join(DIST, ogImage.slice(SITE.url.length)))) fail(path, `og:image ${ogImage} has no file`);
 
   for (const m of doc.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch (e) { fail(path, `JSON-LD does not parse: ${e.message}`); }
