@@ -10,7 +10,8 @@ Use the [form on the site](https://allvibed.com/submit/) or [open a submission i
 
 ## How the site works
 
-- Every listing is one YAML file in [`listings/`](listings/). The file name is the listing's URL slug.
+- Every listing is one YAML file in [`listings/`](listings/). The file name is the listing's URL slug. An optional `icon:` names a square image in `listings/icons/` (the repo's own icon, or a crop of a screenshot); without one the card shows the first letter.
+- Every newsletter issue is one YAML file in [`issues/`](issues/), such as `001.yml`. The newest published issue leads the front page, and each one gets a page at `/issues/<number>/`. Keep titles under 60 characters.
 - [`data/stats.json`](data/stats.json) holds stars, forks, license, last commit and the secret-scan result. A GitHub Action refreshes it every day at 05:17 UTC and commits it, and Cloudflare rebuilds the site on that push.
 - `scripts/build.mjs` turns the listings into a static site in `dist/`. There is no framework and one dependency (`yaml`).
 - The site runs on Cloudflare Workers ([`wrangler.jsonc`](wrangler.jsonc)): static pages come from `dist/`, and [`src/worker.js`](src/worker.js) sends the two forms to `functions/`. `/api/subscribe` stores email signups in Workers KV, and `/api/submit` turns the web form into a GitHub issue while keeping the submitter's contact details private.

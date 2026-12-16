@@ -1,0 +1,33 @@
+# Issue 1. Draft text by Claude: Jeff to rewrite the intro in his own words and set the real months.
+number: 1
+title: Welcome to allvibed
+date: 2026-12-16
+status: published
+summary: What allvibed is, why it exists, the six rules every listing will meet, and the road to launch.
+intro: |
+  AI has made it easy to build software, and just as easy to drown in it. Every week brings a flood of half-finished apps with no clear purpose, a README nobody can follow and keys left in the code. That's AI slop.
+
+  But some of what people build with AI is the opposite: a small tool that does one job well, made because something bugged the person who built it. allvibed is a home for those. Each one is open source, so you can run it today or fork it and make it yours.
+
+  Every listing opens with the vibe, the feeling that started it, in the maker's own words. And every listing meets [the six rules](/rules/), which double as a checklist for anyone who wants to build with AI the useful way.
+timeline_heading: The road to launch
+timeline:
+  - when: December
+    state: done
+    title: Rules written, first candidates found
+    text: 650 open-source tools found so far, now being checked by hand.
+  - when: January
+    state: now
+    title: Checking tools and asking makers
+    text: Every maker is asked for their OK and the vibe behind their tool.
+  - when: February
+    state: next
+    title: First 50 listed, preview opens
+    text: Subscribers get an early look and can suggest tools.
+  - when: March
+    state: next
+    title: Public launch
+    text: The directory opens to everyone. A new issue every Friday.
+apps_heading: A first look
+apps_intro: Tools we're checking now. They're listed once their makers say yes.
+apps: [intersect, usbtree, pokecollector, gh-news]
