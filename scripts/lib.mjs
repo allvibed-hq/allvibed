@@ -16,6 +16,8 @@ export const SITE = {
   contact: 'hello@allvibed.com',
   // Set to the GitHub Sponsors page once it is switched on, e.g. 'https://github.com/sponsors/allvibed-hq'.
   donate: 'https://github.com/sponsors/allvibed-hq',
+  // Stripe Payment Link where supporters choose the amount (cards, Apple Pay, Google Pay).
+  stripe: 'https://buy.stripe.com/eVq4gs3u73fRfKO0AUgEg00',
 };
 
 export const CATEGORIES = [
