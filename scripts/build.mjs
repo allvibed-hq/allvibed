@@ -676,11 +676,13 @@ out('/oops/', page({
   body: html`<section class="page-head"><h1>That didn't go through</h1><p class="lede" id="oops-reason">Please check the form and try again.</p><p><a href="/submit/">Back to the form</a> or <a href="${SITE.repo}/issues/new?template=submit-listing.yml" rel="noopener">submit on GitHub</a>.</p></section>`,
 }));
 out('/privacy/', page({
-  title: 'Privacy policy', path: '/privacy/', description: 'allvibed has no ads, no tracking scripts and no cookies of its own. What we store for the newsletter and submissions.',
+  title: 'Privacy policy', path: '/privacy/', description: 'allvibed has no ads and no cookies. We count visits with cookieless Cloudflare Web Analytics. What we store for the newsletter and submissions.',
   body: html`
 <section class="page-head"><h1>Privacy</h1></section>
 <section class="prose">
-  <p>allvibed has no ads, no tracking scripts and no cookies of its own.</p>
+  <p>allvibed has no ads and no cookies of its own.</p>
+  <h2>Visit counts</h2>
+  <p>We count visits with Cloudflare Web Analytics, so we know which pages people read and where they come from. It sets no cookies, doesn't fingerprint your browser and doesn't follow you to other sites. We only see totals, never who you are.</p>
   <h2>Newsletter</h2>
   <p>When you subscribe, we store your email address and the date you signed up, and use them only to send the weekly email. We never sell or share the list. To leave, use the link in any email or write to <a href="mailto:${SITE.contact}">${SITE.contact}</a> and we'll delete your address.</p>
   <h2>Submissions</h2>
