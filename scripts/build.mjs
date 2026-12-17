@@ -596,13 +596,18 @@ out('/sponsors/', page({
 </section>`,
 }));
 out('/donate/', page({
-  title: 'Donate', path: '/donate/', description: 'Support allvibed: donations pay for hosting and the time it takes to check every tool by hand.',
+  title: 'Support allvibed', path: '/donate/', description: 'Support allvibed: it pays for hosting and the time it takes to check every tool by hand.',
   body: html`
-<section class="page-head"><h1>Support allvibed</h1><p class="lede">allvibed is free, has no ads and no tracking. Donations pay for hosting and the time it takes to check every tool by hand.</p></section>
+<section class="page-head"><h1>Support allvibed</h1><p class="lede">allvibed is free, has no ads and no tracking. Your support pays for hosting and the time it takes to check every tool by hand.</p></section>
 <section class="prose">
-  ${SITE.donate
-    ? html`<p><a class="button" href="${SITE.donate}" rel="noopener">Donate on GitHub Sponsors ${icons.arrow}</a></p><p class="muted">GitHub passes on 100% of donations from personal accounts.</p>`
-    : html`<p>Donations open soon. Until then, the best way to help is to <a href="/issues/">subscribe</a>, share an issue with a friend, or <a href="/submit/">suggest a tool</a>.</p>`}
+  ${SITE.stripe || SITE.donate
+    ? html`<p class="actions">
+    ${SITE.stripe ? html`<a class="button" href="${SITE.stripe}" rel="noopener">Support with a card ${icons.arrow}</a>` : ''}
+    ${SITE.donate ? html`<a class="button ghost" href="${SITE.donate}" rel="noopener">Sponsor on GitHub ${icons.arrow}</a>` : ''}
+  </p>
+  <p class="muted">Pick any amount. allvibed isn't a registered charity, so support isn't tax-deductible.</p>`
+    : html`<p>Support opens soon. Until then, the best way to help is to <a href="/issues/">subscribe</a>, share an issue with a friend, or <a href="/submit/">suggest a tool</a>.</p>`}
+  <p>Free ways to help: <a href="/issues/">subscribe</a>, share an issue with a friend, or <a href="/submit/">suggest a tool</a>.</p>
 </section>`,
 }));
 
