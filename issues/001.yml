@@ -1,33 +1,33 @@
-# Issue 1. Draft text by Claude: Jeff to rewrite the intro in his own words and set the real months.
+# Issue 1: Jeff's welcome post.
 number: 1
 title: Welcome to allvibed
 date: 2026-12-16
 status: published
-summary: What allvibed is, why it exists, the six rules every listing will meet, and the road to launch.
+summary: Why I started allvibed, how it sorts useful tools from AI slop, and the plan for a January launch.
 intro: |
-  AI has made it easy to build software, and just as easy to drown in it. Every week brings a flood of half-finished apps with no clear purpose, a README nobody can follow and keys left in the code. That's AI slop.
+  Hi, I'm Jeff. I vibe code, and I'm a big fan of [selfh.st](https://selfh.st), the weekly roundup of self-hosted apps. allvibed is my attempt at the same thing for tools built with AI.
 
-  But some of what people build with AI is the opposite: a small tool that does one job well, made because something bugged the person who built it. allvibed is a home for those. Each one is open source, so you can run it today or fork it and make it yours.
+  Here's why. AI is a great tool for making new tools. But I got tired of scrolling past ten near-identical AI slop apps, and honestly tired of making slop myself, building something from scratch when someone had probably already built a better version of what I wanted. All that redone junk burns time and energy (the electricity kind too) on stuff that gets used once and never again.
 
-  Every listing opens with the vibe, the feeling that started it, in the maker's own words. And every listing meets [the six rules](/rules/), which double as a checklist for anyone who wants to build with AI the useful way.
+  So allvibed is a place to find what already exists before you build it again, and to show the tools worth forking. Every listing is open source and does one job. Every listing opens with the vibe, the feeling that made someone build it. And the curated ones meet [the six rules](/rules/), which double as a checklist if you want to build with AI the useful way.
+
+  To be plain about how it works, there are two lists. New is the unfiltered pile: anyone can submit, a few automatic checks run, and that's it. Nobody has reviewed those, so treat them that way. allvibed picks are the potentially useful ones: I've looked at each one myself, the maker has said yes, and they're what goes in this newsletter.
+
+  If you find this useful, subscribe. If you've built (or found) a tool you think others could use, [submit it](/submit/). And if you have ideas, [tell me](/contact/). I read everything.
 timeline_heading: The road to launch
 timeline:
   - when: December
-    state: done
-    title: Rules written, first candidates found
-    text: 650 open-source tools found so far, now being checked by hand.
-  - when: January
     state: now
-    title: Checking tools and asking makers
-    text: Every maker is asked for their OK and the vibe behind their tool.
-  - when: February
+    title: Rules written, first tools being checked
+    text: 1,000+ open-source candidates found so far. I'm going through them by hand and asking makers.
+  - when: Early January
     state: next
-    title: First 50 listed, preview opens
-    text: Subscribers get an early look and can suggest tools.
-  - when: March
+    title: The New list opens
+    text: Anyone can submit a tool. It gets checked automatically and shows up in New.
+  - when: Mid January
     state: next
-    title: Public launch
-    text: The directory opens to everyone. A new issue every Friday.
+    title: Public launch with the first picks
+    text: Just as people get back to work in 2027, and start figuring out what AI changes about it. Then a new issue every Friday.
 apps_heading: A first look
-apps_intro: Tools we're checking now. They're listed once their makers say yes.
+apps_intro: Tools I'm checking now. They become picks once their makers say yes.
 apps: [intersect, usbtree, pokecollector, gh-news]
