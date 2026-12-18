@@ -8,4 +8,5 @@ tags: { platform: [cli, linux] }
 editors_pick: false
 added: 2026-12-18
 status: listed
+scan_reviewed: { findings: 1, date: 2026-12-18, note: "False alarm: a LUKS keyfile option string in the installer source." }
 notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

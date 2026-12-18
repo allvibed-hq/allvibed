@@ -219,18 +219,6 @@
       "status": "not-run"
     }
   },
-  "itsnotes": {
-    "stars": 48,
-    "forks": 5,
-    "license": "MIT",
-    "last_commit": "2026-10-30T13:43:57Z",
-    "archived": false,
-    "description": "A self-hosted Google Keep replacement. Keeps the sticky-note vibe but adds improved navigation, timeline markers, proper list views, basic folders, and direct Keep/MD imports.",
-    "fetched_at": "2026-12-18T12:00:00.000Z",
-    "scan": {
-      "status": "not-run"
-    }
-  },
   "osu-collect": {
     "stars": 123,
     "forks": 1,

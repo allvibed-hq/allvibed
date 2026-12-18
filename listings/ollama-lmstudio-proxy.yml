@@ -9,4 +9,5 @@ tags: { platform: [cli, windows, mac, linux] }
 editors_pick: false
 added: 2026-12-18
 status: listed
+scan_reviewed: { findings: 4, date: 2026-12-18, note: "False alarms: model names (llama3, qwen3) in integration tests." }
 notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

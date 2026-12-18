@@ -13,4 +13,5 @@ medium: "3D exploration game, vibe coded"
 editors_pick: false
 added: 2026-12-18
 status: listed
+scan_reviewed: { findings: 35, date: 2026-12-18, note: "False alarms: foliage asset names in a golden test file." }
 notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

@@ -13,4 +13,5 @@ medium: "Media app, almost all Claude Code"
 editors_pick: false
 added: 2026-12-18
 status: listed
+scan_reviewed: { findings: 1, date: 2026-12-18, note: "False alarm: a variable name in playback code, not a key." }
 notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

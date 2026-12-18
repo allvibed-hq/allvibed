@@ -13,4 +13,5 @@ medium: "Open-world driving game, AI agents"
 editors_pick: false
 added: 2026-12-18
 status: listed
+scan_reviewed: { findings: 5, date: 2026-12-18, note: "False alarms: public Mapillary image IDs in map data." }
 notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."
