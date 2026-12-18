@@ -1,0 +1,17 @@
+name: BharatBox
+tagline: "Keep family files, photos and notes together on your own server."
+vibe: "I wanted one place for family photos, receipts and everyday notes without another storage subscription. Anyone with a spare computer can try the workspace in English or Hindi."
+built: vibe-coded
+repo: https://github.com/itspsr/bharatbox
+demo: https://itspsr.github.io/bharatbox/try.html
+screenshots: [bharatbox.jpg]
+author: { name: itspsr, url: https://github.com/itspsr }
+category: home-and-self-hosted
+tags: { platform: [web, self-hosted, android], built_with: [codex, other], needs: [docker] }
+replaces: ["Google Drive", "Google Photos"]
+scan_reviewed: { findings: 1, date: 2026-12-18, note: "False alarm: the RFC 6238 TOTP test secret in tests/mfa.test.ts." }
+editors_pick: false
+added: 2026-12-18
+status: listed
+consent: https://github.com/allvibed-hq/allvibed/issues/10
+notes: Submitted by the maker in issue 10 (ChatGPT and Codex). Listed as New; can become a pick after a human review.

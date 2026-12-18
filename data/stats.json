@@ -186,7 +186,7 @@
     "license": "MIT",
     "last_commit": "2026-12-09T16:32:30Z",
     "archived": false,
-    "description": "A Yule log extension for GitHub CLI.  ̶Y̶u̶l̶e̶ You'll love it! 🪵 🔥",
+    "description": "A Yule log extension for GitHub CLI.  \u0336Y\u0336u\u0336l\u0336e\u0336 You'll love it! \ud83e\udeb5 \ud83d\udd25",
     "fetched_at": "2026-12-18T13:37:26.547Z",
     "scan": {
       "scanned_at": "2026-12-18T13:38:31.997Z",
@@ -284,7 +284,7 @@
     "license": "GPL-3.0",
     "last_commit": "2026-12-14T12:24:37Z",
     "archived": false,
-    "description": "A personal finance app for Android built with Expo. Track your income, expenses, and account balances — fully offline, no accounts, no cloud, no nonsense.",
+    "description": "A personal finance app for Android built with Expo. Track your income, expenses, and account balances \u2014 fully offline, no accounts, no cloud, no nonsense.",
     "fetched_at": "2026-12-18T13:37:31.515Z",
     "scan": {
       "scanned_at": "2026-12-18T13:38:42.928Z",
@@ -298,7 +298,7 @@
     "license": "MIT",
     "last_commit": "2026-09-18T22:07:52Z",
     "archived": false,
-    "description": "Automatically resolves 'Manual Import required' queue items in Radarr and Sonarr — because clicking Import on obvious single-file matches shouldn't be your job.",
+    "description": "Automatically resolves 'Manual Import required' queue items in Radarr and Sonarr \u2014 because clicking Import on obvious single-file matches shouldn't be your job.",
     "fetched_at": "2026-12-18T13:37:32.145Z",
     "scan": {
       "scanned_at": "2026-12-18T13:38:44.376Z",
@@ -367,7 +367,7 @@
     "license": "MIT",
     "last_commit": "2026-12-11T15:56:39Z",
     "archived": false,
-    "description": "😴 TUI icon picker (emojis / kaomojis / unicode / nerd fonts) ripped from late.sh",
+    "description": "\ud83d\ude34 TUI icon picker (emojis / kaomojis / unicode / nerd fonts) ripped from late.sh",
     "fetched_at": "2026-12-18T13:37:35.322Z",
     "scan": {
       "scanned_at": "2026-12-18T13:38:51.251Z",
@@ -381,7 +381,7 @@
     "license": "MIT",
     "last_commit": "2026-12-15T15:50:48Z",
     "archived": false,
-    "description": "📖 Lector: a self-hosted read-aloud library for your Markdown and PDF articles. Natural on-device Kokoro voices, live sentence and word highlighting, and access from any phone or computer on your network. No cloud, no accounts. Apple Silicon.",
+    "description": "\ud83d\udcd6 Lector: a self-hosted read-aloud library for your Markdown and PDF articles. Natural on-device Kokoro voices, live sentence and word highlighting, and access from any phone or computer on your network. No cloud, no accounts. Apple Silicon.",
     "fetched_at": "2026-12-18T13:37:36.008Z",
     "scan": {
       "scanned_at": "2026-12-18T13:38:52.487Z",
@@ -479,7 +479,7 @@
     "license": "MIT",
     "last_commit": "2026-12-06T20:02:33Z",
     "archived": false,
-    "description": "A meditative third-person cat exploration game set in a stylized Kyoto valley — built with Three.js, free to play right in your browser.",
+    "description": "A meditative third-person cat exploration game set in a stylized Kyoto valley \u2014 built with Three.js, free to play right in your browser.",
     "fetched_at": "2026-12-18T13:37:40.831Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:03.299Z",
@@ -577,7 +577,7 @@
     "license": "GPL-3.0",
     "last_commit": "2026-10-06T13:12:34Z",
     "archived": false,
-    "description": "Native Windows desktop app for Google NotebookLM — Ghost Mode, global Quick-Clip, Split View, and drag-and-drop uploads.",
+    "description": "Native Windows desktop app for Google NotebookLM \u2014 Ghost Mode, global Quick-Clip, Split View, and drag-and-drop uploads.",
     "fetched_at": "2026-12-18T13:37:45.923Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:27.825Z",
@@ -688,7 +688,7 @@
     "license": "AGPL-3.0",
     "last_commit": "2026-12-18T10:55:54Z",
     "archived": false,
-    "description": "A self‑hosted Pokémon TCG collection manager to track cards, prices, binders, and portfolio analytics. Syncs free data from TCGdex, pulls Cardmarket/TCGPlayer prices, supports DE/EN variants, wishlists, sealed products, exports, backups, and optional AI card recognition - Docker‑ready.",
+    "description": "A self\u2011hosted Pok\u00e9mon TCG collection manager to track cards, prices, binders, and portfolio analytics. Syncs free data from TCGdex, pulls Cardmarket/TCGPlayer prices, supports DE/EN variants, wishlists, sealed products, exports, backups, and optional AI card recognition - Docker\u2011ready.",
     "fetched_at": "2026-12-18T13:37:50.833Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:42.671Z",
@@ -728,7 +728,7 @@
     "license": "MIT",
     "last_commit": "2026-09-23T05:03:29Z",
     "archived": false,
-    "description": "Offline single-file screensaver/PWA that simulates an AI coding agent at work — fake terminal, fake dashboards, zero real code, all theater, zero dependencies.",
+    "description": "Offline single-file screensaver/PWA that simulates an AI coding agent at work \u2014 fake terminal, fake dashboards, zero real code, all theater, zero dependencies.",
     "fetched_at": "2026-12-18T13:37:51.909Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:47.855Z",
@@ -756,7 +756,7 @@
     "license": "MIT",
     "last_commit": "2026-11-02T14:59:54Z",
     "archived": false,
-    "description": "📝 A notepad that does the math. Natural-language calculator for units, currencies, percentages and variables. Free, open source, offline-first PWA; notes stay in your browser.",
+    "description": "\ud83d\udcdd A notepad that does the math. Natural-language calculator for units, currencies, percentages and variables. Free, open source, offline-first PWA; notes stay in your browser.",
     "fetched_at": "2026-12-18T13:37:53.127Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:50.798Z",
@@ -797,7 +797,7 @@
     "license": "MIT",
     "last_commit": "2026-06-21T04:27:42Z",
     "archived": false,
-    "description": "FREE version of Typeless/Wisper/Monologue/闪电说 - no word limit, no subscription",
+    "description": "FREE version of Typeless/Wisper/Monologue/\u95ea\u7535\u8bf4 - no word limit, no subscription",
     "fetched_at": "2026-12-18T13:37:54.719Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:55.660Z",
@@ -811,7 +811,7 @@
     "license": "MIT",
     "last_commit": "2026-07-03T06:11:43Z",
     "archived": false,
-    "description": "Fast, lightweight, git-native API client. Collections are plain folders of YAML — no cloud account, no lock-in, just commit the diff. Go + SolidJS, ships as a ~24 MB binary. Desktop GUI, TUI, and headless CLI.",
+    "description": "Fast, lightweight, git-native API client. Collections are plain folders of YAML \u2014 no cloud account, no lock-in, just commit the diff. Go + SolidJS, ships as a ~24 MB binary. Desktop GUI, TUI, and headless CLI.",
     "fetched_at": "2026-12-18T13:37:55.494Z",
     "scan": {
       "scanned_at": "2026-12-18T13:39:57.104Z",
@@ -922,7 +922,7 @@
     "license": "MIT",
     "last_commit": "2026-11-26T03:14:24Z",
     "archived": false,
-    "description": "🌙 An absurdly beautiful, local-only baby tracker. One-tap feeds, diapers, naps, night sleep, tummy time and pumping, a per-day log, night theme, offline PWA. All data stays on your phone.",
+    "description": "\ud83c\udf19 An absurdly beautiful, local-only baby tracker. One-tap feeds, diapers, naps, night sleep, tummy time and pumping, a per-day log, night theme, offline PWA. All data stays on your phone.",
     "fetched_at": "2026-12-18T13:38:00.324Z",
     "scan": {
       "scanned_at": "2026-12-18T13:40:11.900Z",
@@ -936,7 +936,7 @@
     "license": "MIT",
     "last_commit": "2026-11-12T12:38:44Z",
     "archived": false,
-    "description": "Estimate a website’s monthly visits as a range from its Tranco rank. Log-normal model, calibration, rank history. Pure Python, no API keys.",
+    "description": "Estimate a website\u2019s monthly visits as a range from its Tranco rank. Log-normal model, calibration, rank history. Pure Python, no API keys.",
     "fetched_at": "2026-12-18T13:38:01.021Z",
     "scan": {
       "scanned_at": "2026-12-18T13:40:13.300Z",
@@ -950,7 +950,7 @@
     "license": "MIT",
     "last_commit": "2026-10-24T15:28:41Z",
     "archived": false,
-    "description": "👴🏗️ VS Code extension: an Italian umarell watches a construction site in your sidebar while you code. Vibe-coded with Claude Opus.",
+    "description": "\ud83d\udc74\ud83c\udfd7\ufe0f VS Code extension: an Italian umarell watches a construction site in your sidebar while you code. Vibe-coded with Claude Opus.",
     "fetched_at": "2026-12-18T13:38:01.619Z",
     "scan": {
       "scanned_at": "2026-12-18T13:40:15.876Z",
@@ -1033,7 +1033,7 @@
     "forks": 0,
     "license": "Apache-2.0",
     "last_commit": "2026-05-19T22:37:37.265Z",
-    "description": "Un conjunto de programas que realizan diferentes tareas con el seguimiento de expresiones faciales y movimiento de extremidades en tiempo real (haciendo uso de la cámara Web), los cuales genuinamente concluyen en un prototipo básico para controlar un avatar tridimensional mediante el movimiento del usario frente a una cámara, similar a lo que hacen los VTubers.",
+    "description": "Un conjunto de programas que realizan diferentes tareas con el seguimiento de expresiones faciales y movimiento de extremidades en tiempo real (haciendo uso de la c\u00e1mara Web), los cuales genuinamente concluyen en un prototipo b\u00e1sico para controlar un avatar tridimensional mediante el movimiento del usario frente a una c\u00e1mara, similar a lo que hacen los VTubers.",
     "fetched_at": "2026-12-18T13:38:05.303Z",
     "scan": {
       "scanned_at": "2026-12-18T13:40:26.685Z",
@@ -1060,7 +1060,7 @@
     "license": "AGPL-3.0",
     "last_commit": "2026-12-16T23:32:39Z",
     "archived": false,
-    "description": "ЖелезоOS / IronOS: a retro OS in your browser, originally a website on a real web server where Server-tan, a server tamagotchi, felt the live machine. Now a GitHub Pages showcase built with Claude Code: BIOS, terminal, 8-bit console, PC repair, quests. Ретро-ОС в браузере, задуманная как сайт на настоящем сервере; теперь витрина.",
+    "description": "\u0416\u0435\u043b\u0435\u0437\u043eOS / IronOS: a retro OS in your browser, originally a website on a real web server where Server-tan, a server tamagotchi, felt the live machine. Now a GitHub Pages showcase built with Claude Code: BIOS, terminal, 8-bit console, PC repair, quests. \u0420\u0435\u0442\u0440\u043e-\u041e\u0421 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435, \u0437\u0430\u0434\u0443\u043c\u0430\u043d\u043d\u0430\u044f \u043a\u0430\u043a \u0441\u0430\u0439\u0442 \u043d\u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0435\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435; \u0442\u0435\u043f\u0435\u0440\u044c \u0432\u0438\u0442\u0440\u0438\u043d\u0430.",
     "fetched_at": "2026-12-18T13:38:06.154Z",
     "scan": {
       "scanned_at": "2026-12-18T13:40:33.567Z",
@@ -1080,6 +1080,18 @@
       "scanned_at": "2026-12-18T13:40:34.951Z",
       "status": "passed",
       "findings": 0
+    }
+  },
+  "bharatbox": {
+    "stars": 0,
+    "forks": 1,
+    "license": "AGPL-3.0",
+    "last_commit": "2026-12-17T16:33:52Z",
+    "archived": false,
+    "description": "Self-hosted personal cloud for file sharing, photo albums, offline notes, reminders and spreadsheets. Includes a browser-encrypted vault and Docker Compose setup.",
+    "fetched_at": "2026-12-18T13:50:00.000Z",
+    "scan": {
+      "status": "not-run"
     }
   }
 }
