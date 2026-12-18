@@ -17,7 +17,8 @@ const FONTS = [
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
-const C = { bg: '#faf8f4', ink: '#17141f', body: '#3a3546', line: '#e8e3da', accent: '#5b34e0', vibe: '#b23a0a', vibeSoft: '#fff1e8', pick: '#7a5b00', pickSoft: '#fdf3cc' };
+// Nord (Jeff, 18 Dec 2026): snow ground, polar ink, frost-blue accent, aurora-orange vibe label.
+const C = { bg: '#eceff4', ink: '#2e3440', body: '#4c566a', line: '#d8dee9', accent: '#476a96', logo: '#5e81ac', vibe: '#9e4e36', vibeSoft: '#f4e2da', pick: '#ffffff', pickSoft: '#476a96' };
 
 // Minimal element helper: h('div', style, ...children). Strings are text.
 const h = (type, style = {}, ...children) => ({ type, props: { style, children: children.flat().filter((c) => c != null && c !== false) } });
@@ -42,7 +43,7 @@ export function clip(text, max) {
 
 const logo = () => h('div', { display: 'flex', alignItems: 'center', gap: 12, fontWeight: 800, fontSize: 28, letterSpacing: -0.5, color: C.ink },
   svg(40, 40, '0 0 64 64', [
-    rect({ width: 64, height: 64, rx: 14, fill: C.accent }),
+    rect({ width: 64, height: 64, rx: 14, fill: C.logo }),
     path('M14 24c6-6 12 6 18 0s12 6 18 0M14 34c6-6 12 6 18 0s12 6 18 0M14 44c6-6 12 6 18 0s12 6 18 0', { fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round' }),
   ]),
   'allvibed');
@@ -58,20 +59,21 @@ const footer = (left, right) => h('div', { display: 'flex', justifyContent: 'spa
 
 // A listing: the vibe first, then the name, tagline, stars and license.
 function listing({ name, tagline, vibe, stars, license, pick }) {
-  const quote = clip(vibe, 170);
+  // A New listing may not have its vibe line yet: then the tagline takes the big slot.
+  const quote = clip(vibe || tagline, 170);
   const quoteSize = quote.length > 130 ? 36 : quote.length > 90 ? 42 : 48;
   const starsText = stars != null && stars >= 10 ? String(stars >= 1000 ? `${(stars / 1000).toFixed(stars >= 10000 ? 0 : 1)}k` : stars) : null;
   return frame(
     h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
       logo(),
-      pick ? h('div', { fontSize: 20, fontWeight: 600, color: C.pick, background: C.pickSoft, borderRadius: 999, padding: '8px 18px' }, "Editor's pick") : null),
+      pick ? h('div', { fontSize: 20, fontWeight: 600, color: C.pick, background: C.pickSoft, borderRadius: 999, padding: '8px 18px' }, 'allvibed pick') : null),
     h('div', { display: 'flex', flexDirection: 'column', gap: 18 },
-      h('div', { display: 'flex', alignSelf: 'flex-start', fontSize: 17, fontWeight: 800, color: C.vibe, background: C.vibeSoft, borderRadius: 8, padding: '5px 12px' }, 'The vibe'),
+      h('div', { display: 'flex', alignSelf: 'flex-start', fontSize: 17, fontWeight: 800, color: C.vibe, background: C.vibeSoft, borderRadius: 8, padding: '5px 12px' }, vibe ? 'The vibe' : 'What it does'),
       h('div', { fontFamily: 'Newsreader', fontStyle: 'italic', fontSize: quoteSize, lineHeight: 1.28, maxWidth: 1020 }, quote)),
     footer(
       h('div', { display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 760 },
         h('div', { fontSize: name.length > 22 ? 44 : 56, lineHeight: 1.05, fontWeight: 800, letterSpacing: -1.5 }, clip(name, 40)),
-        h('div', { fontSize: 24, lineHeight: 1.3, color: C.body }, clip(tagline, 75))),
+        vibe ? h('div', { fontSize: 24, lineHeight: 1.3, color: C.body }, clip(tagline, 75)) : null),
       h('div', { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, fontSize: 22, color: C.body, flexShrink: 0 },
         starsText ? h('div', { display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 30, color: C.ink }, star(), starsText)
           : h('div', { fontWeight: 800, fontSize: 26, color: C.ink }, 'New'),

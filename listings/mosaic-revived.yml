@@ -1,0 +1,16 @@
+name: "Mosaic, revived"
+tagline: "The Mosaic screen saver from Mac OS X Leopard, rebuilt from scratch on your own photos."
+vibe: "Apple dropped my favourite screen saver years ago; I wanted it back, made from my own photos."
+repo: "https://github.com/vastunghia/mosaic-screensaver-revived"
+demo: "https://vastunghia.github.io/mosaic-screensaver-revived/"
+screenshots: ["mosaic-revived.jpg"]
+author: { name: "vastunghia", url: https://github.com/vastunghia }
+category: media-and-creativity
+tags: { platform: [mac] }
+fun: delightful
+room: old
+medium: "macOS 15+ screen saver, AI-built"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

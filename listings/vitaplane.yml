@@ -1,0 +1,10 @@
+name: "VitaPlane"
+tagline: "A Telegram client for the PS Vita."
+repo: "https://github.com/ing156/VitaPlane"
+author: { name: "ing156", url: https://github.com/ing156 }
+category: life-learning-and-fun
+tags: { platform: [] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

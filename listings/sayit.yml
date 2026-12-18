@@ -1,0 +1,13 @@
+name: "SayIt"
+tagline: "Free dictation for macOS: speak, and clean text lands in any app."
+vibe: "Talking to AI all day, I wanted my voice to land as clean text in any Mac app."
+repo: "https://github.com/Wentong-Liu/SayIt"
+screenshots: ["sayit.jpg"]
+author: { name: "Wentong-Liu", url: https://github.com/Wentong-Liu }
+category: productivity-and-work
+tags: { platform: [mac] }
+replaces: ["Wispr Flow", "SuperWhisper"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

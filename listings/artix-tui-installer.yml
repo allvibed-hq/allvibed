@@ -1,0 +1,11 @@
+name: "Artix TUI Installer"
+tagline: "A terminal installer for Artix Linux."
+repo: "https://github.com/YellowHearth1/artix-tui-installer"
+screenshots: ["artix-tui-installer.jpg"]
+author: { name: "YellowHearth1", url: https://github.com/YellowHearth1 }
+category: developer-tools
+tags: { platform: [cli, linux] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

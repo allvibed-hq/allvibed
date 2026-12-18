@@ -1,0 +1,16 @@
+name: "BananaOS"
+tagline: "A hobby operating system with a GUI that boots on a 486 with about 11 MB of RAM."
+vibe: "I wanted an OS for my old 486, so I vibed one."
+repo: "https://github.com/Banaxi-Tech/BananaOS"
+screenshots: ["bananaos.jpg"]
+icon: "bananaos.svg"
+author: { name: "Banaxi-Tech", url: https://github.com/Banaxi-Tech }
+category: developer-tools
+tags: { platform: [] }
+fun: delightful
+room: os
+medium: "Hobby OS with a GUI, vibe coded"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

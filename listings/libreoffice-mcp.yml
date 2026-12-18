@@ -5,9 +5,9 @@ built: vibe-coded
 repo: https://github.com/swe-sanad/LibreOffice-MCP
 author: { name: swe-sanad, url: https://github.com/swe-sanad }
 category: ai-agents-and-assistants
-tags: { platform: [desktop, plugin], built_with: [], needs: [nothing-extra] }
+tags: { platform: [plugin], built_with: [], needs: [nothing-extra] }
 setup: some-setup
 editors_pick: false
 added: 2026-12-12
-status: draft
-notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
+status: listed
+notes: Listed as New on 2026-12-18. Vibe line and build label drafted by the curator from the README; confirm both with the author before it can become a pick.

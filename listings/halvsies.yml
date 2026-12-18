@@ -1,0 +1,13 @@
+name: "Halvsies"
+tagline: "Split a bill inside a Delta Chat group, then pay up with links, IBAN or QR codes."
+vibe: "Splitting a bill in a group chat should end with one tap to actually pay."
+repo: "https://github.com/experintellia/Halvsies"
+screenshots: ["halvsies.jpg"]
+author: { name: "experintellia", url: https://github.com/experintellia }
+category: money-and-data
+tags: { platform: [android, ios, windows, mac, linux] }
+replaces: ["Splitwise", "Tricount"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

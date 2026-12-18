@@ -1,0 +1,12 @@
+name: "singulary"
+tagline: "A self-hosted AI app builder, an open take on v0 and Lovable."
+repo: "https://github.com/sammwyy/singulary"
+screenshots: ["singulary.jpg"]
+author: { name: "sammwyy", url: https://github.com/sammwyy }
+category: ai-agents-and-assistants
+tags: { platform: [web, self-hosted] }
+replaces: ["v0", "Lovable", "Bolt"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

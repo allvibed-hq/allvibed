@@ -1,0 +1,12 @@
+name: "latuicon"
+tagline: "A terminal picker for emoji, kaomoji, Unicode and Nerd Font icons."
+vibe: "I loved the icon picker in late.sh and wanted it in every terminal app I use."
+repo: "https://github.com/coko7/latuicon"
+screenshots: ["latuicon.jpg"]
+author: { name: "coko7", url: https://github.com/coko7 }
+category: developer-tools
+tags: { platform: [cli, linux, mac] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

@@ -1,0 +1,10 @@
+name: "claude-statusline (Go)"
+tagline: "A custom status line for Claude Code, written in Go."
+repo: "https://github.com/jftuga/claude-statusline"
+author: { name: "jftuga", url: https://github.com/jftuga }
+category: developer-tools
+tags: { platform: [cli] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

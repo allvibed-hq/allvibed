@@ -1,0 +1,10 @@
+name: "Spectre"
+tagline: "Drives a real Compose desktop UI from code, for testing."
+repo: "https://github.com/rock3r/spectre"
+author: { name: "rock3r", url: https://github.com/rock3r }
+category: developer-tools
+tags: { platform: [] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

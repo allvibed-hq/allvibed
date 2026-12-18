@@ -1,0 +1,13 @@
+name: "FocusFlow"
+tagline: "A Windows screen recorder that zooms in and follows your clicks by itself."
+vibe: "Screen recordings that zoom and follow my clicks on their own, so tutorials need no editing."
+repo: "https://github.com/UmarAlMukhtar/FocusFlow"
+screenshots: ["focusflow.jpg"]
+author: { name: "UmarAlMukhtar", url: https://github.com/UmarAlMukhtar }
+category: media-and-creativity
+tags: { platform: [windows] }
+replaces: ["Screen Studio"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

@@ -1,0 +1,11 @@
+name: "breakdown"
+tagline: "A game Claude built in Haskell and Vulkan."
+repo: "https://gitlab.com/dpwiz/breakdown"
+screenshots: ["breakdown.jpg"]
+author: { name: "dpwiz", url: https://gitlab.com/dpwiz }
+category: life-learning-and-fun
+tags: { platform: [linux] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

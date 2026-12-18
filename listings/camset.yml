@@ -1,0 +1,12 @@
+name: "Camset"
+tagline: "Reads, edits and compares Sony camera settings files."
+vibe: "Sony camera settings files were a black box; I wanted to open, compare and edit them."
+repo: "https://github.com/camset-dev/camset"
+screenshots: ["camset.jpg"]
+author: { name: "camset-dev", url: https://github.com/camset-dev }
+category: media-and-creativity
+tags: { platform: [web] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

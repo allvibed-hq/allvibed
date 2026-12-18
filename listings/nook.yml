@@ -1,0 +1,11 @@
+name: "Nook"
+tagline: "A terminal Markdown editor built around one focus line."
+vibe: "I wanted to write with my eyes on one line while the rest of the note renders around it."
+repo: "https://github.com/simone20a/Nook"
+author: { name: "simone20a", url: https://github.com/simone20a }
+category: productivity-and-work
+tags: { platform: [cli, linux, mac] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

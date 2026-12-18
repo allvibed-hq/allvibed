@@ -1,0 +1,11 @@
+name: "EnergyCalculator"
+tagline: "Works out which San Diego electricity plan is cheapest for your home."
+vibe: "Which San Diego electricity plan is cheapest for the way my home really uses power?"
+repo: "https://github.com/thinkaliker/EnergyCalculator"
+author: { name: "thinkaliker", url: https://github.com/thinkaliker }
+category: money-and-data
+tags: { platform: [web] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

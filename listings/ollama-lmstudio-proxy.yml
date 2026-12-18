@@ -1,0 +1,12 @@
+name: "ollama-lmstudio-proxy"
+tagline: "Lets apps built for Ollama use the models in LM Studio instead."
+vibe: "My tools speak Ollama but my models live in LM Studio, so I made them talk."
+repo: "https://github.com/uwuclxdy/ollama-lmstudio-proxy"
+screenshots: ["ollama-lmstudio-proxy.jpg"]
+author: { name: "uwuclxdy", url: https://github.com/uwuclxdy }
+category: ai-agents-and-assistants
+tags: { platform: [cli, windows, mac, linux] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

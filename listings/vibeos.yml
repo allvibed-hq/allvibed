@@ -1,0 +1,15 @@
+name: "VibeOS"
+tagline: "A whole operating system written with Claude Code. Not everything works, but most things do."
+vibe: "What if I asked Claude to write a whole operating system from scratch?"
+repo: "https://github.com/kaansenol5/VibeOS"
+screenshots: ["vibeos.jpg"]
+author: { name: "kaansenol5", url: https://github.com/kaansenol5 }
+category: developer-tools
+tags: { platform: [] }
+fun: weird
+room: os
+medium: "Hobby OS for Aarch64, Claude Code"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

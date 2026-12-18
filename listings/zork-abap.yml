@@ -1,0 +1,15 @@
+name: "zork-abap"
+tagline: "A Z-Machine interpreter that plays Zork and other text adventures inside SAP's ABAP."
+vibe: "Why not play Zork inside SAP?"
+repo: "https://github.com/oisee/zork-abap"
+screenshots: ["zork-abap.jpg"]
+author: { name: "oisee", url: https://github.com/oisee }
+category: life-learning-and-fun
+tags: { platform: [self-hosted] }
+fun: weird
+room: old
+medium: "ABAP, Claude Code"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

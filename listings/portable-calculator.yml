@@ -1,0 +1,11 @@
+name: "Portable calculator"
+tagline: "A calculator item with its own window for Luanti."
+repo: "https://gitlab.com/lichenseed/portable-calculator"
+screenshots: ["portable-calculator.jpg"]
+author: { name: "lichenseed", url: https://gitlab.com/lichenseed }
+category: life-learning-and-fun
+tags: { platform: [] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

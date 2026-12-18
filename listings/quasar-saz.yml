@@ -1,0 +1,16 @@
+name: "Quasar Saz"
+tagline: "A six-stage action game designed from the random keystrokes of Momo, a two-year-old cavapoo."
+vibe: "What if my dog had a Claude Max subscription?"
+repo: "https://github.com/cleak/quasar-saz"
+screenshots: ["quasar-saz.jpg"]
+icon: "quasar-saz.svg"
+author: { name: "cleak", url: https://github.com/cleak }
+category: life-learning-and-fun
+tags: { platform: [mac, windows, linux] }
+fun: weird
+room: heroes
+medium: "Action game, Claude Code, keystrokes by a dog"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

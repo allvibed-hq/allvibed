@@ -1,0 +1,11 @@
+name: "suflyor"
+tagline: "A meeting overlay for Windows and Mac with a live transcript."
+repo: "https://github.com/PavelLizunov/suflyor"
+screenshots: ["suflyor.jpg"]
+author: { name: "PavelLizunov", url: https://github.com/PavelLizunov }
+category: productivity-and-work
+tags: { platform: [windows, mac] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

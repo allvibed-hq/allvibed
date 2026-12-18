@@ -1,0 +1,13 @@
+name: "its-a-my-money"
+tagline: "An offline money tracker for Android. No accounts, no cloud."
+vibe: "A money tracker where my data stays on my phone, built by talking to Claude."
+repo: "https://github.com/itsmariodias/its-a-my-money"
+screenshots: ["its-a-my-money.jpg"]
+author: { name: "itsmariodias", url: https://github.com/itsmariodias }
+category: money-and-data
+tags: { platform: [android] }
+replaces: ["YNAB"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

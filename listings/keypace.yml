@@ -1,0 +1,13 @@
+name: "keypace"
+tagline: "Measures your real typing speed in the background on macOS."
+vibe: "How fast do I really type while I work, not while I take a typing test?"
+repo: "https://github.com/kaichn/keypace"
+screenshots: ["keypace.jpg"]
+author: { name: "kaichn", url: https://github.com/kaichn }
+category: productivity-and-work
+tags: { platform: [mac] }
+replaces: ["WhatPulse"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

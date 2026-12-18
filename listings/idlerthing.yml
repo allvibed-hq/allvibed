@@ -3,12 +3,13 @@ tagline: Keeps an inventory of your servers and watches them, from one small bin
 vibe: Once you collect a few cheap VPSes, you lose track of what runs where and when each one renews. One Go binary keeps the list and checks they are up.
 built: vibe-coded
 repo: https://github.com/AlteredParadox/idlerthing
+screenshots: [idlerthing.jpg]
 author: { name: AlteredParadox, url: https://github.com/AlteredParadox }
 category: home-and-self-hosted
 tags: { platform: [web, self-hosted], built_with: [], needs: [nothing-extra] }
 setup: easy
 editors_pick: false
 added: 2026-12-08
-status: draft
+status: listed
 scan_reviewed: { findings: 1, date: 2026-12-16, note: "False alarms: a dummy value in main_test.go." }
-notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
+notes: Listed as New on 2026-12-18. Vibe line and build label drafted by the curator from the README; confirm both with the author before it can become a pick.
