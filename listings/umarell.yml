@@ -1,0 +1,16 @@
+name: "Umarell"
+tagline: "An Italian old man watches a construction site in your editor while you code."
+vibe: "Someone should judge Claude's work, hands behind back."
+repo: "https://github.com/adrianofontanari/umarell"
+screenshots: ["umarell.jpg"]
+icon: "umarell.svg"
+author: { name: "adrianofontanari", url: https://github.com/adrianofontanari }
+category: developer-tools
+tags: { platform: [plugin] }
+fun: delightful
+room: ai
+medium: "VS Code extension, Claude Opus"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

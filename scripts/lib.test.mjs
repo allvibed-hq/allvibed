@@ -23,12 +23,25 @@ test('a complete draft passes', () => {
   assert.deepEqual(validateListing(good, 'receipt-sorter').errors, []);
 });
 
-test('a listed project needs consent and a screenshot or demo', () => {
-  const { errors } = validateListing({ ...good, status: 'listed' }, 'receipt-sorter');
+test('a listed pick needs consent and a screenshot or demo', () => {
+  const { errors } = validateListing({ ...good, status: 'listed', editors_pick: true }, 'receipt-sorter');
   assert.ok(errors.some((e) => e.startsWith('consent')));
   assert.ok(errors.some((e) => e.includes('screenshot or a demo')));
-  const ok = validateListing({ ...good, status: 'listed', consent: '2027-01-02', demo: 'https://x.example' }, 'receipt-sorter');
+  const ok = validateListing({ ...good, status: 'listed', editors_pick: true, consent: '2027-01-02', demo: 'https://x.example' }, 'receipt-sorter');
   assert.deepEqual(ok.errors, []);
+});
+
+test('a New listing goes live without consent, vibe or setup', () => {
+  const { vibe, setup, ...rest } = good;
+  assert.deepEqual(validateListing({ ...rest, status: 'listed' }, 'receipt-sorter').errors, []);
+  assert.ok(validateListing({ ...rest, status: 'listed', editors_pick: true, consent: '2027-01-02', demo: 'https://x.example' }, 'receipt-sorter').errors.length > 0);
+});
+
+test('fun listings are never picks, and rooms need a fun tag', () => {
+  assert.deepEqual(validateListing({ ...good, fun: 'weird', room: 'os' }, 'receipt-sorter').errors, []);
+  assert.ok(validateListing({ ...good, fun: 'weird', editors_pick: true }, 'receipt-sorter').errors.some((e) => e.includes('never an allvibed pick')));
+  assert.ok(validateListing({ ...good, room: 'os' }, 'receipt-sorter').errors.some((e) => e.includes('fun tag')));
+  assert.ok(validateListing({ ...good, fun: 'spooky' }, 'receipt-sorter').errors.some((e) => e.startsWith('fun must')));
 });
 
 test('bad values are caught', () => {

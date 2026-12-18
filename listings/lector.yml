@@ -1,0 +1,14 @@
+name: "lector"
+tagline: "A self-hosted read-aloud library for your Markdown and PDF articles."
+vibe: "I wanted my saved articles read aloud to me, like the lectors in old factories, with no cloud."
+repo: "https://github.com/parmsam/lector"
+screenshots: ["lector.jpg"]
+author: { name: "parmsam", url: https://github.com/parmsam }
+category: home-and-self-hosted
+tags: { platform: [mac, self-hosted] }
+replaces: ["Speechify"]
+setup: technical
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

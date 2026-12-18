@@ -1,0 +1,11 @@
+name: "litescope"
+tagline: "A self-hosted dashboard for watching MeshCore mesh-radio networks."
+repo: "https://github.com/RikoDEV/litescope"
+author: { name: "RikoDEV", url: https://github.com/RikoDEV }
+category: home-and-self-hosted
+tags: { platform: [web, self-hosted] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+scan_reviewed: { findings: 2, date: 2026-12-18, note: "False alarms: a translation key, and the well-known default MeshCore public channel key." }
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

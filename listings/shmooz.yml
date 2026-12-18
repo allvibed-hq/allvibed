@@ -1,0 +1,10 @@
+name: "shmooz"
+tagline: "Zoom, magnifier, screenshots and a colour picker for Wayland desktops."
+repo: "https://github.com/chmouel/shmooz"
+author: { name: "chmouel", url: https://github.com/chmouel }
+category: productivity-and-work
+tags: { platform: [linux] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

@@ -1,0 +1,11 @@
+name: "PhotoSense"
+tagline: "A local search engine for your photo library, using an AI model on your machine."
+repo: "https://gitlab.com/jeanjacques.boye/photosense"
+author: { name: "jeanjacques.boye", url: https://gitlab.com/jeanjacques.boye }
+category: media-and-creativity
+tags: { platform: [self-hosted] }
+replaces: ["Google Photos search"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

@@ -1,0 +1,10 @@
+name: "ASCIIKeyboard"
+tagline: "A macOS menu bar app that turns your typing into ASCII art."
+repo: "https://github.com/levz0r/ASCIIKeyboard"
+author: { name: "levz0r", url: https://github.com/levz0r }
+category: life-learning-and-fun
+tags: { platform: [mac] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

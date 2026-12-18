@@ -1,0 +1,15 @@
+name: "VCWL"
+tagline: "The satirical Vibe Coded Web Language. It really does compile web apps to WasmGC."
+vibe: "A whole programming language, as a joke, that works."
+repo: "https://github.com/chteau/vcwl"
+icon: "vcwl.svg"
+author: { name: "chteau", url: https://github.com/chteau }
+category: developer-tools
+tags: { platform: [cli] }
+fun: weird
+room: ai
+medium: "Language + compiler to WasmGC, Claude Code"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

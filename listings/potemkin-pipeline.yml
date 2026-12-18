@@ -1,0 +1,15 @@
+name: "Potemkin Pipeline"
+tagline: "A screensaver of an AI coding agent hard at work, with zero real code being written."
+vibe: "Look busy while the AI pretends to be busy."
+repo: "https://github.com/DavidVeksler/potemkin-pipeline"
+icon: "potemkin-pipeline.svg"
+author: { name: "DavidVeksler", url: https://github.com/DavidVeksler }
+category: life-learning-and-fun
+tags: { platform: [] }
+fun: fun
+room: ai
+medium: "Offline screensaver, vibe coded"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

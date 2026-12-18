@@ -1,0 +1,15 @@
+name: "MiniOS AI Toy"
+tagline: "A 1.44 MB hobby OS with a GUI and MicroPython, written entirely by AI."
+vibe: "Could an AI fit a whole OS on a floppy?"
+repo: "https://github.com/henryborner/minios-ai-toy"
+icon: "minios-ai-toy.svg"
+author: { name: "henryborner", url: https://github.com/henryborner }
+category: developer-tools
+tags: { platform: [] }
+fun: delightful
+room: os
+medium: "Floppy-sized OS + MicroPython, all AI-written"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

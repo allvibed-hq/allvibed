@@ -1,0 +1,13 @@
+name: "Context"
+tagline: "A native macOS app for testing and debugging MCP servers."
+vibe: "Testing MCP servers should feel like using a native Mac app, not reading a log file."
+repo: "https://github.com/indragiek/Context"
+screenshots: ["context.jpg"]
+author: { name: "indragiek", url: https://github.com/indragiek }
+category: ai-agents-and-assistants
+tags: { platform: [mac] }
+replaces: ["MCP Inspector"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

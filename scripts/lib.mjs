@@ -46,13 +46,13 @@ export const SETUP = {
 };
 
 export const TAGS = {
-  platform: ['web', 'desktop', 'mobile', 'cli', 'browser-extension', 'self-hosted', 'plugin'],
+  platform: ['web', 'cli', 'mac', 'windows', 'linux', 'android', 'ios', 'self-hosted', 'desktop', 'mobile', 'browser-extension', 'plugin'],
   built_with: ['claude-code', 'cursor', 'copilot', 'lovable', 'bolt', 'replit', 'v0', 'codex', 'windsurf', 'other'],
   needs: ['paid-api-key', 'free-api-key', 'docker', 'nothing-extra'],
 };
 
 export const TAG_LABELS = {
-  web: 'Web', desktop: 'Desktop', mobile: 'Mobile', cli: 'CLI', 'browser-extension': 'Browser extension',
+  web: 'Web', mac: 'Mac', windows: 'Windows', linux: 'Linux', android: 'Android', ios: 'iPhone', desktop: 'Desktop', mobile: 'Mobile', cli: 'CLI', 'browser-extension': 'Browser extension',
   'self-hosted': 'Self-hosted', plugin: 'Plugin',
   'claude-code': 'Claude Code', cursor: 'Cursor', copilot: 'Copilot', lovable: 'Lovable', bolt: 'Bolt',
   replit: 'Replit', v0: 'v0', codex: 'Codex', windsurf: 'Windsurf', other: 'Other',
@@ -60,6 +60,33 @@ export const TAG_LABELS = {
 };
 
 export const STATUSES = ['draft', 'listed', 'hidden'];
+
+// The Apps page's "Runs on" buttons, and the platform tags each one covers.
+export const RUNS_ON = [
+  { key: 'browser', label: 'Browser', tags: ['web', 'browser-extension'] },
+  { key: 'terminal', label: 'Terminal', tags: ['cli'] },
+  { key: 'mac', label: 'Mac', tags: ['mac'] },
+  { key: 'windows', label: 'Windows', tags: ['windows'] },
+  { key: 'linux', label: 'Linux', tags: ['linux'] },
+  { key: 'android', label: 'Android', tags: ['android'] },
+  { key: 'iphone', label: 'iPhone', tags: ['ios'] },
+  { key: 'server', label: 'Own server', tags: ['self-hosted'] },
+];
+
+// Setup effort, grouped for the Apps page's Easy / Medium / Any control.
+export const SETUP_EFFORT = { 'one-click': 1, easy: 1, 'some-setup': 2, technical: 3 };
+
+// Fun, weird and delightful things. A tagged listing sits on the "Just for fun" shelf and is never an allvibed pick.
+export const FUN = { fun: 'Fun', weird: 'Weird', delightful: 'Delightful' };
+
+// Rooms of the Weird Wing (/weird-wing/). A listing with a fun tag can hang in one room.
+export const ROOMS = [
+  { slug: 'os', name: 'Operating systems nobody asked for', wall: 'An operating system used to take a team and a few years. Each of these took one person, a long conversation and some stubbornness. None will replace your laptop. Every one of them boots.' },
+  { slug: 'ai', name: 'AI, making fun of AI', wall: 'Satire about AI is allowed in this wing on one condition: the AI had to build the joke about itself. Each of these was vibe coded by the thing it is teasing.' },
+  { slug: 'old', name: 'Old things, brought back', wall: 'Screensavers, text adventures, a crackling log, cable TV. Some people miss things that the world moved on from, and now they can simply ask for them back.' },
+  { slug: 'heroes', name: 'Unlikely heroes', wall: 'A 72-year-old grandma, a very small Serbian town, a dog at the keyboard and a cat with a philosophy. Games starring characters no studio would ever pitch.' },
+  { slug: 'kids', name: 'Made with kids', wall: 'In this room the vibe came from someone under ten. A grown-up held the keyboard, mostly. The ideas are theirs.' },
+];
 
 // OSI-approved licenses we expect to see most. Anything else gets a warning for the curator, not a failure.
 export const OSI_LICENSES = new Set([
@@ -98,9 +125,11 @@ export function validateListing(item, slug) {
   need(typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 60, 'name is required (max 60 characters)');
   need(typeof item.tagline === 'string' && item.tagline.trim().length > 0, 'tagline is required');
   if (typeof item.tagline === 'string' && item.tagline.length > 100) errors.push(`tagline is ${item.tagline.length} characters; keep it under 100`);
-  need(typeof item.vibe === 'string' && item.vibe.trim().length >= 20, 'vibe is required: one or two sentences on the feeling that started it');
+  // New listings may wait for their vibe line; an allvibed pick always has one.
+  if (item.vibe != null || item.editors_pick) need(typeof item.vibe === 'string' && item.vibe.trim().length >= 20, 'vibe is required for a pick: one or two sentences on the feeling that started it');
   if (typeof item.vibe === 'string' && item.vibe.length > 320) errors.push('vibe is too long; keep it to one or two sentences (max 320 characters)');
-  need(Object.hasOwn(BUILT, item.built), `built must be one of: ${Object.keys(BUILT).join(', ')}`);
+  // How it was built comes from the maker, so a New listing may leave it out until they confirm.
+  if (item.built != null || item.editors_pick) need(Object.hasOwn(BUILT, item.built), `built must be one of: ${Object.keys(BUILT).join(', ')}`);
   need(parseRepo(item.repo), 'repo must be a https URL to a GitHub, GitLab or Codeberg repository');
   if (item.demo != null) need(isHttps(item.demo), 'demo must be a https URL');
   if (item.screenshots != null) {
@@ -126,7 +155,17 @@ export function validateListing(item, slug) {
   }
   for (const k of Object.keys(tags)) if (!Object.hasOwn(TAGS, k)) errors.push(`unknown tag group "${k}"`);
 
-  need(Object.hasOwn(SETUP, item.setup), `setup must be one of: ${Object.keys(SETUP).join(', ')}`);
+  // Setup can stay unchecked on a New listing; a pick says how hard it is.
+  if (item.setup != null || item.editors_pick) need(Object.hasOwn(SETUP, item.setup), `setup must be one of: ${Object.keys(SETUP).join(', ')}`);
+  if (item.fun != null) need(Object.hasOwn(FUN, item.fun), `fun must be one of: ${Object.keys(FUN).join(', ')}`);
+  if (item.fun != null && item.editors_pick) errors.push('a fun, weird or delightful listing is never an allvibed pick');
+  if (item.room != null) {
+    need(ROOMS.some((r) => r.slug === item.room), `room must be one of: ${ROOMS.map((r) => r.slug).join(', ')}`);
+    need(item.fun != null, 'a Weird Wing room needs a fun tag (fun, weird or delightful)');
+  }
+  if (item.medium != null) need(typeof item.medium === 'string' && item.medium.length <= 80, 'medium must be short text (max 80 characters)');
+  if (item.warning != null) need(typeof item.warning === 'string' && item.warning.length <= 200, 'warning must be short text (max 200 characters)');
+  if (item.replaces != null) need(Array.isArray(item.replaces) && item.replaces.every((r) => typeof r === 'string' && r.trim()), 'replaces must be a list of product names');
   if (item.paid_services != null) need(typeof item.paid_services === 'string', 'paid_services must be text');
   need(typeof item.editors_pick === 'boolean', 'editors_pick must be true or false');
   need(isDate(String(item.added ?? '')), 'added must be a date like 2027-01-05');
@@ -139,15 +178,17 @@ export function validateListing(item, slug) {
     need(r && typeof r.note === 'string' && r.note.trim().length >= 10, 'scan_reviewed.note must say why the findings are not real secrets');
   }
 
-  if (item.status === 'listed') {
+  // New listings go live after the automatic checks. An allvibed pick needs the maker's yes first.
+  if (item.status === 'listed' && item.editors_pick) {
     need(item.consent && (isHttps(item.consent) || isDate(String(item.consent))),
-      'consent is required before a listing goes live: a link to the author\'s yes, or the date they agreed');
-    if (!item.screenshots?.length && !item.demo) errors.push('a listed project needs a screenshot or a demo link');
-    if (!item.screenshots?.length) warnings.push('no screenshot yet; the plan asks for at least one');
+      'consent is required before a pick goes live: a link to the author\'s yes, or the date they agreed');
+    if (!item.screenshots?.length && !item.demo) errors.push('a pick needs a screenshot or a demo link');
   }
+  if (item.status === 'listed' && !item.screenshots?.length) warnings.push('no screenshot yet');
 
   const known = new Set(['name', 'tagline', 'vibe', 'built', 'repo', 'demo', 'screenshots', 'icon', 'author', 'category', 'tags',
-    'setup', 'paid_services', 'editors_pick', 'added', 'status', 'consent', 'notes', 'scan_reviewed', 'slug', 'file']);
+    'setup', 'paid_services', 'editors_pick', 'added', 'status', 'consent', 'notes', 'scan_reviewed', 'slug', 'file',
+    'fun', 'room', 'medium', 'warning', 'replaces']);
   for (const k of Object.keys(item)) if (!known.has(k)) errors.push(`unknown field "${k}"`);
   return { errors, warnings };
 }
@@ -211,6 +252,13 @@ export function validateIssue(issue, file) {
     }
   }
   if (issue.apps != null) need(Array.isArray(issue.apps), 'apps must be a list of listing slugs');
+  if (issue.queue != null) need(Array.isArray(issue.queue), 'queue must be a list of listing slugs');
+  for (const slug of issue.queue || []) if (!existsSync(join(LISTINGS_DIR, `${slug}.yml`))) errors.push(`queue: no listing called "${slug}"`);
+  if (issue.weird != null) {
+    need(issue.weird && typeof issue.weird.app === 'string', 'weird needs app: the slug of the weird one');
+    if (issue.weird?.app && !existsSync(join(LISTINGS_DIR, `${issue.weird.app}.yml`))) errors.push(`weird: no listing called "${issue.weird.app}"`);
+  }
+  if (issue.note != null) need(typeof issue.note === 'string', 'note must be text');
   for (const slug of issue.apps || []) if (!existsSync(join(LISTINGS_DIR, `${slug}.yml`))) errors.push(`apps: no listing called "${slug}"`);
   need(['draft', 'published'].includes(issue.status), 'status must be draft or published');
   return errors.map((e) => `${file}: ${e}`);

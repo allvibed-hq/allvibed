@@ -7,9 +7,10 @@ demo: https://mdplanner.dev
 author: { name: studiowebux, url: https://github.com/studiowebux }
 category: productivity-and-work
 tags: { platform: [web, self-hosted], built_with: [claude-code], needs: [nothing-extra] }
+replaces: ["Trello", "Notion"]
 setup: easy
 editors_pick: false
 added: 2026-12-10
-status: draft
+status: listed
 scan_reviewed: { findings: 1, date: 2026-12-16, note: "False alarms: a placeholder token in a curl example in the docs." }
-notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
+notes: Listed as New on 2026-12-18. Vibe line and build label drafted by the curator from the README; confirm both with the author before it can become a pick.

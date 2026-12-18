@@ -1,0 +1,14 @@
+name: "senda"
+tagline: "A light API client whose collections are plain YAML folders you keep in git."
+vibe: "An API client whose collections are just YAML files I can commit, with no cloud account."
+repo: "https://github.com/this-senda/senda"
+screenshots: ["senda.jpg"]
+author: { name: "this-senda", url: https://github.com/this-senda }
+category: developer-tools
+tags: { platform: [mac, windows, linux] }
+replaces: ["Postman", "Insomnia"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+scan_reviewed: { findings: 1, date: 2026-12-18, note: "False alarm: an example curl command against api.demo.test in a test mock." }
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

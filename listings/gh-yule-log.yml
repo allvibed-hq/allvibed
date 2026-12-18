@@ -1,0 +1,15 @@
+name: "gh-yule-log"
+tagline: "Turns your terminal into a festive, animated Yule log."
+vibe: "A crackling Yule log in my terminal for the holidays."
+repo: "https://github.com/leereilly/gh-yule-log"
+icon: "gh-yule-log.svg"
+author: { name: "leereilly", url: https://github.com/leereilly }
+category: developer-tools
+tags: { platform: [cli, mac, linux, windows] }
+fun: delightful
+room: old
+medium: "GitHub CLI extension, Copilot agent"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

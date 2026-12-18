@@ -1,0 +1,17 @@
+name: "Svrljig Auto Theft"
+tagline: "Drive the real streets of tiny Svrljig, Serbia. The maker described the town and AI built it."
+vibe: "My small hometown deserves its own GTA."
+repo: "https://github.com/comanjoni/svrljig-auto-theft"
+screenshots: ["svrljig-auto-theft.jpg"]
+icon: "svrljig-auto-theft.svg"
+author: { name: "comanjoni", url: https://github.com/comanjoni }
+category: life-learning-and-fun
+tags: { platform: [] }
+fun: fun
+room: heroes
+medium: "Open-world driving game, AI agents"
+editors_pick: false
+added: 2026-12-18
+status: listed
+scan_reviewed: { findings: 5, date: 2026-12-18, note: "False alarms: public Mapillary image IDs in map data." }
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

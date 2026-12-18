@@ -1,0 +1,11 @@
+name: "ghcp-dashboard"
+tagline: "A dashboard of GitHub Copilot usage numbers for teams."
+repo: "https://github.com/zahhar/ghcp-dashboard"
+screenshots: ["ghcp-dashboard.jpg"]
+author: { name: "zahhar", url: https://github.com/zahhar }
+category: productivity-and-work
+tags: { platform: [web] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

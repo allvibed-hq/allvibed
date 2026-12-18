@@ -1,0 +1,11 @@
+name: "MiPower"
+tagline: "A Home Assistant switch that wakes a Mi Box S over Bluetooth, no remote needed."
+vibe: "My Mi Box only wakes up from its remote; I wanted Home Assistant to switch it on instead."
+repo: "https://github.com/DenizOner/MiPower"
+author: { name: "DenizOner", url: https://github.com/DenizOner }
+category: home-and-self-hosted
+tags: { platform: [self-hosted] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

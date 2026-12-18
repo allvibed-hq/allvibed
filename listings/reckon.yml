@@ -1,0 +1,14 @@
+name: "reckon"
+tagline: "A notepad that does the maths: units, currencies, percentages and variables."
+vibe: "Numbers belong in notes: type the sum the way you'd say it and see the answer beside it."
+repo: "https://github.com/parmsam/reckon"
+screenshots: ["reckon.jpg"]
+author: { name: "parmsam", url: https://github.com/parmsam }
+category: productivity-and-work
+tags: { platform: [web, ios, android] }
+replaces: ["Soulver", "Numi"]
+setup: easy
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

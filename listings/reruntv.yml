@@ -1,0 +1,17 @@
+name: "RerunTV"
+tagline: "A retro cable-box simulator: surf your own media like 90s live TV."
+vibe: "I miss channel surfing on a CRT."
+repo: "https://github.com/Zhubbs19/RerunTV"
+screenshots: ["reruntv.jpg"]
+icon: "reruntv.svg"
+author: { name: "Zhubbs19", url: https://github.com/Zhubbs19 }
+category: media-and-creativity
+tags: { platform: [] }
+fun: delightful
+room: old
+medium: "Media app, almost all Claude Code"
+editors_pick: false
+added: 2026-12-18
+status: listed
+scan_reviewed: { findings: 1, date: 2026-12-18, note: "False alarm: a variable name in playback code, not a key." }
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

@@ -6,7 +6,7 @@
 
 ## Submit a project
 
-Use the [form on the site](https://allvibed.com/submit/) or [open a submission issue](../../issues/new?template=submit-listing.yml). We ask every maker before listing their project.
+Use the [form on the site](https://allvibed.com/submit/) or [open a submission issue](../../issues/new?template=submit-listing.yml). New apps are listed once they pass the automatic checks; allvibed picks are reviewed by a person, and we ask the maker first.
 
 ## How the site works
 
@@ -21,20 +21,23 @@ Use the [form on the site](https://allvibed.com/submit/) or [open a submission i
 ```yaml
 name: Receipt Sorter
 tagline: Turns photos of receipts into a monthly expense sheet.   # under 100 characters
-vibe: I kept losing receipts at tax time. Snap a photo and it files the amount, shop and date into a spreadsheet.
-built: vibe-coded            # vibe-coded | ai-built-reviewed | ai-assisted
+vibe: I kept losing receipts at tax time. Snap a photo and it files the amount, shop and date into a spreadsheet.   # optional for New
+built: vibe-coded            # vibe-coded | ai-built-reviewed | ai-assisted (optional for New)
 repo: https://github.com/example/receipt-sorter   # GitHub, GitLab or Codeberg
 demo: https://receipt-sorter.example.com           # optional
 screenshots: [receipt-sorter-1.png]                # files in listings/screenshots/
 author: { name: Example Dev, url: https://github.com/example }
 category: money-and-data
-tags: { platform: [web, self-hosted], built_with: [claude-code], needs: [paid-api-key] }
-setup: easy                  # one-click | easy | some-setup | technical
+tags: { platform: [web, self-hosted], built_with: [claude-code], needs: [paid-api-key] }   # platform drives "Runs on"
+setup: easy                  # one-click | easy | some-setup | technical (optional for New)
 paid_services: "Claude API, about $1 a month for 100 receipts"
-editors_pick: false
+editors_pick: false          # true = allvibed pick: needs consent, vibe, built and setup
+replaces: [Expensify]        # optional: paid products it replaces, for "What it replaces" search
+fun: weird                   # optional: fun | weird | delightful (never a pick)
+room: old                    # optional, with fun: a Weird Wing room (os, ai, old, heroes, kids)
 added: 2027-01-05
 status: listed               # draft | listed | hidden
-consent: https://github.com/example/receipt-sorter/issues/3   # the author's yes (link or date); required for listed
+consent: https://github.com/example/receipt-sorter/issues/3   # the author's yes (link or date); required for picks
 notes: Anything for curators. Never shown on the site.
 ```
 

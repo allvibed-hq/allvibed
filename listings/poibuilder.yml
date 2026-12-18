@@ -1,0 +1,10 @@
+name: "poibuilder"
+tagline: "A level-building tool for the Godot game engine, with a retro export option."
+repo: "https://github.com/Francesco149/poibuilder"
+author: { name: "Francesco149", url: https://github.com/Francesco149 }
+category: developer-tools
+tags: { platform: [windows, linux, mac] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

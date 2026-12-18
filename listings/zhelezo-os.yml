@@ -1,0 +1,16 @@
+name: "ZhelezoOS"
+tagline: "A retro browser OS where a server tamagotchi lives, with chiptunes and easter eggs."
+vibe: "What if my web server had feelings?"
+repo: "https://github.com/Rom1ko315/zhelezo-os"
+screenshots: ["zhelezo-os.jpg"]
+icon: "zhelezo-os.svg"
+author: { name: "Rom1ko315", url: https://github.com/Rom1ko315 }
+category: life-learning-and-fun
+tags: { platform: [web] }
+fun: delightful
+room: os
+medium: "Browser OS, Claude Code"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

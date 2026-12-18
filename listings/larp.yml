@@ -1,0 +1,15 @@
+name: "larp"
+tagline: "A fake swarm of AI agents \"building your app\" in the terminal. Pure theatre."
+vibe: "I wanted to cosplay as a 10x AI engineer."
+repo: "https://github.com/christopherpriebe/agentic-larp"
+icon: "larp.svg"
+author: { name: "christopherpriebe", url: https://github.com/christopherpriebe }
+category: life-learning-and-fun
+tags: { platform: [cli] }
+fun: fun
+room: ai
+medium: "Terminal theatre, every line vibe coded"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

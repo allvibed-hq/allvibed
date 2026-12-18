@@ -1,0 +1,11 @@
+name: "mqtt-camera-controller"
+tagline: "Turns ONVIF camera events into MQTT topics and takes snapshots."
+vibe: "Turn my IP cameras' motion events into MQTT so the rest of my smart home can react."
+repo: "https://github.com/Cossey/mqtt-camera-controller"
+author: { name: "Cossey", url: https://github.com/Cossey }
+category: automations-and-workflows
+tags: { platform: [self-hosted] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

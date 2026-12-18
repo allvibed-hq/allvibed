@@ -1,0 +1,12 @@
+name: "Ghostty Android Terminal"
+tagline: "A Linux shell for Android built on the Ghostty terminal library."
+repo: "https://github.com/sylirre/ghostty-android-terminal"
+screenshots: ["ghostty-android-terminal.jpg"]
+author: { name: "sylirre", url: https://github.com/sylirre }
+category: developer-tools
+tags: { platform: [android] }
+replaces: ["Termux"]
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

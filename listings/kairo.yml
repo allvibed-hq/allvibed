@@ -6,9 +6,10 @@ repo: https://github.com/Steadyx/Kairo
 demo: https://kairoreader.com
 author: { name: Steadyx, url: https://github.com/Steadyx }
 category: life-learning-and-fun
-tags: { platform: [mobile], built_with: [], needs: [nothing-extra] }
+tags: { platform: [android], built_with: [], needs: [nothing-extra] }
+replaces: ["Spritz"]
 setup: easy
 editors_pick: false
 added: 2026-12-05
-status: draft
-notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
+status: listed
+notes: Listed as New on 2026-12-18. Vibe line and build label drafted by the curator from the README; confirm both with the author before it can become a pick.

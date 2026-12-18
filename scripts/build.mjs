@@ -3,7 +3,7 @@
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import {
-  ROOT, SITE, CATEGORIES, BUILT, SETUP, TAG_LABELS, OSI_LICENSES, DAY_MS,
+  ROOT, SITE, CATEGORIES, BUILT, SETUP, TAG_LABELS, OSI_LICENSES, DAY_MS, RUNS_ON, SETUP_EFFORT, FUN, ROOMS,
   loadListings, loadStats, validateListing, visibility, parseRepo, loadIssues, validateIssue,
 } from './lib.mjs';
 import { renderOg, OG_WIDTH, OG_HEIGHT } from './og.mjs';
@@ -50,7 +50,7 @@ const items = all
     if (!v.show && item.status !== 'draft') console.log(`· hiding ${item.slug}: ${v.reason}`);
     return v.show;
   })
-  .sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
+  .sort((a, b) => b.added.localeCompare(a.added) || (b.stats.stars ?? 0) - (a.stats.stars ?? 0) || a.name.localeCompare(b.name));
 
 const allIssues = loadIssues();
 const issueErrors = allIssues.flatMap((x) => validateIssue(x, x.file));
@@ -63,6 +63,7 @@ const issues = allIssues.filter((x) => x.status === 'published' || includeDrafts
 const catBySlug = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
 const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c.slug, items.filter((i) => i.category === c.slug)]));
 const picks = items.filter((i) => i.editors_pick);
+const wing = items.filter((i) => i.room);
 
 // ---------- formatting ----------
 const fmtNum = (n) => (n == null ? '–' : n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
@@ -100,34 +101,73 @@ const starsLabel = (i) => (i.stats.stars != null && i.stats.stars >= 10
   : html`<span class="new-badge" title="Fewer than 10 stars so far">New</span>`);
 
 // The repo's icon or a screenshot crop when we have one; otherwise the first letter.
-const appIcon = (i, size = 'md') => (i.icon
+const appIcon = (i, size = 'md') => (i.icon && !i.room
   ? html`<img class="app-icon app-icon-${size}" src="/icons/${i.icon}" alt="" width="40" height="40" loading="lazy">`
   : html`<span class="app-icon app-icon-${size}" aria-hidden="true">${[...i.name][0].toUpperCase()}</span>`);
 
-function card(i) {
-  const cat = catBySlug[i.category];
-  const search = [i.name, i.tagline, i.vibe, cat.name, ...tagList(i).map((t) => TAG_LABELS[t] || t)].join(' ').toLowerCase();
-  return html`
-<article class="card" data-category="${i.category}" data-search="${search}" data-added="${i.added}" data-stars="${i.stats.stars ?? 0}" data-updated="${i.stats.last_commit || ''}" data-pick="${i.editors_pick ? '1' : ''}">
-  <p class="vibe"><span class="vibe-label">The vibe</span> ${i.vibe}</p>
-  <div class="card-head">${appIcon(i)}<h3 class="card-title"><a href="/p/${i.slug}/">${i.name}</a></h3></div>
-  <p class="tagline">${i.tagline}</p>
-  <p class="meta">${starsLabel(i)} · Updated ${ago(i.stats.last_commit)} · ${licenseLabel(i.stats.license)} · Setup: ${SETUP[i.setup]}</p>
-  <div class="chips">
-    <a class="chip chip-cat" href="/c/${cat.slug}/">${cat.name}</a>
-    ${i.editors_pick ? html`<span class="chip chip-pick">Editor's pick</span>` : ''}
-    ${isUnmaintained(i) ? html`<span class="chip chip-warn">Unmaintained</span>` : ''}
-    ${i.status === 'draft' ? html`<span class="chip chip-draft" title="Not public yet: waiting for the author's yes">Draft</span>` : ''}
-  </div>
-</article>`;
-}
+// ---------- Apps page pieces: list rows (Lines), cards (Cards), tags ----------
+const fmtInt = (n) => Number(n || 0).toLocaleString('en-US');
+const owner = (i) => parseRepo(i.repo)?.owner || i.author.name;
+const initial = (i) => [...i.name.replace(/^gh-/, '')][0].toUpperCase();
+// A screenshot when we have one, else the drawn art or icon, else nothing (the first letter shows).
+const picture = (i) => (i.screenshots?.[0] ? `/screenshots/${i.screenshots[0]}` : i.icon ? `/icons/${i.icon}` : '');
+const runsOf = (i) => RUNS_ON.filter((r) => r.tags.some((t) => i.tags?.platform?.includes(t))).map((r) => r.label);
+const setupText = (i) => (i.setup ? `Setup: ${SETUP[i.setup]}` : 'Setup not checked yet');
+const updatedText = (i) => (i.stats.last_commit ? `Updated ${ago(i.stats.last_commit)}` : 'Update date not checked');
+const tierTag = (i) => (i.editors_pick
+  ? html`<span class="tag tag-pick">allvibed pick</span>`
+  : html`<span class="tag tag-new" title="Passed the automatic checks. Not reviewed by a person yet.">New, not reviewed</span>`);
+const funTag = (i) => (i.fun ? html`<span class="tag tag-fun">${FUN[i.fun]}</span>` : '');
+const vline = (i) => (i.vibe ? html`<p class="vline"><b>THE VIBE</b>${i.vibe}</p>` : '');
+const thumb = (i) => (picture(i)
+  ? html`<span class="av-thumb"><img src="${picture(i)}" alt="" loading="lazy" width="64" height="64"></span>`
+  : html`<span class="av-thumb" aria-hidden="true">${initial(i)}</span>`);
+const line = (i) => html`
+<li class="av-line">${thumb(i)}
+  <div><div class="av-nl"><a class="av-name" href="/p/${i.slug}/">${i.name}</a><span class="av-owner">by ${owner(i)}</span>${tierTag(i)}${funTag(i)}</div>
+  <p class="av-what">${i.tagline}</p>${vline(i)}</div>
+  <div class="av-facts"><div class="st">★ ${fmtInt(i.stats.stars)}</div><div>${updatedText(i)}</div><div>${setupText(i)}</div>
+  ${runsOf(i).length ? html`<div class="av-plats" aria-label="Runs on">${runsOf(i).map((r) => html`<span>${r}</span>`)}</div>` : ''}</div>
+</li>`;
+const lines = (list, empty) => (list.length
+  ? html`<ol class="av-lines">${list.map(line)}</ol>`
+  : html`<div class="av-empty"><p>${empty}</p><small>Know one that fits? <a href="/submit/">Suggest it</a>. Someone may build it.</small></div>`);
+const wingArt = (i) => (picture(i) ? html`<img src="${picture(i)}" alt="${i.screenshots?.length ? `Screenshot of ${i.name}` : ''}" loading="lazy">` : html`<span class="av-ph c${i.name.length % 4}"><span class="ini">${initial(i)}</span></span>`);
+// What the Apps page script needs for each app. Short keys keep the page small.
+const appData = (i) => ({
+  s: i.slug, n: i.name, o: owner(i), w: i.tagline, v: i.vibe || '', c: i.category, st: i.stats.stars ?? 0, l: i.stats.last_commit || null,
+  p: i.editors_pick ? 1 : 0, f: i.fun ? FUN[i.fun] : '', r: runsOf(i), rep: i.replaces || [], e: i.setup ? SETUP_EFFORT[i.setup] : 9,
+  sl: i.setup ? SETUP[i.setup] : '', img: picture(i), lic: i.stats.license && i.stats.license !== 'NOASSERTION' ? i.stats.license : '',
+});
+// Line icons for categories and "Runs on" buttons (24px grid, drawn with currentColor).
+const CAT_ICONS = {
+  all: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  'productivity-and-work': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+  'home-and-self-hosted': '<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
+  'developer-tools': '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+  'ai-agents-and-assistants': '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5 13.2 11 15.5 12 13.2 13 12 15.5 10.8 13 8.5 12 10.8 11Z"/>',
+  'automations-and-workflows': '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+  'money-and-data': '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
+  'media-and-creativity': '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/>',
+  'life-learning-and-fun': '<path d="M5 18 12 4l7 14"/><path d="M8.5 11h7"/><path d="M12 18v3"/><path d="M9 21h6"/>',
+};
+const RUN_ICONS = {
+  browser: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/>',
+  terminal: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 3 2-3 2M12 15h5"/>',
+  mac: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18h18"/>',
+  windows: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+  linux: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>',
+  android: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 18h4"/>',
+  iphone: '<rect x="7" y="3" width="10" height="18" rx="3"/><path d="M11 5.5h2"/>',
+  server: '<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>',
+};
+const lineIcon = (paths, size = 18) => raw(`<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`);
+const searchIcon = raw('<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg>');
+const xIcon = raw('<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
 
 // Small card for the front page and issues: icon, name, category, tagline.
 const miniCard = (i) => html`
 <a class="mini" href="/p/${i.slug}/">${appIcon(i, 'sm')}<span><strong>${i.name}</strong> <span class="muted">· ${catBySlug[i.category].name}</span><br><span class="mini-tag">${i.tagline}</span></span></a>`;
-
-const grid = (list, empty = 'Nothing here yet.') =>
-  list.length ? html`<div class="grid">${list.map(card)}</div>` : html`<p class="empty">${empty} <a href="/submit/">Suggest a tool</a>.</p>`;
 
 function signup(where, { title = 'Get each issue on Friday', blurb = '', style = '' } = {}) {
   return html`
@@ -184,7 +224,8 @@ const ogName = (path) => (path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').r
 
 // fullTitle: the whole <title> when the short title plus " · allvibed" would not say enough.
 // og: the share image's layout for this page (scripts/og.mjs); without one it gets a plain card of its title.
-function page({ title, fullTitle: givenTitle, description = SITE.promise, path, body, section = '', type = 'website', schema = [], noindex = false, published, modified, og }) {
+// full: the body brings its own .wrap blocks (for full-width bands such as the Apps page header).
+function page({ title, fullTitle: givenTitle, description = SITE.promise, path, body, section = '', type = 'website', schema = [], noindex = false, published, modified, og, full = false }) {
   const fullTitle = givenTitle || (title ? `${title} · ${SITE.name}` : `${SITE.name}: open-source vibe-coded apps that do one job well`);
   if (noindex) noindexPaths.add(path);
   let ogFile = 'default';
@@ -221,8 +262,8 @@ ${modified ? html`<meta property="article:modified_time" content="${modified}">`
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${ogImage}">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
-<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131118" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eceff4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2e3440" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="allvibed" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css">
@@ -242,7 +283,7 @@ ${includeDrafts ? html`<div class="preview-bar">Preview build: draft listings ar
     <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark mode" title="Light or dark">${icons.moon}${icons.sun}</button>
   </div>
 </header>
-<main id="main" class="wrap">
+<main id="main"${raw(full ? '' : ' class="wrap"')}>
 ${body}
 </main>
 <footer class="site-footer">
@@ -255,9 +296,10 @@ ${body}
       </div>
       <nav class="footer-col" aria-label="Site"><strong>Site</strong><a href="/about/">About</a><a href="/rules/">The rules</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy policy</a></nav>
       <nav class="footer-col" aria-label="Support"><strong>Support</strong><a href="/donate/">Donate</a><a href="/sponsors/">Sponsors</a><a href="/submit/">Submit an app</a></nav>
-      <nav class="footer-col" aria-label="Follow"><strong>Follow</strong><a href="/issues/">Newsletter</a><a href="/feed.xml">RSS</a><a href="${SITE.repo}" rel="noopener">GitHub</a></nav>
+      <nav class="footer-col" aria-label="Browse"><strong>Browse</strong><a href="/apps/">Apps</a><a href="/weird-wing/">The Weird Wing</a><a href="/issues/">Newsletter</a></nav>
+      <nav class="footer-col" aria-label="Follow"><strong>Follow</strong><a href="/feed.xml">RSS</a><a href="${SITE.repo}" rel="noopener">GitHub</a></nav>
     </div>
-    <p class="footer-note">Community-built and checked for the basics only. Read the code before you run it.</p>
+    <p class="footer-note">Apps marked New passed automatic checks only; allvibed picks are also reviewed by a person. Read the code before you run it. Star counts come from GitHub and GitLab.</p>
   </div>
 </footer>
 </body>
@@ -274,15 +316,15 @@ const out = (path, content) => {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'static'), OUT, { recursive: true });
+// Self-hosted fonts (no third-party requests): Inter for the interface, Newsreader for titles and vibe lines.
+mkdirSync(join(OUT, 'fonts'), { recursive: true });
+for (const [pkg, file] of [['inter', 'inter-latin-400-normal'], ['inter', 'inter-latin-600-normal'], ['inter', 'inter-latin-700-normal'],
+  ['inter', 'inter-latin-800-normal'], ['newsreader', 'newsreader-latin-600-normal'], ['newsreader', 'newsreader-latin-400-italic']]) {
+  cpSync(join(ROOT, 'node_modules', '@fontsource', pkg, 'files', `${file}.woff2`), join(OUT, 'fonts', `${file}.woff2`));
+}
 for (const dir of ['screenshots', 'icons']) {
   if (existsSync(join(ROOT, 'listings', dir))) cpSync(join(ROOT, 'listings', dir), join(OUT, dir), { recursive: true });
 }
-
-const categoryNav = (active) => html`
-<nav class="cat-nav" aria-label="Categories">
-  <a href="/apps/" ${raw(active ? '' : 'aria-current="page"')} data-filter="">All <span>${items.length}</span></a>
-  ${CATEGORIES.map((c) => html`<a href="/c/${c.slug}/" data-filter="${c.slug}"${raw(active === c.slug ? ' aria-current="page"' : '')}>${c.name} <span>${byCategory[c.slug].length}</span></a>`)}
-</nav>`;
 
 // Newsletter issues
 const issueApps = (issue) => (issue.apps || []).map((slug) => items.find((i) => i.slug === slug)).filter(Boolean);
@@ -310,8 +352,13 @@ out('/', page({
     ${signup('side', { blurb: 'New tools that meet the rules, and one story about how someone built theirs.', style: 'signup-dark' })}
     <div class="side-card">
       <p><strong>In the directory</strong></p>
-      <p class="muted">Every listed app, in 8 categories, with stars, last update and setup effort.</p>
-      <a href="/apps/">Browse the apps →</a>
+      <p class="muted">${items.length} open-source apps built with AI. Search by what they do or what they replace.</p>
+      <a href="/apps/">Find an app →</a>
+    </div>
+    ${wing.length ? html`<div class="side-card">
+      <p><strong>The Weird Wing</strong></p>
+      <p class="muted">Operating systems nobody asked for, AI making fun of AI, and games starring unlikely heroes.</p>
+      <a href="/weird-wing/">Visit the wing →</a>` : ''}
     </div>
   </aside>
 </div>
@@ -328,6 +375,8 @@ ${issues.length > 1 ? html`
 
 for (const [n, issue] of issues.entries()) {
   const apps = issueApps(issue);
+  const weird = issue.weird?.app ? items.find((i) => i.slug === issue.weird.app) : null;
+  const queue = (issue.queue || []).map((slug) => items.find((i) => i.slug === slug)).filter(Boolean);
   const newer = issues[n - 1];
   const older = issues[n + 1];
   const issuePath = `/issues/${issue.number}/`;
@@ -351,12 +400,23 @@ for (const [n, issue] of issues.entries()) {
   <h1 class="issue-title">${issue.title}</h1>
   <div class="issue-prose">${prose(issue.intro)}</div>
   ${issue.timeline?.length ? html`<h2>${issue.timeline_heading || 'What happens next'}</h2>${timeline(issue.timeline)}` : ''}
+  ${issue.note ? html`<div class="is-note"><span class="is-avatar" aria-hidden="true">${(issue.signed || 'J')[0]}</span><div class="issue-prose">${prose(issue.note)}${issue.signed ? html`<p class="is-sign">${issue.signed}</p>` : ''}</div></div>` : ''}
   ${apps.length ? html`
-  <h2>${issue.apps_heading || 'New this week'}</h2>
+  <h2 id="apps">${issue.apps_heading || 'This week'}</h2>
   ${issue.apps_intro ? html`<p class="muted">${issue.apps_intro}</p>` : ''}
-  <div class="issue-apps">${apps.map((i) => html`
-    <div class="issue-app">${appIcon(i)}<div><p><a href="/p/${i.slug}/"><strong>${i.name}</strong></a> <span class="muted">· ${catBySlug[i.category].name}</span></p><p>${i.tagline}</p><p class="issue-vibe">The vibe: ${i.vibe}</p></div></div>`)}
-  </div>` : ''}
+  <ol class="is-apps">${apps.map((i) => html`
+    <li class="is-app">${vline(i)}<h3><a href="/p/${i.slug}/">${i.name}</a>${tierTag(i)}${funTag(i)}</h3><p>${i.tagline}</p>
+      <p class="av-meta">★ ${fmtInt(i.stats.stars)} · ${updatedText(i)} · ${licenseLabel(i.stats.license)} · <a href="/c/${i.category}/">${catBySlug[i.category].name}</a></p></li>`)}
+  </ol>` : ''}
+  ${weird ? html`
+  <h2 id="weird">${issue.weird.heading || 'The weird one'}</h2>
+  <div class="is-weird"><div class="ww-shot"><div class="ww-art">${wingArt(weird)}</div></div>
+    <div>${funTag(weird)}<h3><a href="/p/${weird.slug}/">${issue.weird.headline || weird.name}</a></h3>${vline(weird)}<div class="issue-prose">${prose(issue.weird.text || weird.tagline)}</div>
+    <p class="av-meta">★ ${fmtInt(weird.stats.stars)} · ${licenseLabel(weird.stats.license)} · <a href="${weird.repo}" rel="noopener">${owner(weird)}/${weird.name}</a></p></div></div>` : ''}
+  ${queue.length ? html`
+  <h2 id="queue">From the New queue</h2>
+  <p class="muted">Fresh in the directory. Not reviewed yet: they passed the automatic checks only.</p>
+  <ul class="is-queue">${queue.map((i) => html`<li>${appIcon(i, 'sm')}<span><a href="/p/${i.slug}/">${i.name}</a> · ${i.tagline} <span class="muted">★ ${fmtInt(i.stats.stars)}</span></span></li>`)}</ul>` : ''}
   <p class="issue-cta"><a href="/submit/">Know a tool that fits? Suggest it →</a></p>
   ${signup(`issue-${issue.number}`, { title: 'Get the next issue on Friday', style: 'signup-card' })}
   <nav class="issue-nav" aria-label="Issues">
@@ -383,37 +443,132 @@ ${signup('archive', { style: 'signup-card' })}
 <ul class="issue-list">${issues.map((x) => html`<li><a href="/issues/${x.number}/"><span class="muted">Issue ${x.number} · ${issueDate(x)}</span><strong>${x.title}</strong><span class="muted">${x.summary}</span></a></li>`)}</ul>`,
 }));
 
-// Apps: the whole directory, with search, categories and sorting.
+// Apps: the whole directory. The list is in the page for search engines and visitors without scripts;
+// /apps.js adds search, filters, sorting and the Lines | Cards switch.
+const catCount = (slug) => byCategory[slug].length;
+const catButtons = (mode, active = '') => html`<ul class="av-cats" id="${mode === 'filter' ? 'cats' : 'catlinks'}">
+  ${[['all', 'All categories', items.length, '/apps/'], ...CATEGORIES.map((c) => [c.slug, c.name, catCount(c.slug), `/c/${c.slug}/`])].map(([slug, name, n, href]) => (mode === 'filter'
+    ? html`<li><button type="button" data-cat="${slug}" aria-pressed="${slug === 'all' ? 'true' : 'false'}"${raw(n ? '' : ' class="zero"')}>${lineIcon(CAT_ICONS[slug])}<span class="lbl">${name}</span><span class="n" data-cat-n="${slug}">${n}</span></button></li>`
+    : html`<li><a href="${href}"${raw(active === slug ? ' aria-current="page"' : '')}${raw(n ? '' : ' class="zero"')}>${lineIcon(CAT_ICONS[slug])}<span class="lbl">${name}</span><span class="n">${n}</span></a></li>`))}
+</ul>`;
+const SORTS = [['recent', 'Recently added'], ['updated', 'Recently updated'], ['stars', 'Most stars'], ['picks', 'Picks first'], ['az', 'A to Z']];
+const TRY = { what: ['split a bill', 'read articles aloud', 'terminal', 'Home Assistant'], rep: ['Splitwise', 'Postman', 'Speechify', 'Google Keep'] };
+const funCount = items.filter((i) => i.fun).length;
+
 out('/apps/', page({
-  fullTitle: 'Open-source vibe-coded apps and tools, hand-picked · allvibed',
-  og: { kind: 'plain', heading: 'Open-source vibe-coded apps and tools, hand-picked', sub: 'Every one does one job well and meets the six rules.' },
-  path: '/apps/', section: 'apps',
-  description: 'Browse open-source vibe-coded apps: tools built with AI that do one job well, each checked against six rules. See stars, license, last update and setup effort.',
+  fullTitle: 'Open-source vibe-coded apps and tools · allvibed',
+  og: { kind: 'plain', heading: 'Find an app someone already vibe-coded', sub: 'Open-source apps built with AI, checked against clear rules. Look here before you build your own.' },
+  path: '/apps/', section: 'apps', full: true,
+  description: `Search ${items.length} open-source vibe-coded apps by what they do or what they replace. Filter by category, platform, setup effort and last update.`,
   schema: [{ '@type': 'CollectionPage', name: 'Apps', url: abs('/apps/'), mainEntity: itemList(items) }],
   body: html`
-<section class="page-head apps-head">
-  <div><h1>Apps</h1><p class="lede">Open-source tools built with AI that do one job well. Every one meets <a href="/rules/">the six rules</a>.</p></div>
-  <label class="search">Search<input type="search" id="q" placeholder="Name, job or tag" autocomplete="off"></label>
-</section>
-<div id="browse">
-  ${categoryNav('')}
-  <div class="sort-tabs" role="group" aria-label="Sort">
-    <button type="button" data-sort="added" aria-pressed="true">Recently added</button>
-    <button type="button" data-sort="pick" aria-pressed="false">Editor's picks</button>
-    <button type="button" data-sort="stars" aria-pressed="false">Most stars</button>
-    <button type="button" data-sort="updated" aria-pressed="false">Recently updated</button>
+<div class="apps-page">
+<header class="av-band">
+  <div class="wrap">
+    <h1>Find an app someone already made</h1>
+    <p class="lede">Open-source apps people vibe-coded, checked against <a href="/rules/">our rules</a>. Look here before you build your own.</p>
+    <form class="av-field" id="field" role="search" aria-label="Search apps" action="/apps/">
+      <div class="av-mode" role="group" aria-label="Search by" hidden>
+        <button type="button" data-mode="what" aria-pressed="true">What it does</button>
+        <button type="button" data-mode="rep" aria-pressed="false">What it replaces</button>
+      </div>
+      <div class="av-q">${searchIcon}<span class="pre" aria-hidden="true">Replaces:</span>
+        <label for="q" class="sr-only">Search apps by what you need</label>
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search ${items.length} apps by what you need" aria-describedby="count">
+      </div>
+      <button type="button" class="av-clear" id="clear" aria-label="Clear search">${xIcon}</button>
+    </form>
+    <div class="av-try" id="try" hidden></div>
   </div>
-  <div data-filterable>${grid(items, 'The first tools are being checked now.')}</div>
-  <p class="empty" id="no-results" hidden>No tools match that yet. <a href="/submit/">Know one? Suggest it</a>.</p>
+</header>
+<div class="wrap">
+  <div class="av-layout">
+    <aside class="av-side" id="side" aria-label="Filter and sort" tabindex="-1">
+      <div class="av-sheethead"><h2>Filter and sort</h2><button type="button" class="av-done" id="done">Show apps</button></div>
+      <section class="av-sec av-mob" aria-labelledby="h-sort-m" hidden data-js>
+        <h2 id="h-sort-m">Sort</h2>
+        <div class="av-pills">${SORTS.map(([k, l]) => html`<button type="button" class="av-pill" data-sort="${k}" aria-pressed="${k === 'recent' ? 'true' : 'false'}">${l}</button>`)}</div>
+      </section>
+      <section class="av-sec" aria-label="Editor's picks" hidden data-js>
+        <ul class="av-cats"><li><button type="button" data-pick aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl">Editor's picks only</span><span class="n" id="pickn">${picks.length}</span></button></li></ul>
+        ${picks.length ? '' : html`<p class="av-hint">The first allvibed picks arrive once their makers say yes.</p>`}
+      </section>
+      <section class="av-sec" aria-labelledby="h-cat">
+        <h2 id="h-cat">Category</h2>
+        <div data-nojs>${catButtons('links', 'all')}</div>
+        <div hidden data-js>${catButtons('filter')}</div>
+      </section>
+      <section class="av-sec" aria-labelledby="h-shelf" hidden data-js>
+        <h2 id="h-shelf">Shelf</h2>
+        <div class="av-pills">
+          <button type="button" class="av-pill" data-shelf="useful" aria-pressed="false">Gets things done</button>
+          <button type="button" class="av-pill" data-shelf="both" aria-pressed="true">Both</button>
+          <button type="button" class="av-pill" data-shelf="fun" aria-pressed="false">Just for fun</button>
+        </div>
+        ${funCount ? html`<a class="av-wing" href="/weird-wing/">Visit the Weird Wing →</a>` : ''}
+      </section>
+      <section class="av-sec" aria-labelledby="h-runs" hidden data-js>
+        <h2 id="h-runs">Runs on</h2>
+        <div class="av-runs">${RUNS_ON.map((r) => html`<button type="button" data-run="${r.label}" aria-pressed="false">${lineIcon(RUN_ICONS[r.key])}<span>${r.label}</span></button>`)}</div>
+      </section>
+      <section class="av-sec" aria-labelledby="h-setup" hidden data-js>
+        <h2 id="h-setup">Setup effort <small>at most</small></h2>
+        <div class="av-seg">
+          <button type="button" data-setup="1" aria-pressed="false">Easy</button>
+          <button type="button" data-setup="2" aria-pressed="false">Medium</button>
+          <button type="button" data-setup="9" aria-pressed="true">Any</button>
+        </div>
+        <p class="av-hint">Easy or Medium hides apps whose setup we haven't checked yet.</p>
+      </section>
+      <section class="av-sec" aria-labelledby="h-upd" hidden data-js>
+        <h2 id="h-upd">Updated</h2>
+        <label for="upd" class="av-rangeval" id="updval">Any time</label>
+        <input type="range" id="upd" min="1" max="12" step="1" value="12" aria-describedby="updhint">
+        <p class="av-hint" id="updhint">Slide left to hide quiet projects.</p>
+      </section>
+      <section class="av-sec" aria-labelledby="h-fun" hidden data-js>
+        <h2 id="h-fun">Kind of fun</h2>
+        <div class="av-pills">${Object.values(FUN).map((f) => html`<button type="button" class="av-pill" data-fun="${f}" aria-pressed="false">${f}</button>`)}</div>
+      </section>
+      <div class="av-sidefoot" hidden data-js><button type="button" class="av-link" id="reset">Reset</button></div>
+    </aside>
+    <div class="av-scrim" id="scrim"></div>
+    <section class="av-results" aria-label="Apps">
+      <div class="av-rhead">
+        <p class="av-count" id="count" tabindex="-1" aria-live="polite">${items.length} apps${picks.length ? '' : html`, <em>none of them picks yet</em>`}</p>
+        <div class="av-tools" hidden data-js>
+          <div class="av-sort">Sorted by
+            <button class="av-sortbtn" type="button" id="sortbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sortmenu"><b id="sortlbl">Recently added</b> <span aria-hidden="true">▾</span></button>
+            <ul class="av-menu" id="sortmenu" role="menu" aria-label="Sort apps" hidden>${SORTS.map(([k, l]) => html`<li role="none"><button type="button" role="menuitemradio" data-sort="${k}" aria-checked="${k === 'recent' ? 'true' : 'false'}">${l}</button></li>`)}</ul>
+          </div>
+          <div class="av-view" role="group" aria-label="Show apps as">
+            <button type="button" data-view="lines" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Lines</button>
+            <button type="button" data-view="cards" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="2" y="9" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="currentColor"/></svg>Cards</button>
+          </div>
+        </div>
+      </div>
+      <p class="av-showing" id="showing" hidden></p>
+      <div id="results">${lines(items, 'The first apps are being checked now.')}</div>
+    </section>
+  </div>
+</div>
+<button type="button" class="av-fab" id="fab" aria-controls="side" aria-expanded="false" hidden data-js>
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg>
+  Filter and sort <span class="dot" id="fabn"></span>
+</button>
+${raw(`<script type="application/json" id="apps-data">${JSON.stringify({
+    apps: items.map(appData), cats: Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name])), catIcons: CAT_ICONS, try: TRY, today: now.toISOString().slice(0, 10),
+  }).replace(/</g, '\\u003c')}</script>`)}
+<script src="/apps.js" defer></script>
 </div>`,
 }));
 
-// Category pages
+// Category pages: the same list rows, with the categories beside them.
 for (const c of CATEGORIES) {
   const list = byCategory[c.slug];
   out(`/c/${c.slug}/`, page({
-    fullTitle: `${c.seo_title} · allvibed`, section: 'apps',
-    description: `${c.seo_title}: ${c.blurb}. Hand-picked, open source and checked against six rules.`,
+    fullTitle: `${c.seo_title} · allvibed`, section: 'apps', full: true,
+    description: `${c.seo_title}: ${c.blurb}. Open source and checked against clear rules.`,
     path: `/c/${c.slug}/`,
     // An empty category is a thin page: keep it out of search until something is listed in it.
     noindex: list.length === 0,
@@ -423,15 +578,94 @@ for (const c of CATEGORIES) {
       crumbs([['Apps', '/apps/'], [c.name, `/c/${c.slug}/`]]),
     ],
     body: html`
-<section class="page-head">
-  <p class="crumbs"><a href="/apps/">Apps</a> / Category</p>
-  <h1>${c.name}</h1>
-  <p class="lede">${c.blurb}.</p>
-</section>
-${categoryNav(c.slug)}
-${grid(byCategory[c.slug], `No ${c.name.toLowerCase()} tools are listed yet.`)}`,
+<header class="av-band">
+  <div class="wrap">
+    <p class="crumbs"><a href="/apps/">Apps</a> / Category</p>
+    <h1>${c.name}</h1>
+    <p class="lede">${c.blurb}. <a href="/apps/">Search all ${items.length} apps</a> by what they do or what they replace.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="av-layout">
+    <aside class="av-side av-side-static" aria-label="Categories"><section class="av-sec" aria-labelledby="h-cat"><h2 id="h-cat">Category</h2>${catButtons('links', c.slug)}</section></aside>
+    <section class="av-results" aria-label="${c.name}">
+      <div class="av-rhead"><p class="av-count">${list.length} app${list.length === 1 ? '' : 's'}</p></div>
+      ${lines(list, `No ${c.name.toLowerCase()} apps are listed yet.`)}
+    </section>
+  </div>
+</div>`,
   }));
 }
+
+// The Weird Wing: fun, weird and delightful things, hung in rooms. Delight replaces usefulness here; nothing in it is ever a pick.
+const placard = (i, h = 'h3') => html`
+<div class="ww-placard">
+  <div class="ww-ptop">${raw(`<${h}>`)}<a href="/p/${i.slug}/">${i.name}</a>${raw(`</${h}>`)}${funTag(i)}</div>
+  <p class="ww-maker">by ${owner(i)} on ${hostLabel(i.repo)}</p>
+  ${i.warning ? html`<p class="ww-warn">${i.warning}</p>` : ''}
+  ${i.medium ? html`<dl><dt>Medium</dt><dd>${i.medium}</dd></dl>` : ''}
+  ${i.vibe ? html`<div class="ww-vibe"><b>THE VIBE</b><q>${i.vibe}</q></div>` : ''}
+  <p class="ww-what">${i.tagline}</p>
+  <p class="ww-stars">★ ${fmtInt(i.stats.stars)} stars</p>
+  <div class="ww-btns"><a class="ww-btn" href="${i.repo}" rel="noopener" target="_blank">See the code</a>${i.demo ? html`<a class="ww-btn alt" href="${i.demo}" rel="noopener" target="_blank">Try it</a>` : ''}</div>
+</div>`;
+const featured = wing.find((i) => i.demo && i.screenshots?.length) || wing.find((i) => i.screenshots?.length) || wing[0];
+const rooms = ROOMS.map((r) => ({ ...r, list: wing.filter((i) => i.room === r.slug) })).filter((r) => r.list.length);
+const wingSearch = (i) => [i.name, owner(i), i.medium, i.vibe, i.tagline, FUN[i.fun], ROOMS.find((r) => r.slug === i.room)?.name].filter(Boolean).join(' ').toLowerCase();
+out('/weird-wing/', page({
+  fullTitle: 'The Weird Wing: fun and delightfully weird vibe-coded projects · allvibed',
+  og: { kind: 'plain', heading: 'The Weird Wing', sub: 'Fun, weird and delightful things people built by talking to an AI. Every exhibit is real, public code.' },
+  path: '/weird-wing/', section: 'apps', full: true, noindex: wing.length === 0,
+  description: 'Operating systems nobody asked for, AI making fun of AI, old things brought back and games starring unlikely heroes: open-source projects built with AI, for fun.',
+  schema: [{ '@type': 'CollectionPage', name: 'The Weird Wing', url: abs('/weird-wing/'), mainEntity: itemList(wing) }, crumbs([['Apps', '/apps/'], ['The Weird Wing', '/weird-wing/']])],
+  body: html`
+<div class="wrap">
+  <p class="ww-crumb"><a href="/apps/">Apps</a> / The Weird Wing</p>
+  <section class="ww-hero" aria-labelledby="wing-title">
+    <div>
+      <span class="ww-mark">A wing of allvibed</span>
+      <h1 id="wing-title">The Weird Wing</h1>
+      <p class="ww-intro">Weird things belong here because they show how far plain-language coding can go, and because they are fun. Every exhibit is still real, public code you can read and run.</p>
+      <div class="ww-search" role="search" aria-label="Search the Weird Wing" hidden data-js>
+        <label for="wq">Search the wing</label>
+        <div class="ww-sbox">${searchIcon}<input type="search" id="wq" autocomplete="off" spellcheck="false" placeholder="e.g. screensaver, game, OS, SAP" aria-describedby="wcount"><button class="ww-clear" id="wclear" type="button" aria-label="Clear search" hidden>${xIcon}</button></div>
+        <div class="ww-srow"><span>Try:</span>${['operating system', 'game', 'terminal', 'Delightful'].map((t) => html`<button class="ww-ex" type="button">${t}</button>`)}</div>
+        <p class="ww-count" id="wcount" aria-live="polite"><b>${wing.length}</b> exhibits in ${rooms.length} rooms</p>
+      </div>
+      <nav class="ww-roomlinks" aria-label="Rooms">${rooms.map((r) => html`<a href="#room-${r.slug}">${r.name}</a>`)}</nav>
+    </div>
+    ${featured ? html`<div class="ww-featured"><p class="ww-flabel">On the plinth this week</p><div class="ww-shot"><div class="ww-art">${wingArt(featured)}</div></div>${placard(featured, 'h2')}</div>` : ''}
+  </section>
+</div>
+<div class="wrap"><div class="ww-empty" id="wempty" hidden><h2>Nothing in the wing matches that.</h2><p>Suggest it, or someone may build it.</p></div></div>
+${rooms.map((r) => html`
+<section class="ww-room" id="room-${r.slug}" aria-labelledby="h-${r.slug}"><div class="wrap">
+  <div class="ww-wall"><h2 id="h-${r.slug}">${r.name}</h2><p>${r.wall}</p></div>
+  <div class="ww-exhibits">${r.list.map((i) => html`<article class="ww-card" id="ex-${i.slug}" data-search="${wingSearch(i)}" data-room="${r.slug}"><div class="ww-shot"><div class="ww-art">${wingArt(i)}</div></div>${placard(i)}</article>`)}</div>
+</div></section>`)}
+<div class="wrap">
+  <section class="ww-lobby" aria-label="House rules and nominations">
+    <div>
+      <h2>House rules for the Weird Wing</h2>
+      <ol>
+        <li>Still open source. The code is public and has a licence.</li>
+        <li>Still really built with AI, and the maker says so.</li>
+        <li>It must run. A joke that does not boot is just a README.</li>
+        <li>Nothing harmful or mean. Odd is welcome; cruel is not.</li>
+        <li>Jokes about AI are fine only if AI built them.</li>
+        <li>No scores here. An exhibit is in the wing or it isn't; the small tag only says what kind of weird to expect.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Nominate something weird</h2>
+      <p>Found a vibe-coded thing that made you laugh, wince or say "why would anyone"? Send it in. If it passes the house rules, it gets a placard and a room.</p>
+      <p><a class="button" href="/submit/">Nominate an exhibit</a></p>
+      <small>Your own project counts. So does your kid's, your dog's or your grandma's. Made one of these and want it changed or taken down? <a href="/contact/">Tell us</a>.</small>
+    </div>
+  </section>
+</div>
+<script src="/wing.js" defer></script>`,
+}));
 
 // Old addresses from the first version of the site.
 writeFileSync(join(OUT, '_redirects'), '/new/ /apps/ 301\n/new /apps/ 301\n/picks/ /apps/ 301\n/picks /apps/ 301\n');
@@ -456,7 +690,7 @@ for (const i of items) {
   const os = (i.tags?.platform || []).map((t) => TAG_LABELS[t] || t).join(', ');
   out(path, page({
     fullTitle: `${i.name}: ${i.tagline.replace(/\.$/, '')} · allvibed`,
-    description: clip(`${i.tagline} Open source (${licenseLabel(s.license)}). The vibe: ${i.vibe}`, 300),
+    description: clip(`${i.tagline} Open source (${licenseLabel(s.license)}).${i.vibe ? ` The vibe: ${i.vibe}` : ''}`, 300),
     path, section: 'apps', type: 'article', published: `${i.added}T09:00:00Z`, modified: s.last_commit || undefined,
     og: { kind: 'listing', name: i.name, tagline: i.tagline, vibe: i.vibe, stars: s.stars, license: s.license && s.license !== 'NOASSERTION' ? s.license : null, pick: i.editors_pick },
     schema: [
@@ -476,11 +710,13 @@ for (const i of items) {
     ],
     body: html`
 <article class="listing">
-  <p class="crumbs"><a href="/apps/">Apps</a> / <a href="/c/${cat.slug}/">${cat.name}</a></p>
-  ${i.status === 'draft' ? html`<p class="notice">Draft: this listing is not public yet. It waits for the author's yes.</p>` : ''}
-  <blockquote class="vibe-big"><span class="vibe-label">The vibe</span><p>${i.vibe}</p></blockquote>
+  <p class="crumbs"><a href="/apps/">Apps</a> / ${i.room ? html`<a href="/weird-wing/#room-${i.room}">The Weird Wing</a>` : html`<a href="/c/${cat.slug}/">${cat.name}</a>`}</p>
+  ${i.status === 'draft' ? html`<p class="notice">Draft: this listing is not public yet.</p>` : ''}
+  ${i.vibe ? html`<blockquote class="vibe-big"><span class="vibe-label">The vibe</span><p>${i.vibe}</p></blockquote>` : ''}
   <div class="listing-head">${appIcon(i, 'lg')}<h1>${i.name}</h1></div>
   <p class="lede">${i.tagline}</p>
+  <p class="chips">${tierTag(i)}${funTag(i)}${i.room ? html`<a class="tag tag-rep" href="/weird-wing/#ex-${i.slug}">In the Weird Wing</a>` : ''}${isUnmaintained(i) ? html`<span class="tag tag-warn">Unmaintained</span>` : ''}</p>
+  ${i.warning ? html`<p class="notice">${i.warning}</p>` : ''}
   <p class="actions">
     <a class="button" href="${i.repo}" rel="noopener" target="_blank">View code on ${hostLabel(i.repo)} ${icons.arrow}</a>
     ${i.demo ? html`<a class="button ghost" href="${i.demo}" rel="noopener" target="_blank">Try the demo ${icons.arrow}</a>` : ''}
@@ -490,8 +726,10 @@ for (const i of items) {
     ${fact('Stars', html`${starsLabel(i)}${s.forks != null ? html` · ${fmtNum(s.forks)} forks` : ''}`)}
     ${fact('Last commit', s.last_commit ? html`${ago(s.last_commit)} <span class="muted">(${fmtDate(s.last_commit)})</span>${isUnmaintained(i) ? html` <span class="chip chip-warn">Unmaintained</span>` : ''}` : 'Unknown')}
     ${fact('License', html`${licenseLabel(s.license)}${unclear ? html` <span class="muted">(check the repo)</span>` : ''}`)}
-    ${fact('How it was built', html`${BUILT[i.built].label} <span class="muted">${BUILT[i.built].help}</span>`)}
-    ${fact('Setup', SETUP[i.setup])}
+    ${fact('How it was built', i.built ? html`${BUILT[i.built].label} <span class="muted">${BUILT[i.built].help}</span>` : html`Built with AI <span class="muted">The maker hasn't told us how yet.</span>`)}
+    ${fact('Setup', i.setup ? SETUP[i.setup] : 'Not checked yet')}
+    ${fact('Replaces', (i.replaces || []).join(', '))}
+    ${fact('Medium', i.medium)}
     ${fact('Paid services', i.paid_services || 'None needed')}
     ${fact('Platform', tagRow('platform'))}
     ${fact('Built with', tagRow('built_with'))}
@@ -501,7 +739,10 @@ for (const i of items) {
     ${fact('Added', fmtDate(i.added))}
     ${fact('Secret scan', scanText)}
   </dl>
-  <p class="notice">Community-built and checked for the basics only. Read the code before you run it, especially anything that touches your accounts or data.</p>
+  <p class="notice">${i.editors_pick
+    ? 'An allvibed pick: a person checked it against the rules and the maker said yes.'
+    : 'New, not reviewed: it passed our automatic checks (open source, built with AI, recent commits, secret scan), but nobody at allvibed has reviewed it by hand yet.'} Read the code before you run it, especially anything that touches your accounts or data.</p>
+  ${i.editors_pick ? '' : html`<p class="fine">Made this? We wrote the description from your README. <a href="mailto:${SITE.contact}?subject=${encodeURIComponent(`About my listing: ${i.name}`)}">Tell us</a> your own vibe line, a correction, or if you'd rather not be listed, and we'll fix it.</p>`}
   <details class="badge-box">
     <summary>Made this? Add the badge to your README</summary>
     <p><img src="/badge.svg" alt="Listed on allvibed" width="128" height="20"></p>
@@ -548,7 +789,7 @@ out('/rules/', page({
   </ul>
   <p>Automations count when the workflow file itself is in the repo, for example an exported n8n or Make workflow.</p>
   <h2>How we check</h2>
-  <p>Every submission gets automatic checks and then a human review, and listed projects are rechecked every day. The checks look at the license, the README, the last commit and whether the repo is archived, and run <a href="https://github.com/gitleaks/gitleaks" rel="noopener">Gitleaks</a> for leaked keys. A failed secret scan or a deleted repo hides the listing until it's fixed. No commit for 12 months adds an "unmaintained" label.</p>
+  <p>The directory has two shelves. <strong>New</strong> apps have passed the automatic checks and are listed straight away, marked "New, not reviewed". <strong>allvibed picks</strong> have also been reviewed by a person against all six rules, and the maker has said yes. Every listed project is rechecked every day. The checks look at the license, the README, the last commit and whether the repo is archived, and run <a href="https://github.com/gitleaks/gitleaks" rel="noopener">Gitleaks</a> for leaked keys. A failed secret scan or a deleted repo hides the listing until it's fixed. No commit for 12 months adds an "unmaintained" label.</p>
   <h2>Show you follow the rules</h2>
   <p>Listed projects can add this badge to their README: <img src="/badge.svg" alt="Listed on allvibed" width="128" height="20"></p>
 </section>`,
@@ -564,7 +805,8 @@ out('/about/', page({
 <section class="prose">
   <p>AI now writes a lot of software, and much of it is slop: no clear purpose, a README that doesn't get a stranger running, leaked keys, abandoned after a week. Some of it is the opposite: small, useful tools that someone built because they felt something should exist, and then looked after.</p>
   <p>allvibed collects the second kind. Every listing is open source, does one job and meets <a href="/rules/">six public rules</a>. You can run it today or fork it and make it yours. Builders can use the rules as a checklist before they start.</p>
-  <p>Every listing opens with <strong>The vibe</strong>: the feeling that started it, in the maker's words. We ask every maker before we list their project.</p>
+  <p>Listings open with <strong>The vibe</strong>: the feeling that started it. New apps are listed once they pass our automatic checks, with a description we write from their README, and makers can correct it or ask us to take it down at any time. allvibed picks are reviewed by a person, and we ask the maker before a project becomes one.</p>
+  <p>Some things are listed just because they're delightful. They live in <a href="/weird-wing/">the Weird Wing</a>, where delight counts instead of usefulness. They're never picks.</p>
   <p>The site itself is open source. Every listing is a small file in <a href="${SITE.repo}" rel="noopener">our GitHub repo</a>, so anyone can see how it's run and suggest a fix.</p>
   <p>Get in touch at <a href="mailto:${SITE.contact}">${SITE.contact}</a>.</p>
 </section>`,
@@ -705,7 +947,7 @@ out('/404.html', page({
 const publicItem = (i) => ({
   slug: i.slug, name: i.name, tagline: i.tagline, vibe: i.vibe, built: i.built, repo: i.repo, demo: i.demo ?? null,
   author: i.author, category: i.category, tags: i.tags ?? {}, setup: i.setup, paid_services: i.paid_services ?? null,
-  editors_pick: i.editors_pick, added: i.added, url: `${SITE.url}/p/${i.slug}/`,
+  editors_pick: i.editors_pick, fun: i.fun ?? null, room: i.room ?? null, replaces: i.replaces ?? [], added: i.added, url: `${SITE.url}/p/${i.slug}/`,
   stars: i.stats.stars ?? null, forks: i.stats.forks ?? null, license: i.stats.license ?? null,
   last_commit: i.stats.last_commit ?? null, unmaintained: Boolean(isUnmaintained(i)),
 });
@@ -719,7 +961,7 @@ const feedItems = [
     title: `Issue ${x.number}: ${x.title}`, path: `/issues/${x.number}/`, date: `${x.date}T09:00:00Z`, category: 'Newsletter', text: x.summary,
   })),
   ...items.map((i) => ({
-    title: `${i.name}: ${i.tagline}`, path: `/p/${i.slug}/`, date: `${i.added}T09:00:00Z`, category: catBySlug[i.category].name, text: `The vibe: ${i.vibe}`,
+    title: `${i.name}: ${i.tagline}`, path: `/p/${i.slug}/`, date: `${i.added}T09:00:00Z`, category: catBySlug[i.category].name, text: i.vibe ? `The vibe: ${i.vibe}` : i.tagline,
   })),
 ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
@@ -751,6 +993,7 @@ const newestIssue = issues[0]?.date || null;
 const sitemap = [
   ['/', latestDate(newestIssue, newestListing)],
   ['/apps/', newestListing],
+  ['/weird-wing/', latestDate(...wing.map((i) => i.added))],
   ['/issues/', newestIssue],
   ...issues.map((x) => [`/issues/${x.number}/`, x.date]),
   ...CATEGORIES.map((c) => [`/c/${c.slug}/`, latestDate(...byCategory[c.slug].map((i) => i.added))]),
@@ -774,7 +1017,7 @@ writeFileSync(join(OUT, 'llms.txt'), `# ${SITE.name}
 
 > ${SITE.promise} A weekly newsletter and a hand-picked directory of open-source vibe-coded apps: software built with AI, steered in plain language, that meets six public rules.
 
-Every listing is open source (OSI license), does one clear job, can be set up from its README, has had a commit in the last 12 months, and passed a secret scan. Each one opens with "The vibe": the feeling that made its maker build it.
+Every listing is open source (OSI license), was built with AI, has had a commit in the last 12 months, and is secret-scanned daily. New listings passed automatic checks; allvibed picks were also reviewed by a person with the maker's consent. Fun and weird projects live in the Weird Wing (${abs('/weird-wing/')}).
 
 ## Main pages
 - [Apps](${abs('/apps/')}): the whole directory, by category

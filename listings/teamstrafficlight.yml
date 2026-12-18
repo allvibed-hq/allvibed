@@ -1,0 +1,11 @@
+name: "TeamsTrafficLight"
+tagline: "Turns a LIFX bulb into a live \"on a Teams call\" light."
+vibe: "A lamp by my door that shows when I'm on a Teams call, with no cloud APIs."
+repo: "https://github.com/E-G-C/TeamsTrafficLight"
+author: { name: "E-G-C", url: https://github.com/E-G-C }
+category: automations-and-workflows
+tags: { platform: [cli, windows] }
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Added as New on 2026-12-18 from the tracker (passes rules). Tagline and vibe written by the curator from the README; not confirmed by the maker."

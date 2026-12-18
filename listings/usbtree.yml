@@ -6,9 +6,10 @@ repo: https://github.com/gnomeria/usbtree
 demo: https://gnomeria.github.io/usbtree/
 author: { name: gnomeria, url: https://github.com/gnomeria }
 category: developer-tools
-tags: { platform: [cli], built_with: [], needs: [nothing-extra] }
+tags: { platform: [cli, linux, mac, windows], built_with: [], needs: [nothing-extra] }
+replaces: ["USB Device Tree Viewer"]
 setup: easy
-editors_pick: true
+editors_pick: false
 added: 2026-12-16
-status: draft
-notes: Sample listing. Vibe line and build label drafted by the curator from the README; confirm both with the author before listing.
+status: listed
+notes: Listed as New on 2026-12-18. Vibe line and build label drafted by the curator from the README; confirm both with the author before it can become a pick.

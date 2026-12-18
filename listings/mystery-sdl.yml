@@ -1,0 +1,16 @@
+name: "mystery-sdl"
+tagline: "A Linux port of the old Microsoft Plus! haunted-house Mystery screensaver."
+vibe: "I missed my spooky 90s haunted house screensaver."
+repo: "https://github.com/viny182/mystery-sdl"
+screenshots: ["mystery-sdl.jpg"]
+icon: "mystery-sdl.svg"
+author: { name: "viny182", url: https://github.com/viny182 }
+category: media-and-creativity
+tags: { platform: [linux] }
+fun: delightful
+room: old
+medium: "SDL2 on Linux, written by Claude"
+editors_pick: false
+added: 2026-12-18
+status: listed
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."

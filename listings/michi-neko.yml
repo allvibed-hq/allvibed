@@ -1,0 +1,17 @@
+name: "Michi-Neko"
+tagline: "A meditative cat exploration game in a stylised Kyoto valley."
+vibe: "Be a contemplative cat wandering Kyoto."
+repo: "https://github.com/c1t1zen1/Michi-Neko-The-Cat-Philosophers-Path"
+screenshots: ["michi-neko.jpg"]
+icon: "michi-neko.svg"
+author: { name: "c1t1zen1", url: https://github.com/c1t1zen1 }
+category: life-learning-and-fun
+tags: { platform: [] }
+fun: delightful
+room: heroes
+medium: "3D exploration game, vibe coded"
+editors_pick: false
+added: 2026-12-18
+status: listed
+scan_reviewed: { findings: 35, date: 2026-12-18, note: "False alarms: foliage asset names in a golden test file." }
+notes: "Weird Wing exhibit added 2026-12-18 from the wacky finds. Vibe and placard written by the curator; not confirmed by the maker."
