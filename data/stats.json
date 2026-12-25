@@ -6,9 +6,9 @@
     "last_commit": "2026-06-24T05:52:20Z",
     "archived": false,
     "description": "CLI + Alfred workflow to record, transcribe, and summarize voice calls/meetings. This is completely vibe-coded using Claude 4.8, YMMV.",
-    "fetched_at": "2026-12-24T12:30:29.705Z",
+    "fetched_at": "2026-12-25T12:16:04.458Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:12.652Z",
+      "scanned_at": "2026-12-25T12:16:45.866Z",
       "status": "passed",
       "findings": 0
     }
@@ -20,9 +20,9 @@
     "last_commit": "2026-11-29T12:20:45Z",
     "archived": false,
     "description": "Artix TUI Installer with dinit | ratatui",
-    "fetched_at": "2026-12-24T12:30:30.313Z",
+    "fetched_at": "2026-12-25T12:16:05.070Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:13.315Z",
+      "scanned_at": "2026-12-25T12:16:46.670Z",
       "status": "leaks",
       "findings": 1
     }
@@ -34,9 +34,9 @@
     "last_commit": "2026-11-22T12:55:29Z",
     "archived": false,
     "description": "A macOS menu bar app that transforms your typing into ASCII art",
-    "fetched_at": "2026-12-24T12:30:30.883Z",
+    "fetched_at": "2026-12-25T12:16:05.586Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:14.565Z",
+      "scanned_at": "2026-12-25T12:16:48.316Z",
       "status": "passed",
       "findings": 0
     }
@@ -48,9 +48,9 @@
     "last_commit": "2026-03-13T11:11:13Z",
     "archived": false,
     "description": "One of the first Vibecoded Operating Systems, and Lightweight.",
-    "fetched_at": "2026-12-24T12:30:31.399Z",
+    "fetched_at": "2026-12-25T12:16:06.107Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:15.259Z",
+      "scanned_at": "2026-12-25T12:16:49.211Z",
       "status": "passed",
       "findings": 0
     }
@@ -61,9 +61,9 @@
     "license": "BSD-3-Clause",
     "last_commit": "2026-04-09T20:16:11.471Z",
     "description": "Claude makes a game using `try - report - clarify - document` iteration.",
-    "fetched_at": "2026-12-24T12:30:31.628Z",
+    "fetched_at": "2026-12-25T12:16:06.370Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:15.993Z",
+      "scanned_at": "2026-12-25T12:16:50.012Z",
       "status": "passed",
       "findings": 0
     }
@@ -72,12 +72,12 @@
     "stars": 13,
     "forks": 3,
     "license": "MIT",
-    "last_commit": "2026-12-22T18:13:36Z",
+    "last_commit": "2026-12-25T10:32:00Z",
     "archived": false,
     "description": "Camset can read, edit, and compare Sony camera settings files (CAMSET .DAT). It can also build definitions for cameras it hasn't seen using the kit and AI.",
-    "fetched_at": "2026-12-24T12:30:32.186Z",
+    "fetched_at": "2026-12-25T12:16:06.939Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:17.479Z",
+      "scanned_at": "2026-12-25T12:16:51.214Z",
       "status": "leaks",
       "findings": 4
     }
@@ -89,9 +89,9 @@
     "last_commit": "2026-10-07T18:41:46Z",
     "archived": false,
     "description": "A powerful statusline for Claude Code with real-time token tracking, cost calculation, and git integration",
-    "fetched_at": "2026-12-24T12:30:32.702Z",
+    "fetched_at": "2026-12-25T12:16:07.552Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:23.979Z",
+      "scanned_at": "2026-12-25T12:16:57.323Z",
       "status": "passed",
       "findings": 0
     }
@@ -103,9 +103,9 @@
     "last_commit": "2026-05-15T22:19:12Z",
     "archived": false,
     "description": "Custom status line renderer for Claude Code written in Go",
-    "fetched_at": "2026-12-24T12:30:33.296Z",
+    "fetched_at": "2026-12-25T12:16:08.100Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:24.627Z",
+      "scanned_at": "2026-12-25T12:16:58.088Z",
       "status": "passed",
       "findings": 0
     }
@@ -117,9 +117,9 @@
     "last_commit": "2026-09-17T05:12:29Z",
     "archived": false,
     "description": "Context Limiter & Output Vetter for context bloat. It is a highly specialized, structure-aware JSON built specifically to intercept and compress MCP responses before they annihilate your LLM's context window.",
-    "fetched_at": "2026-12-24T12:30:33.907Z",
+    "fetched_at": "2026-12-25T12:16:08.668Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:25.256Z",
+      "scanned_at": "2026-12-25T12:16:58.884Z",
       "status": "passed",
       "findings": 0
     }
@@ -131,9 +131,9 @@
     "last_commit": "2025-07-21T01:07:14Z",
     "archived": false,
     "description": "Native macOS client for Model Context Protocol (MCP)",
-    "fetched_at": "2026-12-24T12:30:34.409Z",
+    "fetched_at": "2026-12-25T12:16:09.175Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:26.096Z",
+      "scanned_at": "2026-12-25T12:16:59.972Z",
       "status": "passed",
       "findings": 0
     }
@@ -145,23 +145,23 @@
     "last_commit": "2026-10-09T15:32:22Z",
     "archived": false,
     "description": "a calculator to figure out what plan to use. human designed, AI implemented",
-    "fetched_at": "2026-12-24T12:30:35.050Z",
+    "fetched_at": "2026-12-25T12:16:09.766Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:27.816Z",
+      "scanned_at": "2026-12-25T12:17:02.083Z",
       "status": "passed",
       "findings": 0
     }
   },
   "focusflow": {
     "stars": 17,
-    "forks": 0,
+    "forks": 1,
     "license": "MIT",
     "last_commit": "2026-12-13T06:28:10Z",
     "archived": false,
     "description": "FocusFlow is a Windows-first desktop screen recorder built with Tauri, React, TypeScript, and Rust. It records the primary monitor, captures click and drag interactions, generates a zoom timeline, and exports an edited MP4 that automatically follows the user's attention.",
-    "fetched_at": "2026-12-24T12:30:35.595Z",
+    "fetched_at": "2026-12-25T12:16:10.361Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:28.807Z",
+      "scanned_at": "2026-12-25T12:17:03.235Z",
       "status": "passed",
       "findings": 0
     }
@@ -173,23 +173,23 @@
     "last_commit": "2026-11-18T15:56:35Z",
     "archived": false,
     "description": "gh cli tui extension to read GitHub notifications (and more) in the terminal ",
-    "fetched_at": "2026-12-24T12:30:36.142Z",
+    "fetched_at": "2026-12-25T12:16:10.901Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:31.211Z",
+      "scanned_at": "2026-12-25T12:17:06.096Z",
       "status": "passed",
       "findings": 0
     }
   },
   "gh-yule-log": {
-    "stars": 314,
+    "stars": 321,
     "forks": 21,
     "license": "MIT",
     "last_commit": "2026-12-09T16:32:30Z",
     "archived": false,
     "description": "A Yule log extension for GitHub CLI.  ̶Y̶u̶l̶e̶ You'll love it! 🪵 🔥",
-    "fetched_at": "2026-12-24T12:30:36.786Z",
+    "fetched_at": "2026-12-25T12:16:11.456Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:32.039Z",
+      "scanned_at": "2026-12-25T12:17:06.985Z",
       "status": "passed",
       "findings": 0
     }
@@ -201,9 +201,9 @@
     "last_commit": "2026-09-29T15:57:13Z",
     "archived": false,
     "description": "Dashboard with Github Copilot Metrics",
-    "fetched_at": "2026-12-24T12:30:37.315Z",
+    "fetched_at": "2026-12-25T12:16:11.997Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:33.696Z",
+      "scanned_at": "2026-12-25T12:17:09.530Z",
       "status": "passed",
       "findings": 0
     }
@@ -215,23 +215,23 @@
     "last_commit": "2026-10-30T01:14:04Z",
     "archived": false,
     "description": "Linux shell for Android OS, backed by ARM64 userspace emulator and Ghostty lib.",
-    "fetched_at": "2026-12-24T12:30:37.919Z",
+    "fetched_at": "2026-12-25T12:16:12.574Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:34.789Z",
+      "scanned_at": "2026-12-25T12:17:10.712Z",
       "status": "passed",
       "findings": 0
     }
   },
   "halvsies": {
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
     "license": "MIT",
-    "last_commit": "2026-10-14T03:34:00Z",
+    "last_commit": "2026-12-24T17:58:16Z",
     "archived": false,
     "description": "Bill-splitting webxdc mini-app for Delta Chat: split expenses in a chat, then actually pay up via payment links, IBAN and QR codes.",
-    "fetched_at": "2026-12-24T12:30:38.482Z",
+    "fetched_at": "2026-12-25T12:16:13.214Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:35.987Z",
+      "scanned_at": "2026-12-25T12:17:12.068Z",
       "status": "passed",
       "findings": 0
     }
@@ -243,9 +243,9 @@
     "last_commit": "2026-12-12T15:44:01Z",
     "archived": false,
     "description": "MCP server for converting HTML to Markdown using Turndown.js. Fetch web pages and convert them to clean, formatted Markdown.",
-    "fetched_at": "2026-12-24T12:30:39.043Z",
+    "fetched_at": "2026-12-25T12:16:13.755Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:36.721Z",
+      "scanned_at": "2026-12-25T12:17:13.007Z",
       "status": "passed",
       "findings": 0
     }
@@ -257,9 +257,9 @@
     "last_commit": "2026-12-22T15:09:39Z",
     "archived": false,
     "description": "Lightweight server inventory and monitoring in a single go binary",
-    "fetched_at": "2026-12-24T12:30:39.638Z",
+    "fetched_at": "2026-12-25T12:16:14.510Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:37.346Z",
+      "scanned_at": "2026-12-25T12:17:13.759Z",
       "status": "leaks",
       "findings": 1
     }
@@ -271,9 +271,9 @@
     "last_commit": "2026-12-21T17:51:09Z",
     "archived": false,
     "description": "Free, open-source sample slicer plugin (VST3, AU, standalone) with stem separation built in: split any sample into drums, bass, vocals and more on your own CPU or GPU, then slice it with per-slice control.",
-    "fetched_at": "2026-12-24T12:30:40.182Z",
+    "fetched_at": "2026-12-25T12:16:15.114Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:38.441Z",
+      "scanned_at": "2026-12-25T12:17:15.092Z",
       "status": "passed",
       "findings": 0
     }
@@ -285,9 +285,9 @@
     "last_commit": "2026-12-14T12:24:37Z",
     "archived": false,
     "description": "A personal finance app for Android built with Expo. Track your income, expenses, and account balances — fully offline, no accounts, no cloud, no nonsense.",
-    "fetched_at": "2026-12-24T12:30:40.927Z",
+    "fetched_at": "2026-12-25T12:16:15.827Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:39.470Z",
+      "scanned_at": "2026-12-25T12:17:16.237Z",
       "status": "passed",
       "findings": 0
     }
@@ -299,9 +299,9 @@
     "last_commit": "2026-09-18T22:07:52Z",
     "archived": false,
     "description": "Automatically resolves 'Manual Import required' queue items in Radarr and Sonarr — because clicking Import on obvious single-file matches shouldn't be your job.",
-    "fetched_at": "2026-12-24T12:30:41.374Z",
+    "fetched_at": "2026-12-25T12:16:16.369Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:40.386Z",
+      "scanned_at": "2026-12-25T12:17:17.303Z",
       "status": "passed",
       "findings": 0
     }
@@ -313,9 +313,9 @@
     "last_commit": "2026-12-21T21:42:02Z",
     "archived": false,
     "description": "RSVP Ebook Reader App",
-    "fetched_at": "2026-12-24T12:30:41.958Z",
+    "fetched_at": "2026-12-25T12:16:16.906Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:41.025Z",
+      "scanned_at": "2026-12-25T12:17:18.075Z",
       "status": "passed",
       "findings": 0
     }
@@ -324,12 +324,12 @@
     "stars": 0,
     "forks": 0,
     "license": "MIT",
-    "last_commit": "2026-10-18T17:11:38Z",
+    "last_commit": "2026-12-25T11:23:59Z",
     "archived": false,
     "description": "Measures your real typing speed in the Background on macOS",
-    "fetched_at": "2026-12-24T12:30:42.580Z",
+    "fetched_at": "2026-12-25T12:16:17.489Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:42.698Z",
+      "scanned_at": "2026-12-25T12:17:20.376Z",
       "status": "passed",
       "findings": 0
     }
@@ -340,9 +340,9 @@
     "license": "EUPL-1.2",
     "last_commit": "2026-12-03T22:40:34.391Z",
     "description": "Linux music player using GTK 4 and libmpv",
-    "fetched_at": "2026-12-24T12:30:42.981Z",
+    "fetched_at": "2026-12-25T12:16:17.954Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:43.434Z",
+      "scanned_at": "2026-12-25T12:17:21.196Z",
       "status": "passed",
       "findings": 0
     }
@@ -354,9 +354,9 @@
     "last_commit": "2026-12-07T21:50:00Z",
     "archived": false,
     "description": "Cosplay as a 10x AI engineer: a swarm of fake AI agents builds your app in your terminal, asks you questions, then ships it. On a Friday. Vibe coded with Claude Code.",
-    "fetched_at": "2026-12-24T12:30:43.573Z",
+    "fetched_at": "2026-12-25T12:16:18.510Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:44.487Z",
+      "scanned_at": "2026-12-25T12:17:22.465Z",
       "status": "passed",
       "findings": 0
     }
@@ -368,9 +368,9 @@
     "last_commit": "2026-12-11T15:56:39Z",
     "archived": false,
     "description": "😴 TUI icon picker (emojis / kaomojis / unicode / nerd fonts) ripped from late.sh",
-    "fetched_at": "2026-12-24T12:30:44.128Z",
+    "fetched_at": "2026-12-25T12:16:19.053Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:45.426Z",
+      "scanned_at": "2026-12-25T12:17:23.638Z",
       "status": "passed",
       "findings": 0
     }
@@ -382,9 +382,9 @@
     "last_commit": "2026-12-15T15:50:48Z",
     "archived": false,
     "description": "📖 Lector: a self-hosted read-aloud library for your Markdown and PDF articles. Natural on-device Kokoro voices, live sentence and word highlighting, and access from any phone or computer on your network. No cloud, no accounts. Apple Silicon.",
-    "fetched_at": "2026-12-24T12:30:44.582Z",
+    "fetched_at": "2026-12-25T12:16:19.590Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:46.295Z",
+      "scanned_at": "2026-12-25T12:17:24.674Z",
       "status": "passed",
       "findings": 0
     }
@@ -396,9 +396,9 @@
     "last_commit": "2026-12-11T23:13:57Z",
     "archived": false,
     "description": "LibreOffice .oxt extension + MCPB and a +210 tool MCP server that lets agents drive LibreOffice.",
-    "fetched_at": "2026-12-24T12:30:45.139Z",
+    "fetched_at": "2026-12-25T12:16:20.107Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:47.135Z",
+      "scanned_at": "2026-12-25T12:17:25.563Z",
       "status": "passed",
       "findings": 0
     }
@@ -410,9 +410,9 @@
     "last_commit": "2026-12-23T14:13:51Z",
     "archived": false,
     "description": "A lightweight, self-hosted dashboard for monitoring MeshCore networks.",
-    "fetched_at": "2026-12-24T12:30:45.658Z",
+    "fetched_at": "2026-12-25T12:16:20.598Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:48.000Z",
+      "scanned_at": "2026-12-25T12:17:26.576Z",
       "status": "leaks",
       "findings": 2
     }
@@ -424,9 +424,9 @@
     "last_commit": "2026-10-29T18:58:11Z",
     "archived": false,
     "description": "Save web pages as Markdown files with preserved formatting. Perfect for documentation, articles, and note-taking.",
-    "fetched_at": "2026-12-24T12:30:46.149Z",
+    "fetched_at": "2026-12-25T12:16:21.165Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:48.994Z",
+      "scanned_at": "2026-12-25T12:17:27.687Z",
       "status": "passed",
       "findings": 0
     }
@@ -438,9 +438,9 @@
     "last_commit": "2026-12-22T12:28:27Z",
     "archived": false,
     "description": "Collaborative markdown editor for webxdc (CodeMirror 6 + Yjs)",
-    "fetched_at": "2026-12-24T12:30:46.716Z",
+    "fetched_at": "2026-12-25T12:16:21.764Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:49.682Z",
+      "scanned_at": "2026-12-25T12:17:28.491Z",
       "status": "passed",
       "findings": 0
     }
@@ -452,23 +452,23 @@
     "last_commit": "2026-03-22T17:57:02Z",
     "archived": false,
     "description": "A modern task management system that uses markdown files as the database, built with Deno and TypeScript.",
-    "fetched_at": "2026-12-24T12:30:47.171Z",
+    "fetched_at": "2026-12-25T12:16:22.264Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:50.643Z",
+      "scanned_at": "2026-12-25T12:17:29.658Z",
       "status": "leaks",
       "findings": 1
     }
   },
   "micasa": {
-    "stars": 1285,
+    "stars": 1286,
     "forks": 56,
     "license": "Apache-2.0",
     "last_commit": "2026-12-09T14:07:42Z",
     "archived": false,
     "description": "A modal TUI for tracking home projects, maintenance schedules, appliances, and vendor quotes.",
-    "fetched_at": "2026-12-24T12:30:47.758Z",
+    "fetched_at": "2026-12-25T12:16:22.817Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:51.942Z",
+      "scanned_at": "2026-12-25T12:17:31.065Z",
       "status": "leaks",
       "findings": 2
     }
@@ -480,9 +480,9 @@
     "last_commit": "2026-12-21T15:35:18Z",
     "archived": false,
     "description": "A meditative third-person cat exploration game set in a stylized Kyoto valley — built with Three.js, free to play right in your browser.",
-    "fetched_at": "2026-12-24T12:30:48.246Z",
+    "fetched_at": "2026-12-25T12:16:23.319Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:31:53.696Z",
+      "scanned_at": "2026-12-25T12:17:33.168Z",
       "status": "leaks",
       "findings": 35
     }
@@ -494,9 +494,9 @@
     "last_commit": "2026-12-16T12:15:32Z",
     "archived": false,
     "description": "A 1.44MB AI-generated hobby OS. Pure entertainment, not for real use. x86 C kernel, protected-mode GUI and Ring 3 MicroPython.",
-    "fetched_at": "2026-12-24T12:30:51.111Z",
+    "fetched_at": "2026-12-25T12:16:23.905Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:09.829Z",
+      "scanned_at": "2026-12-25T12:17:51.035Z",
       "status": "passed",
       "findings": 0
     }
@@ -508,9 +508,9 @@
     "last_commit": "2026-05-15T06:46:53Z",
     "archived": false,
     "description": "A Bluetooth switch for turning on a Mi Box S without a remote controller in Home Assistant",
-    "fetched_at": "2026-12-24T12:30:51.622Z",
+    "fetched_at": "2026-12-25T12:16:24.420Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:11.116Z",
+      "scanned_at": "2026-12-25T12:17:52.511Z",
       "status": "passed",
       "findings": 0
     }
@@ -522,9 +522,9 @@
     "last_commit": "2026-12-15T21:38:36Z",
     "archived": false,
     "description": "The Mosaic screen saver from Mac OS X Leopard, rebuilt from scratch for macOS 15 and later",
-    "fetched_at": "2026-12-24T12:30:52.142Z",
+    "fetched_at": "2026-12-25T12:16:24.962Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:11.815Z",
+      "scanned_at": "2026-12-25T12:17:53.336Z",
       "status": "passed",
       "findings": 0
     }
@@ -536,9 +536,9 @@
     "last_commit": "2026-11-30T23:29:30Z",
     "archived": false,
     "description": "Convert ONVIF camera events into MQTT topics and take snapshots from cameras.",
-    "fetched_at": "2026-12-24T12:30:52.774Z",
+    "fetched_at": "2026-12-25T12:16:25.534Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:12.860Z",
+      "scanned_at": "2026-12-25T12:17:55.137Z",
       "status": "passed",
       "findings": 0
     }
@@ -550,9 +550,9 @@
     "last_commit": "2026-10-11T13:23:20Z",
     "archived": false,
     "description": "Unofficial SDL2/Linux port of the Microsoft Plus! 'Mystery' screen saver (haunted house), with a --wide mode. 100% AI vibe code. Needs your own Mystery.dll.",
-    "fetched_at": "2026-12-24T12:30:53.374Z",
+    "fetched_at": "2026-12-25T12:16:26.154Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:13.667Z",
+      "scanned_at": "2026-12-25T12:17:56.566Z",
       "status": "passed",
       "findings": 0
     }
@@ -564,9 +564,9 @@
     "last_commit": "2026-12-15T09:56:41Z",
     "archived": false,
     "description": "Nook is a terminal markdown note editor written in Go with the concept of Focus Line: the line you are typing always stays in the middle of the screen as raw markdown, while the rest of the document scrolls around it already rendered.",
-    "fetched_at": "2026-12-24T12:30:53.979Z",
+    "fetched_at": "2026-12-25T12:16:26.763Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:14.405Z",
+      "scanned_at": "2026-12-25T12:17:57.317Z",
       "status": "passed",
       "findings": 0
     }
@@ -578,9 +578,9 @@
     "last_commit": "2026-10-06T13:12:34Z",
     "archived": false,
     "description": "Native Windows desktop app for Google NotebookLM — Ghost Mode, global Quick-Clip, Split View, and drag-and-drop uploads.",
-    "fetched_at": "2026-12-24T12:30:54.441Z",
+    "fetched_at": "2026-12-25T12:16:27.202Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:15.204Z",
+      "scanned_at": "2026-12-25T12:17:58.233Z",
       "status": "passed",
       "findings": 0
     }
@@ -592,23 +592,23 @@
     "last_commit": "2026-12-21T12:47:20Z",
     "archived": false,
     "description": "Use LMStudio with Ollama API",
-    "fetched_at": "2026-12-24T12:30:55.150Z",
+    "fetched_at": "2026-12-25T12:16:27.738Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:16.031Z",
+      "scanned_at": "2026-12-25T12:17:59.050Z",
       "status": "leaks",
       "findings": 6
     }
   },
   "opencodex": {
-    "stars": 71,
+    "stars": 72,
     "forks": 14,
     "license": "MIT",
     "last_commit": "2026-08-29T01:14:27Z",
     "archived": false,
     "description": "A free, open-source coding agent inside VS Code.",
-    "fetched_at": "2026-12-24T12:30:55.599Z",
+    "fetched_at": "2026-12-25T12:16:28.259Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:17.222Z",
+      "scanned_at": "2026-12-25T12:18:00.286Z",
       "status": "passed",
       "findings": 0
     }
@@ -620,9 +620,9 @@
     "last_commit": "2026-07-13T10:17:27Z",
     "archived": false,
     "description": "A modern macOS Pomodoro & focus tool for deep focus.",
-    "fetched_at": "2026-12-24T12:30:56.212Z",
+    "fetched_at": "2026-12-25T12:16:28.794Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:18.315Z",
+      "scanned_at": "2026-12-25T12:18:01.302Z",
       "status": "passed",
       "findings": 0
     }
@@ -634,9 +634,9 @@
     "last_commit": "2026-10-28T10:34:43Z",
     "archived": false,
     "description": "osu!collector downloader & updater with multiple mirrors, collection.db generation, BBD search and more",
-    "fetched_at": "2026-12-24T12:30:56.749Z",
+    "fetched_at": "2026-12-25T12:16:29.284Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:20.672Z",
+      "scanned_at": "2026-12-25T12:18:03.951Z",
       "status": "leaks",
       "findings": 1
     }
@@ -647,9 +647,9 @@
     "license": "MIT",
     "last_commit": "2026-12-04T18:01:56.519Z",
     "description": "PhotoSense: a local search engine for your personal photo library. An AI running on your own PC (llama.cpp) describes and tags every photo, so you can find it in plain language (\"sunset on the beach\"), by visual similarity, by date or on a map. Reads your Lightroom catalog (read-only), links RAW files to their edited JPEGs, adds stats, a chat assistant and an MCP server. No photo ever leaves your machine. Entirely written by Claude Code from my instructions (vibe coding).",
-    "fetched_at": "2026-12-24T12:30:56.954Z",
+    "fetched_at": "2026-12-25T12:16:29.584Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:21.999Z",
+      "scanned_at": "2026-12-25T12:18:05.131Z",
       "status": "passed",
       "findings": 0
     }
@@ -661,9 +661,9 @@
     "last_commit": "2026-12-22T17:46:06Z",
     "archived": false,
     "description": "Blazingly fast KDE Plasmoid updater",
-    "fetched_at": "2026-12-24T12:30:57.518Z",
+    "fetched_at": "2026-12-25T12:16:30.143Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:23.154Z",
+      "scanned_at": "2026-12-25T12:18:06.710Z",
       "status": "passed",
       "findings": 0
     }
@@ -675,23 +675,23 @@
     "last_commit": "2026-11-22T19:33:30Z",
     "archived": false,
     "description": "probuilder for godot, baked retro pipeline export option, texture splatting, decals and more",
-    "fetched_at": "2026-12-24T12:30:58.114Z",
+    "fetched_at": "2026-12-25T12:16:30.631Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:24.149Z",
+      "scanned_at": "2026-12-25T12:18:08.053Z",
       "status": "passed",
       "findings": 0
     }
   },
   "pokecollector": {
     "stars": 88,
-    "forks": 48,
+    "forks": 50,
     "license": "AGPL-3.0",
     "last_commit": "2026-12-18T10:55:54Z",
     "archived": false,
     "description": "A self‑hosted Pokémon TCG collection manager to track cards, prices, binders, and portfolio analytics. Syncs free data from TCGdex, pulls Cardmarket/TCGPlayer prices, supports DE/EN variants, wishlists, sealed products, exports, backups, and optional AI card recognition - Docker‑ready.",
-    "fetched_at": "2026-12-24T12:30:58.594Z",
+    "fetched_at": "2026-12-25T12:16:31.168Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:27.380Z",
+      "scanned_at": "2026-12-25T12:18:12.005Z",
       "status": "leaks",
       "findings": 172
     }
@@ -702,9 +702,9 @@
     "license": "MIT",
     "last_commit": "2026-05-31T20:13:41.459Z",
     "description": "Adds a functional calculator item with GUI interface, basic arithmetic operations, and crafting recipe for Minetest Game.",
-    "fetched_at": "2026-12-24T12:30:58.785Z",
+    "fetched_at": "2026-12-25T12:16:31.490Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:29.723Z",
+      "scanned_at": "2026-12-25T12:18:14.290Z",
       "status": "passed",
       "findings": 0
     }
@@ -715,9 +715,9 @@
     "license": "MIT",
     "last_commit": "2026-07-25T04:18:50.126Z",
     "description": "Running Snake in Minetest Game.",
-    "fetched_at": "2026-12-24T12:30:58.976Z",
+    "fetched_at": "2026-12-25T12:16:31.693Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:30.662Z",
+      "scanned_at": "2026-12-25T12:18:15.715Z",
       "status": "passed",
       "findings": 0
     }
@@ -729,9 +729,9 @@
     "last_commit": "2026-09-23T05:03:29Z",
     "archived": false,
     "description": "Offline single-file screensaver/PWA that simulates an AI coding agent at work — fake terminal, fake dashboards, zero real code, all theater, zero dependencies.",
-    "fetched_at": "2026-12-24T12:30:59.524Z",
+    "fetched_at": "2026-12-25T12:16:32.244Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:31.591Z",
+      "scanned_at": "2026-12-25T12:18:16.784Z",
       "status": "passed",
       "findings": 0
     }
@@ -743,9 +743,9 @@
     "last_commit": "2026-02-23T19:51:39Z",
     "archived": false,
     "description": null,
-    "fetched_at": "2026-12-24T12:31:00.017Z",
+    "fetched_at": "2026-12-25T12:16:32.775Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:32.492Z",
+      "scanned_at": "2026-12-25T12:18:17.815Z",
       "status": "passed",
       "findings": 0
     }
@@ -757,9 +757,9 @@
     "last_commit": "2026-11-02T14:59:54Z",
     "archived": false,
     "description": "📝 A notepad that does the math. Natural-language calculator for units, currencies, percentages and variables. Free, open source, offline-first PWA; notes stay in your browser.",
-    "fetched_at": "2026-12-24T12:31:00.602Z",
+    "fetched_at": "2026-12-25T12:16:33.352Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:33.533Z",
+      "scanned_at": "2026-12-25T12:18:18.857Z",
       "status": "passed",
       "findings": 0
     }
@@ -771,9 +771,9 @@
     "last_commit": "2026-12-12T01:22:55Z",
     "archived": false,
     "description": "Retro cable-box simulator: point channels at your own media and surf them like live TV. CRT look, program guide, time machine, plugins. Vibe-coded with Claude Code.",
-    "fetched_at": "2026-12-24T12:31:01.176Z",
+    "fetched_at": "2026-12-25T12:16:33.936Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:34.286Z",
+      "scanned_at": "2026-12-25T12:18:19.711Z",
       "status": "leaks",
       "findings": 1
     }
@@ -784,9 +784,9 @@
     "license": "MIT",
     "last_commit": "2026-12-14T05:11:48.071Z",
     "description": "Linux SystemD user daemon to automatically inhibit standby whenever computer is busy, determined based on polling system metrics. Vibecoded in Rust.",
-    "fetched_at": "2026-12-24T12:31:01.447Z",
+    "fetched_at": "2026-12-25T12:16:34.197Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:36.387Z",
+      "scanned_at": "2026-12-25T12:18:22.086Z",
       "status": "passed",
       "findings": 0
     }
@@ -798,9 +798,9 @@
     "last_commit": "2026-06-21T04:27:42Z",
     "archived": false,
     "description": "FREE version of Typeless/Wisper/Monologue/闪电说 - no word limit, no subscription",
-    "fetched_at": "2026-12-24T12:31:01.982Z",
+    "fetched_at": "2026-12-25T12:16:34.721Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:37.420Z",
+      "scanned_at": "2026-12-25T12:18:23.391Z",
       "status": "passed",
       "findings": 0
     }
@@ -812,9 +812,9 @@
     "last_commit": "2026-07-03T06:11:43Z",
     "archived": false,
     "description": "Fast, lightweight, git-native API client. Collections are plain folders of YAML — no cloud account, no lock-in, just commit the diff. Go + SolidJS, ships as a ~24 MB binary. Desktop GUI, TUI, and headless CLI.",
-    "fetched_at": "2026-12-24T12:31:02.545Z",
+    "fetched_at": "2026-12-25T12:16:35.362Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:38.462Z",
+      "scanned_at": "2026-12-25T12:18:24.461Z",
       "status": "leaks",
       "findings": 1
     }
@@ -825,9 +825,9 @@
     "license": "LGPL-2.1",
     "last_commit": "2026-02-25T19:57:36.975Z",
     "description": "AI chatbot integration for Luanti (Minetest) using Ollama models.",
-    "fetched_at": "2026-12-24T12:31:02.751Z",
+    "fetched_at": "2026-12-25T12:16:35.534Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:39.538Z",
+      "scanned_at": "2026-12-25T12:18:25.550Z",
       "status": "passed",
       "findings": 0
     }
@@ -839,23 +839,23 @@
     "last_commit": "2026-09-24T18:15:28Z",
     "archived": false,
     "description": "A zoom / magnifier / screenshot /color picker utility for Wayland compositors written in Rust",
-    "fetched_at": "2026-12-24T12:31:03.228Z",
+    "fetched_at": "2026-12-25T12:16:36.070Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:40.581Z",
+      "scanned_at": "2026-12-25T12:18:26.751Z",
       "status": "passed",
       "findings": 0
     }
   },
   "singulary": {
-    "stars": 77,
+    "stars": 78,
     "forks": 17,
     "license": "MIT",
     "last_commit": "2026-05-25T16:40:11Z",
     "archived": false,
     "description": "Self-host your own AI app builder: FOSS v0/Lovable like.",
-    "fetched_at": "2026-12-24T12:31:03.797Z",
+    "fetched_at": "2026-12-25T12:16:36.611Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:41.271Z",
+      "scanned_at": "2026-12-25T12:18:27.525Z",
       "status": "passed",
       "findings": 0
     }
@@ -864,12 +864,12 @@
     "stars": 42,
     "forks": 1,
     "license": "Apache-2.0",
-    "last_commit": "2026-12-24T12:17:08Z",
+    "last_commit": "2026-12-25T12:10:12Z",
     "archived": false,
     "description": "Programmatically drive your real Compose UI on the desktop.",
-    "fetched_at": "2026-12-24T12:31:04.384Z",
+    "fetched_at": "2026-12-25T12:16:37.167Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:42.091Z",
+      "scanned_at": "2026-12-25T12:18:28.727Z",
       "status": "passed",
       "findings": 0
     }
@@ -881,9 +881,9 @@
     "last_commit": "2026-12-12T12:52:23Z",
     "archived": false,
     "description": "Native Rust and Slint meeting overlay for Windows and Apple Silicon macOS, with real-time transcription and local or cloud AI answers.",
-    "fetched_at": "2026-12-24T12:31:04.900Z",
+    "fetched_at": "2026-12-25T12:16:37.679Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:44.083Z",
+      "scanned_at": "2026-12-25T12:18:30.772Z",
       "status": "passed",
       "findings": 0
     }
@@ -895,9 +895,9 @@
     "last_commit": "2026-12-02T13:50:46Z",
     "archived": false,
     "description": "Open-source browser driving game set in the real streets of Svrljig, Serbia.",
-    "fetched_at": "2026-12-24T12:31:05.396Z",
+    "fetched_at": "2026-12-25T12:16:38.196Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:46.533Z",
+      "scanned_at": "2026-12-25T12:18:33.232Z",
       "status": "leaks",
       "findings": 5
     }
@@ -909,9 +909,9 @@
     "last_commit": "2026-05-20T14:17:10Z",
     "archived": false,
     "description": "cli util that watches Microsoft Teams activity (state) and turns a LIFX smart bulb into a live status light.",
-    "fetched_at": "2026-12-24T12:31:05.911Z",
+    "fetched_at": "2026-12-25T12:16:38.739Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:49.540Z",
+      "scanned_at": "2026-12-25T12:18:36.524Z",
       "status": "passed",
       "findings": 0
     }
@@ -923,9 +923,9 @@
     "last_commit": "2026-11-26T03:14:24Z",
     "archived": false,
     "description": "🌙 An absurdly beautiful, local-only baby tracker. One-tap feeds, diapers, naps, night sleep, tummy time and pumping, a per-day log, night theme, offline PWA. All data stays on your phone.",
-    "fetched_at": "2026-12-24T12:31:06.408Z",
+    "fetched_at": "2026-12-25T12:16:39.336Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:50.361Z",
+      "scanned_at": "2026-12-25T12:18:37.347Z",
       "status": "passed",
       "findings": 0
     }
@@ -937,9 +937,9 @@
     "last_commit": "2026-11-12T12:38:44Z",
     "archived": false,
     "description": "Estimate a website’s monthly visits as a range from its Tranco rank. Log-normal model, calibration, rank history. Pure Python, no API keys.",
-    "fetched_at": "2026-12-24T12:31:07.024Z",
+    "fetched_at": "2026-12-25T12:16:39.918Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:51.202Z",
+      "scanned_at": "2026-12-25T12:18:38.289Z",
       "status": "passed",
       "findings": 0
     }
@@ -951,9 +951,9 @@
     "last_commit": "2026-10-24T15:28:41Z",
     "archived": false,
     "description": "👴🏗️ VS Code extension: an Italian umarell watches a construction site in your sidebar while you code. Vibe-coded with Claude Opus.",
-    "fetched_at": "2026-12-24T12:31:07.566Z",
+    "fetched_at": "2026-12-25T12:16:40.442Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:53.364Z",
+      "scanned_at": "2026-12-25T12:18:40.373Z",
       "status": "passed",
       "findings": 0
     }
@@ -965,9 +965,9 @@
     "last_commit": "2026-12-11T02:26:43Z",
     "archived": false,
     "description": "Live USB device tree in your terminal. Rust TUI, no root, no libusb. Full activity metrics on Linux; device tree on macOS/Windows.",
-    "fetched_at": "2026-12-24T12:31:08.068Z",
+    "fetched_at": "2026-12-25T12:16:40.941Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:54.085Z",
+      "scanned_at": "2026-12-25T12:18:41.180Z",
       "status": "passed",
       "findings": 0
     }
@@ -979,9 +979,9 @@
     "last_commit": "2026-10-24T00:20:04Z",
     "archived": false,
     "description": "VCWL, the Vibe Coded Web Language. It's going to revolutionize web development (it's not). A typed language that compiles web apps to WasmGC and paints them on a canvas.",
-    "fetched_at": "2026-12-24T12:31:08.525Z",
+    "fetched_at": "2026-12-25T12:16:41.505Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:54.976Z",
+      "scanned_at": "2026-12-25T12:18:42.117Z",
       "status": "passed",
       "findings": 0
     }
@@ -993,9 +993,9 @@
     "last_commit": "2026-01-27T18:28:39Z",
     "archived": false,
     "description": "A completely vibecoded operating system targeting Aarch64",
-    "fetched_at": "2026-12-24T12:31:09.102Z",
+    "fetched_at": "2026-12-25T12:16:42.191Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:55.934Z",
+      "scanned_at": "2026-12-25T12:18:43.153Z",
       "status": "passed",
       "findings": 0
     }
@@ -1007,9 +1007,9 @@
     "last_commit": "2026-11-23T14:35:12Z",
     "archived": false,
     "description": "Telegram Client for PS Vita",
-    "fetched_at": "2026-12-24T12:31:09.631Z",
+    "fetched_at": "2026-12-25T12:16:42.751Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:32:57.222Z",
+      "scanned_at": "2026-12-25T12:18:44.539Z",
       "status": "leaks",
       "findings": 8
     }
@@ -1021,9 +1021,9 @@
     "last_commit": "2026-09-08T19:38:04Z",
     "archived": false,
     "description": "Modern fork and rewrite of Voicemeeter Windows Volume with improvements, bugfixes, updated libs, brand new UI and more.",
-    "fetched_at": "2026-12-24T12:31:10.070Z",
+    "fetched_at": "2026-12-25T12:16:43.279Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:33:00.453Z",
+      "scanned_at": "2026-12-25T12:18:47.742Z",
       "status": "passed",
       "findings": 0
     }
@@ -1034,9 +1034,9 @@
     "license": "Apache-2.0",
     "last_commit": "2026-05-19T22:37:37.265Z",
     "description": "Un conjunto de programas que realizan diferentes tareas con el seguimiento de expresiones faciales y movimiento de extremidades en tiempo real (haciendo uso de la cámara Web), los cuales genuinamente concluyen en un prototipo básico para controlar un avatar tridimensional mediante el movimiento del usario frente a una cámara, similar a lo que hacen los VTubers.",
-    "fetched_at": "2026-12-24T12:31:10.273Z",
+    "fetched_at": "2026-12-25T12:16:43.563Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:33:01.210Z",
+      "scanned_at": "2026-12-25T12:18:48.631Z",
       "status": "passed",
       "findings": 0
     }
@@ -1047,9 +1047,9 @@
     "license": "MIT",
     "last_commit": "2026-11-07T22:41:17.930Z",
     "description": "Wormfront is a Worms-inspired turn-based artillery game for the Atari 2600, featuring destructible terrain, multiple weapons, and local multiplayer. Developed in batari Basic as an AI-assisted vibe coding experiment.",
-    "fetched_at": "2026-12-24T12:31:10.762Z",
+    "fetched_at": "2026-12-25T12:16:43.823Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:33:05.261Z",
+      "scanned_at": "2026-12-25T12:18:53.157Z",
       "status": "passed",
       "findings": 0
     }
@@ -1061,9 +1061,9 @@
     "last_commit": "2026-12-16T23:32:39Z",
     "archived": false,
     "description": "ЖелезоOS / IronOS: a retro OS in your browser, originally a website on a real web server where Server-tan, a server tamagotchi, felt the live machine. Now a GitHub Pages showcase built with Claude Code: BIOS, terminal, 8-bit console, PC repair, quests. Ретро-ОС в браузере, задуманная как сайт на настоящем сервере; теперь витрина.",
-    "fetched_at": "2026-12-24T12:31:11.296Z",
+    "fetched_at": "2026-12-25T12:16:44.371Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:33:07.648Z",
+      "scanned_at": "2026-12-25T12:18:55.671Z",
       "status": "passed",
       "findings": 0
     }
@@ -1075,9 +1075,9 @@
     "last_commit": "2026-10-16T18:38:50Z",
     "archived": false,
     "description": "Z-Machine V3, play Zork or something else. Vibe coded with vs-punk",
-    "fetched_at": "2026-12-24T12:31:11.823Z",
+    "fetched_at": "2026-12-25T12:16:45.015Z",
     "scan": {
-      "scanned_at": "2026-12-24T12:33:08.565Z",
+      "scanned_at": "2026-12-25T12:18:56.682Z",
       "status": "passed",
       "findings": 0
     }
